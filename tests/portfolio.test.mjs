@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
-import { profile, projects, publications } from '../src/content.mjs';
+import { profile, projects, publications, experience, education } from '../src/content.mjs';
 
 const dist = resolve(import.meta.dirname, '../dist');
 const pages = [
@@ -108,19 +108,36 @@ test('light and dark theme toggle updates data-theme, label, meta theme-color, a
   assert.equal(storage.get('su-theme'), 'light');
 });
 
-test('about portrait switcher cycles through personal robotics photographs', async () => {
+test('the opening profile provides the CV, background and thesis contact', async () => {
   const { document } = await interactive();
-  const stageImg = document.getElementById('hero-portrait-img');
-  const caption = document.getElementById('hero-portrait-caption');
-  const thumbs = [...document.querySelectorAll('[data-portrait-src]')];
-  assert.equal(thumbs.length, 3);
-  assert.ok(!thumbs.some(t => (t.getAttribute('data-portrait-src') || '').includes('profile-portrait.jpg')));
+  const intro = document.querySelector('#about');
+  for (const name of ['TU Delft', 'Motion1', 'University of Bologna', profile.currentStatus.timing]) {
+    assert.ok(intro.textContent.includes(name));
+  }
+  assert.equal(intro.querySelector('.primary').getAttribute('href'), profile.cv);
+  intro.querySelector('.opportunity').click();
+  const thesis = document.getElementById('thesis');
+  assert.ok(thesis.open);
+  assert.ok(thesis.textContent.includes(profile.currentStatus.text));
+  assert.ok(thesis.querySelector('a').href.startsWith('mailto:' + profile.email));
+  thesis.querySelector('[data-close]').click();
+  assert.equal(thesis.open, false);
+});
 
-  thumbs[1].click();
-  assert.equal(stageImg.getAttribute('src'), thumbs[1].getAttribute('data-portrait-src'));
-  assert.equal(caption.textContent, thumbs[1].getAttribute('data-portrait-caption'));
-  assert.equal(thumbs[1].getAttribute('aria-pressed'), 'true');
-  assert.equal(thumbs[0].getAttribute('aria-pressed'), 'false');
+test('roles and education show dates, locations and work with expandable skills or courses', async () => {
+  const { document } = await interactive();
+  const positions = [...document.querySelectorAll('#experience .position')];
+  const entries = [...experience, ...education];
+  assert.equal(positions.length, entries.length);
+  positions.forEach((position, index) => {
+    const item = entries[index];
+    for (const field of [item.role || item.degree, item.organization || item.institution,
+      item.period, item.location, item.description || item.detail]) {
+      assert.ok(position.textContent.includes(field), field);
+    }
+    const skills = [...position.querySelectorAll('details li')].map(li => li.textContent);
+    assert.deepEqual(skills, item.tags || item.coursework);
+  });
 });
 
 test('all selected portraits open from the hero and cycle in both directions', async () => {
@@ -142,8 +159,10 @@ test('projects, publications and hackathons keep independent sections and layout
   assert.equal(document.querySelector('#projects .section-desc'), null);
   assert.ok(document.querySelector('#projects #work'));
   const sections = [...document.querySelectorAll('main > section[id]')].map(section => section.id);
-  assert.deepEqual(sections.slice(0, 3), ['projects', 'publications', 'hackathons']);
+  assert.deepEqual(sections.slice(0, 5), ['about', 'projects', 'publications', 'hackathons', 'experience']);
   assert.equal(document.querySelectorAll('#publications .pub-card').length, publications.length);
+  const covers = [...document.querySelectorAll('#publications .paper-cover img')];
+  assert.deepEqual(covers.map(img => img.src), publications.map(p => p.cover));
   for (const [id, category] of [['projects', 'research'], ['hackathons', 'hackathon']]) {
     const section = document.getElementById(id);
     assert.ok(document.querySelector(`.main-nav a[href="#${id}"]`));

@@ -13,6 +13,7 @@ export async function build() {
     'assets/fonts/space-grotesk-600.woff2',
     profile.cv,
     ...profile.portraits.map(p => p.src),
+    ...publications.map(p => p.cover),
     ...projects.map(p => p.image),
     ...projects.filter(p => p.videoPreview).map(p => p.videoPreview),
     ...projects.flatMap(p => (p.gallery || []).map(g => g.src)),

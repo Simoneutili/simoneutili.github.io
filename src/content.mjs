@@ -11,29 +11,14 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/simone-utili-372916166/',
   scholar: 'https://doi.org/10.1109/AIM65483.2026.11658146',
   cv: 'documents/simone-utili-cv.pdf',
-  tagline: 'Bridging intelligent control systems and physically grounded robot learning.',
   bio: [
-    'I am an MSc Robotics student at TU Delft and an Embodied AI Engineer at Motion1, with a background in Automation Engineering from the University of Bologna. Driven by curiosity and quick to adapt to new environments, I constantly look for unfamiliar challenges that push me to build and test ideas directly on real robots.',
-    'My work lives at the intersection of intelligent control systems and physical AI. Across my experience in reinforcement learning and in imitation learning for general-purpose manipulation, my core interest is keeping learning physically grounded, connecting expressive learned policies with control, dynamics, and long-horizon planning, especially on bimanual and mobile manipulators.'
-  ],
-  interests: [
-    'Intelligent Control Systems',
-    'Physically Grounded Learning',
-    'Reinforcement & Imitation Learning',
-    'Physical AI & Manipulation',
-    'Long-Horizon Planning'
+    'I’m an **MSc Robotics student at TU Delft** and an **Embodied AI Engineer at Motion1**. I studied Automation Engineering at the University of Bologna.',
+    'I like taking an idea from simulation to a real robot. I combine reinforcement and imitation learning with control and motion planning to help mobile and two-armed robots handle multi-step tasks.'
   ],
   currentStatus: {
-    kicker: 'Current Status · Open for MSc Thesis (Early 2027 · 6+ Months)',
-    title: 'Looking for an MSc Thesis in Learning-Based Control, Planning & World Models',
-    text: 'I am looking for a 6+ month MSc Thesis opportunity starting in early 2027. Having worked across model-based control, reinforcement learning, and imitation learning on real hardware, my goal is to tackle long-horizon tasks in general-purpose and collaborative robotics, combining learning-based control with model-based planning through learned world models.',
-    pillars: [
-      'Learning- & Model-Based Control',
-      'World Models for Planning',
-      'Long-Horizon Manipulation',
-      'Collaborative Robots'
-    ],
-    ctaText: 'Get in touch about thesis topics'
+    title: 'Open to MSc thesis projects',
+    timing: 'Early 2027 · 6+ months',
+    text: 'I’m looking for a thesis on learning-based control and planning. I’m particularly interested in using learned world models to help robots plan longer tasks and work alongside people.'
   },
   portraits: [
     {
@@ -62,7 +47,7 @@ export const projects = [
   {
     slug: 'liminal',
     name: 'Liminal',
-    focus: 'Two arms working together',
+    focus: 'Coordinating two robot arms',
     cover: 'assets/media/liminal-vr-rig.jpg',
     category: 'hackathon',
     title: 'Liminal: Long-Horizon Bimanual Manipulation with FLUX.3-Action',
@@ -330,7 +315,7 @@ export const projects = [
   {
     slug: 'moneyheister-amr',
     name: 'MoneyHeister',
-    focus: 'Autonomous package transport',
+    focus: 'Remote-controlled package delivery',
     category: 'hackathon',
     title: 'A Package-Carrying Robot for a Competitive Arena',
     subtitle: 'My first hackathon: a remote-controlled robot that collects, protects, and delivers packages',
@@ -378,7 +363,7 @@ export const projects = [
     slug: 'real2sim',
     cover: 'assets/media/real2sim-fleet.jpg',
     name: 'Real2Sim',
-    focus: 'Calibrating digital twins',
+    focus: 'Digital twin calibration with reinforcement learning',
     category: 'research',
     title: 'Online Real2Sim Calibration of Velocity-Controlled Digital Twins via Reinforcement Learning',
     subtitle: 'Teaching a simulated robot arm to move like the real one',
@@ -480,7 +465,7 @@ export const projects = [
   {
     slug: 'photosyntech',
     name: 'Photosyntech',
-    focus: 'Autonomous flower picking',
+    focus: 'Autonomous greenhouse inspection',
     category: 'research',
     title: 'Photosyntech: Autonomous Greenhouse Mobile Manipulator',
     subtitle: 'A mobile robot that patrols a greenhouse, inspects each planter, and removes dead flowers',
@@ -576,7 +561,7 @@ export const projects = [
     slug: 'haptic-teaching',
     cover: 'assets/media/haptic-setup.jpg',
     name: 'Haptic guidance',
-    focus: 'Teaching robots through touch',
+    focus: 'Force feedback for teleoperation',
     category: 'research',
     title: 'Haptic Guidance Strategies for Teleoperation-Based Learning from Demonstration',
     subtitle: 'Does force feedback help people teach robots better? A user study with 20 participants',
@@ -658,7 +643,7 @@ export const projects = [
     slug: 'mobile-manipulator',
     cover: 'assets/media/barista-robot.png',
     name: 'Robot bartender',
-    focus: 'Whole-body motion planning',
+    focus: 'Whole-body planning for a mobile robot',
     category: 'research',
     title: 'Whole-Body Motion Planning & MPC for a Bartender Mobile Manipulator',
     subtitle: 'When does a robot need a global plan, and when is a local controller enough?',
@@ -765,6 +750,8 @@ export const publications = [
     contribution: 'First author · Developed from BSc thesis research at the Laboratory of Automation and Robotics (LAR), University of Bologna.',
     status: 'Published in Proc. IEEE/ASME AIM 2026',
     url: 'https://doi.org/10.1109/AIM65483.2026.11658146',
+    cover: 'assets/media/aim-paper-cover.jpg',
+    credit: 'First author',
     pdf: 'documents/aim2026-real2sim-paper.pdf',
     repo: 'https://github.com/Simoneutili/isaaclab-tiago-digitaltwin',
     videoPreview: 'assets/media/real2sim-preview.mp4',
@@ -793,6 +780,8 @@ export const publications = [
     contribution: 'Co-author & Research Analyst · Contributed to survey design, stakeholder interviews, and adoption analysis across Emilia-Romagna, Italy.',
     status: 'Published White Paper',
     url: 'https://mech.clust-er.it/robotica-collaborativa-in-emilia-romagna-il-nuovo-white-paper-mech/',
+    cover: 'assets/media/collaborative-paper-cover.jpg',
+    credit: 'Co-author',
     pdf: 'documents/white-paper-robotica-collaborativa.pdf',
     image: 'assets/media/collaborative-robotics.jpg',
     linkText: 'Clust-ER MECH Article',
@@ -814,7 +803,7 @@ export const experience = [
     organization: 'Motion1',
     detail: 'Humanoid Robot Deployment Startup',
     location: 'Brussels, Belgium / Remote',
-    description: 'Developing the VLA training and RL fine-tuning stack for Unitree G1 and AgiBot G2 humanoids, combining physical and visual simulation data augmentation. Architecting modular Physical AI pipelines over open-source frameworks for agentic 3DGS digital twin reconstruction, Real2Sim dexterous skill transfer from egocentric video, and SLAM-based hand-object tracking and semantic action annotation.',
+    description: 'I develop training and reinforcement learning pipelines for Unitree G1 and AgiBot G2 humanoids. I use simulation and first-person video to build digital twins, track hands and objects, and transfer manipulation skills to real robots.',
     tags: ['VLA & RL Fine-Tuning', 'Sim Data Augmentation', 'Real2Sim & 3DGS', 'Egocentric Data Pipelines']
   },
   {
@@ -823,7 +812,7 @@ export const experience = [
     organization: 'Clust-ER MECH',
     detail: 'Mechatronics & Robotics Innovation Cluster',
     location: 'Emilia-Romagna, Italy',
-    description: 'Co-authored the regional white paper "La Robotica Collaborativa in Emilia-Romagna", analyzing industrial cobot adoption, safety standards, and vision integration across manufacturing enterprises and research labs in Emilia-Romagna, Italy.',
+    description: 'I co-authored a regional white paper on collaborative robots. I studied how factories and research labs in Emilia-Romagna adopt cobots, integrate vision systems and apply safety standards.',
     tags: ['Collaborative Robotics', 'Industrial Automation', 'Research Analysis']
   },
   {
@@ -832,7 +821,7 @@ export const experience = [
     organization: 'Laboratory of Automation and Robotics (LAR)',
     detail: 'University of Bologna',
     location: 'Bologna, Italy',
-    description: 'Controlled a robotic manipulator in NVIDIA Isaac Sim for pick-and-place tasks, implementing RMPFlow motion generation and collision avoidance via Omniverse APIs.',
+    description: 'I programmed a robot arm for pick-and-place tasks in NVIDIA Isaac Sim, using RMPFlow and the Omniverse APIs to plan motion and avoid collisions.',
     tags: ['NVIDIA Isaac Sim', 'RMPFlow', 'Motion Generation', 'Collision Avoidance']
   }
 ];
@@ -851,7 +840,7 @@ export const education = [
     institution: 'University of Bologna',
     period: '2021 – 2025',
     location: 'Bologna, Italy',
-    detail: 'Thesis at LAR: "Reinforcement Learning Calibration of a Robotic Manipulator Digital Twin in NVIDIA Isaac Sim" (Supervisors: Prof. G. Palli, A. Govoni).',
+    detail: 'My thesis at LAR explored how reinforcement learning can calibrate a robotic manipulator’s digital twin in NVIDIA Isaac Sim. I worked with Prof. G. Palli and A. Govoni.',
     coursework: ['Automatic Control', 'Nonlinear Systems', 'Robotics & Industrial Automation', 'Optimization']
   }
 ];

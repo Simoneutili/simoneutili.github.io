@@ -136,41 +136,11 @@ function pose(reach) {
   return transforms;
 }
 
-// Give every surface sample a permanent destination in the section title.
-// Keeping the pairing stable lets a reverse scroll retrace the same paths.
-const title = document.querySelector('#work span');
-const destinations = new Uint32Array(cloud.length / 9);
-const letteringWidth = 1080;
-function sampleTitle() {
-  const mask = document.createElement('canvas');
-  mask.width = width;
-  mask.height = height;
-  const pen = mask.getContext('2d');
-  pen.font = '600 260px "SF Pro Display", sans-serif';
-  pen.letterSpacing = '-11px';
-  const word = title.textContent;
-  const metrics = pen.measureText(word);
-  const scale = letteringWidth / metrics.width;
-  pen.translate(width / 2, height / 2);
-  pen.scale(scale, scale);
-  pen.fillText(word, -metrics.width / 2, (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2);
-  const maskData = pen.getImageData(0, 0, width, height).data;
-  const inside = [];
-  for (let i = 0; i < width*height; i++) {
-    if (maskData[i*4 + 3] > 128) inside.push(i);
-  }
-  for (let i = 0; i < destinations.length; i++) {
-    destinations[i] = inside[Math.floor(random()*inside.length)];
-  }
-}
-
 const pickup = pose(1)[3];
-function draw(yaw, pitch, phase, morph) {
+function draw(yaw, pitch, phase) {
   const colors = palette[Number(document.documentElement.dataset.theme === 'dark')];
   const cy = cos(yaw), sy = sin(yaw), cp = cos(pitch), sp = sin(pitch);
-  const opening = motion.matches || paused ? 0 : (1 - ease(phase / .85)) * 300;
-  const arc = 4*morph*(1-morph);
-  const tolerance = 4 + 500*morph**8;
+  const opening = motion.matches || paused ? 0 : (1 - ease(phase / .65)) * 95;
   const t = phase % 12;
   const reach = ease((t-1.6)/2) - ease((t-4.1)/2) + ease((t-7)/2) - ease((t-9.5)/2);
   const gap = 9 * (1 - ease((t-3.6)/.5) + ease((t-9)/.5));
@@ -202,17 +172,14 @@ function draw(yaw, pitch, phase, morph) {
     const z = cloud[i+2];
     const rz = z*cy - x*sy;
     const spread = opening * (cloud[i+7] - .5);
-    const fromX = (300 + x*cy + z*sy + spread*ny)*2;
-    const fromY = (250 + y*cp + rz*sp + spread*nx)*2;
-    const dest = destinations[i/9];
-    const u = Math.round(fromX + morph*(dest%width - fromX) + arc*ny*160);
-    const v = Math.round(fromY + morph*(Math.floor(dest/width) - fromY) + arc*(nx*145 + z));
+    const u = Math.round((300 + x*cy + z*sy + spread*ny)*2);
+    const v = Math.round((250 + y*cp + rz*sp + spread*nx)*2);
     if (u < 2 || u >= width-2 || v < 2 || v >= height-2) continue;
     const d = rz*cp - y*sp;
     const cell = (u >> 2) + (v >> 2) * (width / 4);
     if (d > depth[cell]) depth[cell] = d;
     const shade = .42 * (nx*cy + nz*sy) + .82 * ny - .34 * face;
-    const material = morph > .85 ? (Math.abs(u-546) < 40 && v < 405 ? signal : carbon) : cloud[i+6];
+    const material = cloud[i+6];
     const ink = material === steel ? Math.max(.17, .58 + shade*.62) : 1 + shade*.15;
     if (cloud[i+7] > ink) continue;
     projected[count++] = u + v*width;
@@ -223,7 +190,7 @@ function draw(yaw, pitch, phase, morph) {
   }
   for (let j = 0; j < count; j += 5) {
     const idx = projected[j], cell = projected[j+2], material = projected[j+3];
-    if (projected[j+1] + tolerance < depth[cell]) continue;
+    if (projected[j+1] + 4 < depth[cell]) continue;
     const color = colors[material];
     buffer[idx] = buffer[idx+1] = buffer[idx+width] = buffer[idx+width+1] = color;
     if (projected[j+4] > .76 || material >= signal) {
@@ -238,53 +205,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let yaw = .34, pitch = .23, phase = 0, drag, frame, lastTime = 0;
 const pause = document.querySelector('[data-pause]');
 const reset = document.querySelector('[data-reset]');
-const story = document.querySelector('.story');
-story.classList.add('interactive');
-const stage = story.querySelector('.stage');
-const intro = story.querySelector('.intro');
-const study = story.querySelector('.study');
-const index = document.querySelector('#projects');
-const mix = (a, b, weight) => a + (b-a)*weight;
-
-let visible = false, paused = motion.matches;
-let progress = 0, morph = 0, layoutDirty = true;
-function compose() {
-  const track = story.getBoundingClientRect();
-  const panel = stage.getBoundingClientRect();
-  const length = track.height - panel.height;
-  progress = length > 0 ? Math.max(0, Math.min(1, (panel.top - track.top) / length)) : 0;
-  morph = ease((progress - .29) / .34);
-
-  const origin = study.getBoundingClientRect();
-  const end = title.getBoundingClientRect();
-  const center = ease(progress / .4);
-  const land = ease((progress - .68) / .265);
-  const fade = ease((progress - .947) / .012);
-  const startX = origin.left + origin.width / 2;
-  const startY = origin.top + origin.height / 2;
-  const midX = panel.width / 2;
-  const midY = panel.top + Math.min(innerHeight-panel.top, panel.height) * .45;
-  const x = mix(mix(startX, midX, center), end.left + end.width / 2, land);
-  const landingY = end.top + end.height / 2 - Math.max(0, length*(.945-progress));
-  const y = mix(mix(startY, midY, center), landingY, land);
-  const robotScale = Math.min(1.35, panel.height*.88 / origin.height);
-  const wordScale = Math.min(innerWidth*.81, innerHeight*1.35) * width / letteringWidth / origin.width;
-  const zoom = mix(mix(1, robotScale, center), wordScale, morph);
-  const scale = mix(zoom, end.width * width / letteringWidth / origin.width, land);
-
-  canvas.style.transform = `translate3d(${x-startX}px, ${y-startY}px, 0) scale(${scale})`;
-  canvas.style.opacity = 1 - fade;
-  const leave = ease(progress / .23);
-  intro.style.transform = `translate3d(${-leave*35}%, ${-leave*18}%, 0) scale(${1-leave*.2})`;
-  intro.style.opacity = 1 - leave;
-  intro.inert = leave === 1;
-  study.inert = progress > .15;
-  stage.style.setProperty('--guides', 1 - ease(progress/.12));
-  stage.style.setProperty('--wash', morph);
-  index.style.setProperty('--heading', progress === 0 ? 1 : fade);
-  index.style.setProperty('--views', ease((progress - .88)/.11));
-}
-
+let visible = false, paused = motion.matches, departure = 0;
 function setPaused(value) {
   paused = value;
   pause.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
@@ -303,48 +224,27 @@ setPaused(paused);
 
 function animate(time) {
   frame = 0;
-  const manual = layoutDirty;
-  if (layoutDirty) {
-    compose();
-    layoutDirty = false;
-  }
-  if (!visible || progress >= .96) return;
-  const playing = !paused && !drag && progress === 0;
-  if (!playing || manual || time - lastTime >= 32) {
+  if (!visible) return;
+  const playing = !paused && !drag;
+  if (time - lastTime >= 32 || !playing) {
     if (playing) phase += Math.min(time - lastTime, 70) / 1000;
     lastTime = time;
-    const turn = yaw + sin(phase*.55)*.075 + ease(progress/.44)*2.8;
-    draw(turn, pitch + .15*sin(progress*PI), phase, morph);
+    if (playing) {
+      const bounds = canvas.getBoundingClientRect();
+      departure = motion.matches ? 0 : ease((72 - bounds.top) / bounds.height);
+    }
+    draw(yaw + sin(phase*.55)*.075 + departure*2.7, pitch + departure*.14, phase);
   }
   if (playing) requestDraw();
 }
 function requestDraw() {
   if (!frame) frame = requestAnimationFrame(animate);
 }
-function scheduleLayout() {
-  layoutDirty = true;
-  requestDraw();
-}
-document.fonts.ready.then(() => {
-  sampleTitle();
-  scheduleLayout();
-});
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
-  if (visible) {
-    window.addEventListener('scroll', scheduleLayout, { passive: true });
-    scheduleLayout();
-  } else {
-    index.style.removeProperty('--heading');
-    index.style.removeProperty('--views');
-    window.removeEventListener('scroll', scheduleLayout);
-  }
-}).observe(story);
-new ResizeObserver(scheduleLayout).observe(stage);
-motion.addEventListener('change', () => {
-  setPaused(motion.matches);
-  scheduleLayout();
-});
+  requestDraw();
+}).observe(canvas);
+motion.addEventListener('change', () => setPaused(motion.matches));
 new MutationObserver(requestDraw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
 canvas.onpointerdown = event => {
   canvas.setPointerCapture(event.pointerId);

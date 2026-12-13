@@ -1,6 +1,6 @@
 document.documentElement.classList.add('js');
 
-// 1. Light / Dark Theme Toggle
+// Theme
 const themeToggle = document.querySelector('[data-theme-toggle]');
 const themeLabel = document.querySelector('[data-theme-label]');
 const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -32,7 +32,7 @@ if (themeToggle) {
   });
 }
 
-// 2. Mobile Navigation Menu
+// Mobile navigation
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.main-nav');
 if (menuButton && navigation) {
@@ -63,29 +63,7 @@ if (menuButton && navigation) {
   }
 }
 
-// 3. About photos
-const portraitStageImg = document.getElementById('hero-portrait-img');
-const portraitCaption = document.getElementById('hero-portrait-caption');
-const portraitButtons = [...document.querySelectorAll('[data-portrait-src]')];
-
-if (portraitStageImg && portraitButtons.length) {
-  portraitButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const src = btn.getAttribute('data-portrait-src');
-      const alt = btn.getAttribute('data-portrait-alt') || '';
-      const caption = btn.getAttribute('data-portrait-caption') || '';
-      portraitStageImg.setAttribute('src', src);
-      portraitStageImg.setAttribute('alt', alt);
-      if (portraitCaption) portraitCaption.textContent = caption;
-      portraitButtons.forEach(other => {
-        const active = other === btn;
-        other.setAttribute('aria-pressed', String(active));
-      });
-    });
-  });
-}
-
-// 4. Card Mini Media Switcher (Video / Photo preview toggle on each card)
+// Project media
 document.querySelectorAll('[data-switch-media]').forEach(btn => {
   btn.addEventListener('click', () => {
     const slug = btn.getAttribute('data-switch-media');
@@ -225,25 +203,11 @@ document.querySelectorAll('.copy-reference').forEach(button => {
   });
 });
 
-
-const clock = document.querySelector('[data-clock]');
-if (clock) {
-  const localTime = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit', second: '2-digit',
-  });
-  const tick = () => { clock.textContent = localTime.format(); };
-  tick();
-  window.setInterval(tick, 1000);
-}
-
 document.querySelectorAll('.views').forEach(group => {
   const views = group.querySelectorAll('[data-view]');
-  const section = group.closest('section');
-  const list = section.querySelector('.work-list');
+  const list = group.closest('section').querySelector('.work-list');
   views.forEach(button => button.addEventListener('click', () => {
-    const pinned = section.classList.contains('rail') && section.getBoundingClientRect().top < 0;
     list.classList.toggle('is-list', button.dataset.view === 'list');
-    if (pinned && list.classList.contains('is-list')) section.scrollIntoView({behavior: 'instant'});
     views.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
   }));
 });
@@ -271,120 +235,24 @@ if ('IntersectionObserver' in window) {
   });
   document.querySelectorAll('.work-media-frame').forEach(frame => pause.observe(frame));
 
+  const items = document.querySelectorAll('.section-header, .work-card, .pub-card, .position');
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting, boundingClientRect} of entries) {
+      if (isIntersecting) target.classList.add('in-view');
+      else if (boundingClientRect.top >= innerHeight) target.classList.remove('in-view');
+    }
+  }, { rootMargin: '0px 0px 32px' });
+  items.forEach(item => reveal.observe(item));
+
   const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
   const sections = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      const link = links.find(a => a.hash === '#' + entry.target.id);
-      if (entry.isIntersecting) {
-        links.forEach(item => item.removeAttribute('aria-current'));
-        link?.setAttribute('aria-current', 'location');
-      } else link?.removeAttribute('aria-current');
+      if (!entry.isIntersecting) continue;
+      for (const link of links) {
+        if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
     }
   }, { rootMargin: '-15% 0px -80% 0px' });
   document.querySelectorAll('main > section[id]').forEach(section => sections.observe(section));
-}
-
-// A bundle of elliptical paths folds into a torus as the papers pass through view.
-const orbit = document.querySelector('.orbit');
-if (orbit && 'IntersectionObserver' in window) {
-  const ctx = orbit.getContext('2d');
-  const { sin, cos, PI } = Math;
-  let frame = 0;
-  function paintOrbit() {
-    frame = 0;
-    const rect = orbit.getBoundingClientRect();
-    const progress = reducedMotion.matches ? .5 : (innerHeight - rect.top) / (innerHeight + rect.height);
-    const turn = progress * PI;
-    const pitch = .25 + .22*sin(turn * 2);
-    ctx.clearRect(0, 0, orbit.width, orbit.height);
-    ctx.lineWidth = 1.65;
-    for (let ring = 0; ring < 100; ring++) {
-      const a = ring * PI / 50;
-      const twist = 3*a + turn*2;
-      ctx.strokeStyle = `rgba(145, 226, 0, ${.6 + .34*sin(a+turn)})`;
-      ctx.beginPath();
-      for (let i = 0; i <= 64; i++) {
-        const b = i * PI / 32;
-        const radius = 224 + 104*cos(b) + 32*sin(twist);
-        const x = radius * cos(a);
-        const z = radius * sin(a);
-        const y = 95*sin(b) + 60*cos(twist);
-        ctx.lineTo(420 + x*.98 + z*.14, 270 + y*cos(pitch) + z*sin(pitch) - x*.18);
-      }
-      ctx.stroke();
-    }
-  }
-  function queueOrbit() {
-    if (!frame) frame = requestAnimationFrame(paintOrbit);
-  }
-  const observeOrbit = new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      queueOrbit();
-      if (!reducedMotion.matches) window.addEventListener('scroll', queueOrbit, { passive: true });
-    } else {
-      window.removeEventListener('scroll', queueOrbit);
-    }
-  });
-  observeOrbit.observe(orbit);
-  reducedMotion.addEventListener('change', () => {
-    window.removeEventListener('scroll', queueOrbit);
-    observeOrbit.unobserve(orbit);
-    observeOrbit.observe(orbit);
-  });
-}
-
-// Drive the horizontal gallery with ordinary document scroll, including anchor jumps.
-const hackathons = document.querySelector('#hackathons');
-if (hackathons && 'ResizeObserver' in window) {
-  const panel = hackathons.querySelector('.index-stage');
-  const list = panel.querySelector('.work-list');
-  const steps = [...panel.querySelectorAll('[data-step]')];
-  const room = window.matchMedia('(min-height: 570px)');
-  let travel = 0, distance = 0, start = 0, position = 0, frame;
-  function paint() {
-    frame = 0;
-    if (!travel) return;
-    start = hackathons.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(panel).top);
-    const progress = Math.min(1, Math.max(0, (scrollY - start) / distance));
-    const next = progress * travel;
-    if (next === position && list.style.transform) return;
-    position = next;
-    list.style.transform = `translate3d(${-position}px,0,0)`;
-    panel.style.setProperty('--progress', progress);
-    steps[0].disabled = position < 1;
-    steps[1].disabled = position > travel - 1;
-  }
-  function queue() {
-    if (!frame) frame = requestAnimationFrame(paint);
-  }
-  function measure() {
-    const active = room.matches && !reducedMotion.matches && !list.classList.contains('is-list');
-    hackathons.classList.toggle('rail', active);
-    travel = active ? Math.max(0, list.scrollWidth - list.clientWidth) : 0;
-    distance = Math.round(travel * .86);
-    hackathons.style.setProperty('--distance', distance + 'px');
-    if (!travel) list.style.removeProperty('transform');
-    queue();
-  }
-  function moveTo(x) {
-    scrollTo({ top: start + Math.min(travel, Math.max(0, x)) / travel * distance, behavior: 'smooth' });
-  }
-  for (const step of steps) {
-    step.addEventListener('click', () => moveTo(position + Number(step.dataset.step) * list.children[1].offsetLeft));
-  }
-  list.addEventListener('focusin', event => {
-    if (!travel || !event.target.matches(':focus-visible') || event.target.closest('dialog')) return;
-    const card = event.target.closest('.work-card');
-    if (card && (card.offsetLeft < position-1 || card.offsetLeft + card.offsetWidth > position + list.clientWidth + 1)) {
-      moveTo(card.offsetLeft);
-    }
-  });
-  const resize = new ResizeObserver(measure);
-  resize.observe(panel);
-  resize.observe(list.firstElementChild);
-  reducedMotion.addEventListener('change', measure);
-  room.addEventListener('change', measure);
-  panel.querySelector('.views').addEventListener('click', measure);
-  window.addEventListener('scroll', queue, { passive: true });
-  measure();
 }
