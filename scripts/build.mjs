@@ -1,5 +1,5 @@
 import { mkdir, cp, writeFile, rm, access } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { profile, projects, publications } from '../src/content.mjs';
 import { renderHome, renderProject, renderPublication, renderNotFound } from '../src/render.mjs';
@@ -9,8 +9,8 @@ export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export async function build() {
   const dist = resolve(root, 'dist');
   const requiredPublicPaths = new Set([
-    'assets/fonts/inter-400.woff2',
-    'assets/fonts/space-grotesk-600.woff2',
+    'assets/fonts/InterVariable.woff2',
+    'assets/fonts/inter-OFL.txt',
     profile.cv,
     ...profile.portraits.map(p => p.src),
     ...publications.map(p => p.cover),
@@ -27,7 +27,11 @@ export async function build() {
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
-  await cp(resolve(root, 'public'), dist, { recursive: true });
+  const fonts = resolve(root, 'public/assets/fonts');
+  await cp(resolve(root, 'public'), dist, {
+    recursive: true,
+    filter: path => dirname(path) !== fonts || requiredPublicPaths.has('assets/fonts/' + basename(path)),
+  });
   await cp(resolve(root, 'src/styles.css'), resolve(dist, 'styles.css'));
   await cp(resolve(root, 'src/main.js'), resolve(dist, 'main.js'));
   await writeFile(resolve(dist, 'index.html'), renderHome());

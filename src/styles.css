@@ -1,59 +1,9 @@
 @font-face {
-  font-family: 'SF Pro Display';
-  src: url('assets/fonts/sf-pro-display-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
+  font-family: 'Inter Variable';
+  src: url('assets/fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
   font-display: swap;
 }
-
-@font-face {
-  font-family: 'SF Pro Display';
-  src: url('assets/fonts/sf-pro-display-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SF Pro Display';
-  src: url('assets/fonts/sf-pro-display-600.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SF Pro Display';
-  src: url('assets/fonts/sf-pro-display-700.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SF Pro Text';
-  src: url('assets/fonts/sf-pro-text-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SF Pro Text';
-  src: url('assets/fonts/sf-pro-text-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'SF Pro Text';
-  src: url('assets/fonts/sf-pro-text-600.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
 
 :root {
   color-scheme: light;
@@ -67,9 +17,7 @@
   --accent: #76b900;
   --border-hover: rgba(118, 185, 0, .55);
   --link: #477400;
-  --font-display: 'SF Pro Display', Arial, sans-serif;
-  --font-sans: 'SF Pro Text', Arial, sans-serif;
-  --font-mono: ui-monospace, 'Liberation Mono', monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter Variable', system-ui, sans-serif;
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 16px;
@@ -109,6 +57,7 @@ html {
   scroll-padding-top: 70px;
   -webkit-text-size-adjust: 100%;
   font-synthesis: none;
+  font-optical-sizing: auto;
 }
 
 body {
@@ -118,7 +67,7 @@ body {
   font-family: var(--font-sans);
   font-size: 0.96875rem; /* 15.5px */
   line-height: 1.58;
-  letter-spacing: -0.011em;
+  letter-spacing: -.012em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -136,6 +85,8 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+pre, code { font-family: inherit; }
 
 button {
   font: inherit;
@@ -192,7 +143,6 @@ button {
   margin: 0 0 0.5rem;
   padding-left: 0.6rem;
   border-left: 2px solid var(--accent);
-  font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -270,7 +220,7 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
   padding-block: 20px 14px;
   z-index: 1;
 }
-.drawer-header h3 { margin: 0; font: 500 2rem var(--font-display); letter-spacing: -.03em; }
+.drawer-header h3 { margin: 0; font: 500 2rem var(--font-sans); letter-spacing: -.03em; }
 .drawer-header .more { transform: rotate(45deg); }
 .drawer-gallery-grid {
   display: grid;
@@ -288,7 +238,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
   border-radius: var(--radius-sm);
   background: var(--bg-drawer);
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
   font-size: 0.74rem;
   overflow-x: auto;
   color: var(--ink-secondary);
@@ -319,7 +268,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 }
 
 .publication-detail h1 {
-  font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 700;
   letter-spacing: -0.028em;
@@ -357,7 +305,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 
 .publication-facts span {
   display: block;
-  font-family: var(--font-mono);
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -378,7 +325,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 }
 
 .reference-block h2 {
-  font-family: var(--font-display);
   font-size: 1.15rem;
   margin: 0 0 0.5rem;
 }
@@ -389,7 +335,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
   border-radius: var(--radius-sm);
   background: var(--bg-drawer);
   border: 1px solid var(--border);
-  font-family: var(--font-mono);
   font-size: 0.76rem;
   overflow-x: auto;
 }
@@ -438,7 +383,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
   justify-content: center;
   gap: 0.5rem;
   margin: 0 0 1.1rem;
-  font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -447,7 +391,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 }
 
 .paper-venue .award-badge {
-  font-family: var(--font-sans);
   text-transform: none;
   letter-spacing: 0;
 }
@@ -455,7 +398,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 .paper-header h1 {
   max-width: 18em;
   margin: 0 auto;
-  font-family: var(--font-display);
   font-size: clamp(1.85rem, 4.2vw, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.03em;
@@ -466,7 +408,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 .paper-tagline {
   max-width: 36rem;
   margin: 1rem auto 0;
-  font-family: var(--font-display);
   font-size: clamp(1.05rem, 1.9vw, 1.25rem);
   line-height: 1.4;
   letter-spacing: -0.015em;
@@ -606,7 +547,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 
 .paper-section h2 {
   margin: 0 0 0.9rem;
-  font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.4vw, 1.6rem);
   font-weight: 600;
   letter-spacing: -0.022em;
@@ -671,7 +611,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 }
 
 .paper-stats strong {
-  font-family: var(--font-display);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -873,7 +812,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: var(--bg-drawer);
-  font-family: var(--font-mono);
   font-size: 0.8rem;
   line-height: 1.6;
   color: var(--ink-secondary);
@@ -910,7 +848,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 }
 
 .paper-pager span {
-  font-family: var(--font-mono);
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -918,7 +855,6 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 }
 
 .paper-pager strong {
-  font-family: var(--font-display);
   font-size: 0.98rem;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -947,7 +883,7 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 }
 
 .sign-off {
-  font: 600 clamp(3rem, 6vw, 6rem)/1.1 var(--font-display);
+  font: 600 clamp(3rem, 6vw, 6rem)/1.1 var(--font-sans);
   letter-spacing: -.055em;
   display: inline-flex;
   align-items: center;
@@ -993,7 +929,7 @@ dialog::backdrop { background: #08080ac4; backdrop-filter: blur(7px); }
 .photo-tools button {
   display: grid;
   place-items: center;
-  font: 400 24px/1 var(--font-display);
+  font: 400 24px/1 var(--font-sans);
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -1148,26 +1084,27 @@ button { border: 0; background: none; padding: 0; }
 /* Introduction */
 .hero {
   display: grid;
-  grid-template-columns: 52% minmax(0, 1fr);
-  gap: 4%;
+  grid-template-columns: 54% minmax(0, 1fr);
+  gap: 3%;
   align-items: center;
   padding-block: clamp(32px, 3.2vw, 52px);
 }
 .hero h1 {
-  font: 600 clamp(64px, 6.8vw, 98px)/1 var(--font-display);
-  letter-spacing: -.06em;
+  font: 600 clamp(64px, 6.8vw, 98px)/1 var(--font-sans);
+  letter-spacing: -.045em;
   word-spacing: .04em;
   margin: .25em 0 .16em -.04em;
 }
 .hero h1 span { color: var(--accent); }
 .intro p {
-  max-width: 62ch;
+  max-width: 68ch;
   font-size: clamp(16px, 1.24vw, 18px);
   line-height: 1.5;
   color: var(--ink-secondary);
   margin: 0;
   text-wrap: pretty;
 }
+.intro .tagline { text-wrap: balance; color: var(--ink); font-weight: 500; letter-spacing: -.018em; }
 .intro strong { font-weight: 600; color: var(--ink); }
 .intro p + p { margin-top: .65em; }
 .hero-links { gap: 22px; margin-top: clamp(20px, 2vw, 28px); font-weight: 500; }
@@ -1178,7 +1115,7 @@ button { border: 0; background: none; padding: 0; }
 .hero-links a:not(.primary):hover { transform: translateY(-2px); }
 .hero-links .icon:not(.icon-ext) { width: 21px; height: 21px; }
 .base { border-left: 1px solid var(--border); padding-left: 22px; color: var(--muted); font-weight: 400; font-size: .85rem; }
-.opportunity { margin-left: 18px; display: grid; text-align: left; position: relative; font-size: .9rem; font-weight: 500; }
+.opportunity { margin-left: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 1px 14px; text-align: left; position: relative; font-size: .9rem; font-weight: 500; }
 .opportunity span:first-child { display: flex; align-items: center; gap: 4px; }
 .opportunity .icon { color: var(--link); transition: transform .3s; }
 .opportunity:hover .icon { transform: translateX(3px); }
@@ -1288,8 +1225,8 @@ main:has(.hero) { background: var(--bg-subtle); overflow: clip; }
 .section-header { margin-bottom: 20px; gap: 14px; }
 .section h2 {
   margin: 0;
-  font: 600 clamp(32px, 2.95vw, 44px)/1.12 var(--font-display);
-  letter-spacing: -.042em;
+  font: 600 clamp(32px, 2.95vw, 44px)/1.12 var(--font-sans);
+  letter-spacing: -.03em;
 }
 .views {
   padding: 3px;
@@ -1388,7 +1325,7 @@ main:has(.hero) { background: var(--bg-subtle); overflow: clip; }
 .work-list:not(.is-list) .list-only, .is-list .short-name { display: none; }
 .work-caption h3, .pub-body h3 {
   margin: 0;
-  font: 600 clamp(19px, 1.55vw, 23px)/1.16 var(--font-display);
+  font: 600 clamp(19px, 1.55vw, 23px)/1.16 var(--font-sans);
   letter-spacing: -.022em;
 }
 .work-caption h3 a, .pub-body h3 a { transition: color .22s; }
@@ -1454,10 +1391,10 @@ main:has(.hero) { background: var(--bg-subtle); overflow: clip; }
 #experience { padding-block: 54px 60px; }
 #experience .section-header { margin-bottom: 36px; }
 .background-columns { display: grid; grid-template-columns: 1.15fr 1fr; gap: 7%; }
-.background-columns h3 { margin: 0 0 15px; font: 600 1.6rem var(--font-display); letter-spacing: -.02em; }
+.background-columns h3 { margin: 0 0 15px; font: 600 1.6rem var(--font-sans); letter-spacing: -.02em; }
 .position { position: relative; padding-block: 22px 26px; border-top: 1px solid var(--border); }
 .place { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; color: var(--muted); font-size: .82rem; }
-.position h4 { margin: 10px 0 4px; font: 600 1.35rem/1.2 var(--font-display); letter-spacing: -.018em; }
+.position h4 { margin: 10px 0 4px; font: 600 1.35rem/1.2 var(--font-sans); letter-spacing: -.018em; }
 .position p { margin: 10px 0 0; font-size: .92rem; line-height: 1.55; color: var(--ink-secondary); }
 .position .organization { margin-top: 0; font-weight: 500; color: var(--link); }
 .organization span { color: var(--muted); font-weight: 400; }
@@ -1546,11 +1483,11 @@ main:has(.hero) { background: var(--bg-subtle); overflow: clip; }
 }
 
 @media (min-width: 1001px) and (max-height: 950px) {
-  .hero { padding-block: clamp(24px, 3.5vh, 34px); }
+  .hero { padding-block: clamp(20px, 3vh, 32px); }
   .hero h1 { font-size: clamp(64px, 9.6vh, 88px); }
-  .intro p { font-size: clamp(16px, 1.9vh, 18px); }
+  .intro p { font-size: clamp(16px, 1.9vh, 18px); line-height: 1.45; }
   .hero-links { margin-top: 2.4vh; }
-  .section { padding-block: 3.5vh; }
+  .section { padding-block: 3vh; }
   .section-header { margin-bottom: 16px; }
   .section h2 { font-size: clamp(32px, 4.5vh, 42px); }
   #projects .work-list:not(.is-list) .work-media-frame { width: 100%; max-height: 17vh; }
@@ -1582,7 +1519,7 @@ main:has(.hero) { background: var(--bg-subtle); overflow: clip; }
   .menu-toggle[aria-expanded=true]::before { transform: translateY(3.75px) rotate(45deg); }
   .menu-toggle[aria-expanded=true]::after { transform: translateY(-3.75px) rotate(-45deg); }
   .main-nav { display: none; inset: 100% 0 auto; transform: none; background: var(--bg); padding: 20px; border-bottom: 1px solid var(--border); }
-  .main-nav.is-open { display: grid; font: 500 1.5rem var(--font-display); }
+  .main-nav.is-open { display: grid; font: 500 1.5rem var(--font-sans); }
   .background-columns { grid-template-columns: 1fr; gap: 20px; }
   #hackathons .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .opportunity { font-size: .8rem; }
@@ -1590,15 +1527,16 @@ main:has(.hero) { background: var(--bg-subtle); overflow: clip; }
 }
 @media (max-width: 700px) {
   .wordmark svg { width: 43px; }
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 25px 32px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 20px 32px; }
   .intro { display: contents; }
   .opportunity { justify-self: start; }
-  .hero h1, .opportunity { order: -2; }
-  .portraits { order: -1; width: min(94%, 410px); margin: 6px auto 20px; }
+  .hero h1, .opportunity, .intro .tagline { order: -2; }
+  .intro .tagline { margin-bottom: 10px; }
+  .portraits { order: -1; width: min(80%, 345px); margin: 0 auto 6px; }
   .portraits figcaption { margin-top: 9px; gap: 2px; font-size: .77rem; }
   .portraits figcaption button { width: 34px; height: 34px; }
-  .hero h1 { font-size: min(15vw, 74px); margin-block: 20px 14px; }
-  .intro p { font-size: .94rem; line-height: 1.48; }
+  .hero h1 { font-size: min(14vw, 74px); margin-block: 14px 10px; }
+  .intro p { font-size: .94rem; line-height: 1.43; }
   .hero-links { margin-top: 18px; gap: 20px; }
   .hero-links .primary { padding: 9px 16px; }
   .base { display: block; font-size: .75rem; padding-left: 15px; }

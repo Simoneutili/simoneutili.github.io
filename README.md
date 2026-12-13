@@ -1,6 +1,6 @@
 # Simone Utili • Robotics & Embodied AI
 
-A static portfolio built with Node.js 22+ and vanilla JavaScript. Images, video, fonts and PDFs are served locally.
+A static portfolio built with Node.js 22+ and vanilla JavaScript. Images, video, web fonts and PDFs are served locally. The interface uses the native San Francisco system font on Apple devices and Inter Variable 4.1 on other platforms. The web build ships only Inter Variable and its license.
 
 ## Development
 

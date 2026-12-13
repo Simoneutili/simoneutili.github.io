@@ -111,6 +111,9 @@ test('light and dark theme toggle updates data-theme, label, meta theme-color, a
 test('the opening profile provides the CV, background and thesis contact', async () => {
   const { document } = await interactive();
   const intro = document.querySelector('#about');
+  assert.equal(intro.querySelector('.tagline').textContent, profile.tagline);
+  assert.deepEqual([...intro.querySelectorAll('.intro p:not(.tagline)')].map(p => p.textContent),
+    profile.bio.map(text => text.replaceAll('**', '')));
   for (const name of ['TU Delft', 'Motion1', 'University of Bologna', profile.currentStatus.timing]) {
     assert.ok(intro.textContent.includes(name));
   }

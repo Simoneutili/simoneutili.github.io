@@ -119,8 +119,6 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
   <meta property="og:image" content="https://simoneutili.github.io/assets/media/liminal-award-team.jpg">
   <meta name="author" content="Simone Utili">
   <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="${prefix}assets/fonts/sf-pro-display-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${prefix}assets/fonts/sf-pro-text-400.woff2" as="font" type="font/woff2" crossorigin>
   <script>${themeInitScript}</script>
   <link rel="stylesheet" href="${prefix}styles.css">
   <script src="${prefix}main.js" defer></script>
@@ -273,6 +271,7 @@ export function renderHome() {
           <span>${e(status.timing)}</span>
         </button>
         <h1 id="hero-title">${e(profile.name)}<span>.</span></h1>
+        <p class="tagline">${e(profile.tagline)}</p>
         ${profile.bio.map(paragraph => `<p>${emphasize(paragraph)}</p>`).join('')}
         <div class="hero-links">
           <a class="primary" href="${e(profile.cv)}" target="_blank" rel="noopener">View CV ${icons.arrowUpRight}</a>

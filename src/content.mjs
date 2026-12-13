@@ -11,9 +11,10 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/simone-utili-372916166/',
   scholar: 'https://doi.org/10.1109/AIM65483.2026.11658146',
   cv: 'documents/simone-utili-cv.pdf',
+  tagline: 'Bridging intelligent control and physically grounded robot learning.',
   bio: [
-    'I’m an **MSc Robotics student at TU Delft** and an **Embodied AI Engineer at Motion1**. I studied Automation Engineering at the University of Bologna.',
-    'I like taking an idea from simulation to a real robot. I combine reinforcement and imitation learning with control and motion planning to help mobile and two-armed robots handle multi-step tasks.'
+    'I’m an **MSc Robotics student at TU Delft** and an **Embodied AI Engineer at Motion1**. I studied Automation Engineering at the University of Bologna. Curious and quick to adapt, I seek out unfamiliar challenges and test new ideas on real robots.',
+    'I work in physical AI, using reinforcement and imitation learning for general-purpose manipulation. I focus on combining learned policies with dynamics-aware control and long-horizon planning for bimanual and mobile manipulators.'
   ],
   currentStatus: {
     title: 'Open to MSc thesis projects',
