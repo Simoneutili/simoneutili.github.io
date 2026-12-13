@@ -289,6 +289,64 @@ document.querySelectorAll('.views').forEach(group => {
   }));
 });
 
+// Keep the description outside the playing preview and clear of the sticky header.
+const header = document.querySelector('.site-header');
+let activeTip;
+function positionTip() {
+  if (!activeTip) return;
+  const card = activeTip.parentElement;
+  const {top, bottom, left, width} = card.getBoundingClientRect();
+  const spaceAbove = top - header.offsetHeight;
+  const spaceBelow = window.innerHeight - bottom;
+  const below = spaceAbove < activeTip.offsetHeight + 16 && spaceBelow > spaceAbove;
+  const section = card.closest('section');
+  const row = (below ? section.nextElementSibling : section).querySelector('.section-header');
+  const half = activeTip.offsetWidth / 2;
+  const center = left + width / 2;
+  const controls = row.firstElementChild.nextElementSibling;
+  const min = row.firstElementChild.getBoundingClientRect().right + half + 14;
+  const max = (controls ? controls.getBoundingClientRect().left - 14 : row.getBoundingClientRect().right) - half;
+
+  // Use the gap beside the heading only if the pointer can still touch its card.
+  const limit = width / 2 + half - 28;
+  const target = min <= max ? Math.min(max, Math.max(min, center)) : center;
+  const shift = Math.min(limit, Math.max(-limit, target - center));
+  const x = Math.max(half + 10, Math.min(center + shift, window.innerWidth - half - 10));
+  activeTip.style.setProperty('--shift', (x - center) + 'px');
+  activeTip.classList.toggle('below', below);
+}
+function hideTip() {
+  activeTip?.classList.remove('visible');
+  activeTip = null;
+}
+document.querySelectorAll('.project-tip').forEach(tip => {
+  const card = tip.parentElement;
+  function show() {
+    if (card.closest('.is-list') || card.querySelector('dialog[open]')) return;
+    hideTip();
+    activeTip = tip;
+    positionTip();
+    tip.classList.add('visible');
+  }
+  function hide() {
+    if (activeTip === tip) hideTip();
+  }
+  card.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') show();
+  });
+  card.addEventListener('pointerleave', hide);
+  card.addEventListener('focusin', event => {
+    if (event.target.matches('a[aria-describedby]:focus-visible')) show();
+  });
+  card.addEventListener('focusout', hide);
+  card.addEventListener('click', hide);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') hideTip();
+});
+document.addEventListener('scroll', positionTip);
+window.addEventListener?.('resize', positionTip);
+
 const demo = document.querySelector('[data-demo]');
 if (demo && !reducedMotion.matches) demo.play?.().catch(() => {});
 document.querySelectorAll('.work-media-frame').forEach(frame => {

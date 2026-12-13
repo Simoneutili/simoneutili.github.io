@@ -207,6 +207,14 @@ test('compact and detailed previews share labelled controls for every project an
     const files = [...new Set([project.videoPreview, ...project.gallery.map(item => item.src)])];
     assert.deepEqual(choices.map(button => button.dataset.mediaSrc), files);
     assert.ok(choices.every(button => button.textContent.trim() && button.getAttribute('aria-label')));
+    const tip = card.querySelector('[role=tooltip]');
+    assert.equal(tip.querySelector('strong').textContent, project.previewTitle);
+    assert.equal(tip.querySelector('span').textContent, project.summary);
+    assert.ok(project.summary && project.summary !== project.focus);
+    assert.match(tip.querySelector('path').getAttribute('d'), /^M/);
+    for (const link of card.querySelectorAll('.media-overlay-link, h3 a')) {
+      assert.equal(link.getAttribute('aria-describedby'), tip.id);
+    }
     assert.equal(card.querySelector('p.short-name').textContent, project.focus);
     assert.equal(card.querySelector('p.list-only').textContent, project.summary);
     prev.click();

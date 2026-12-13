@@ -15,6 +15,6 @@ Edit `src/content.mjs` to update the profile, projects, publications and experie
 
 The templates are in `src/render.mjs`, styling in `src/styles.css` and interface behavior in `src/main.js`.
 
-Scroll down and back up through Projects, Publications and Hackathons to check how each card scales into view. Hover or tab through the cards to check the green outline. Use the labelled buttons or arrow keys to switch previews. Switch between grid and list to check that the selected media stays in place. The plus button opens details and media. Expand the skills and coursework under Experience and Education.
+Scroll down and back up through Projects, Publications and Hackathons to check how each card scales into view. Hover or tab to a project preview to check the green outline and summary. Escape dismisses the label. The grid uses the focus line, and the tooltip, list and details panel share the same summary. Use the labelled buttons or arrow keys to switch previews. Switch between grid and list to check that the selected media stays in place. The plus button opens details and media. Expand the skills and coursework under Experience and Education.
 
 The three opening portraits fan out as the page loads and fold together on scroll. Select a side photo, swipe or use the arrow keys to change the featured image. Select the central photo to open the full image and check that closing the viewer keeps the last image selected. Reduced motion disables the transitions.

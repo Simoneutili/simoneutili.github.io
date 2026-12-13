@@ -131,9 +131,22 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
 </html>`;
 }
 
+const previewMarks = {
+  real2sim: 'M2 12c4 0 3-8 7-8s3 16 7 16 3-8 6-8',
+  photosyntech: 'M4 20V4m16 0v16M8 16h6a3 3 0 0 0 0-6h-4a2 2 0 0 1 0-4h5m-2-2 2 2-2 2',
+  'haptic-teaching': 'M12 2v3m0 3v2m0 4v2m0 3v3M2 12h6m-3-3 3 3-3 3m17-3h-6m3-3-3 3 3 3',
+  'mobile-manipulator': 'M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm0 0h9a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h13m-3-3 3 3-3 3',
+  liminal: 'M3 19V9l4-4 3 3-2 2m13 9V9l-4-4-3 3 2 2M8 14h8v7H8z',
+  openhumanoid: 'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+  nursearm: 'M4 13 13 4a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7-7Zm4.5-4.5 7 7',
+  'samxl-blade-climber': 'M5 4v16m14-16v16M9 10l3-3 3 3m-6 6 3-3 3 3',
+  'moneyheister-amr': 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+};
+
 function renderProjectCard(p) {
   const galleryItems = p.gallery;
   const drawerId = `drawer-${p.slug}`;
+  const tipId = `preview-${p.slug}`;
   const preview = { type: 'video', src: p.videoPreview, label: 'Demo', caption: p.demoCaption };
   const media = galleryItems[0].src === p.videoPreview ? galleryItems : [preview, ...galleryItems];
   const links = `<div class="work-links-inline">
@@ -147,16 +160,20 @@ function renderProjectCard(p) {
         ${p.event ? external(p.event, 'Event', 'nv-link') : ''}
       </div>`;
   return `<article class="work-card" id="card-${e(p.slug)}">
+    <div class="project-tip" id="${tipId}" role="tooltip">
+      <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="${previewMarks[p.slug]}"/></svg>${e(p.previewTitle)}</strong>
+      <span>${e(p.summary)}</span>
+    </div>
     <div class="work-media-frame" aria-live="polite" data-media-frame="${e(p.slug)}">
       <video muted loop playsinline preload="none" poster="${e(p.cover || p.image)}" data-preview aria-label="${e(p.title)} preview">
         <source src="${e(p.videoPreview)}" type="video/mp4">
       </video>
       ${p.award && p.category === 'hackathon' ? `<span class="rank">${e(p.award)}</span>` : ''}
-      <a class="media-overlay-link" href="work/${e(p.slug)}/" aria-label="Open ${e(p.name)}"></a>
+      <a class="media-overlay-link" aria-describedby="${tipId}" href="work/${e(p.slug)}/" aria-label="Open ${e(p.name)}"></a>
     </div>
     <div class="work-caption">
       <div class="work-meta-top list-only">${e(p.institution)} · ${e(p.period)}</div>
-      <h3><a href="work/${e(p.slug)}/"><span class="short-name">${e(p.name)}</span><span class="list-only">${e(p.title)}</span></a></h3>
+      <h3><a href="work/${e(p.slug)}/" aria-describedby="${tipId}"><span class="short-name">${e(p.name)}</span><span class="list-only">${e(p.title)}</span></a></h3>
       <p class="short-name">${e(p.focus)}</p>
       <p class="list-only">${e(p.summary)}</p>
       <div class="card-actions">
