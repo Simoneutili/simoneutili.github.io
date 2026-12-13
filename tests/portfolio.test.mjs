@@ -4,7 +4,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
 import { parseHTML } from 'linkedom';
-import { projects, publications } from '../src/content.mjs';
+import { profile, projects, publications } from '../src/content.mjs';
 
 const dist = resolve(import.meta.dirname, '../dist');
 const pages = [
@@ -123,21 +123,40 @@ test('about portrait switcher cycles through personal robotics photographs', asy
   assert.equal(thumbs[0].getAttribute('aria-pressed'), 'false');
 });
 
-test('homepage shows every project without the filter toolbar or research summary paragraph', async () => {
+test('all selected portraits open from the hero and cycle in both directions', async () => {
+  const { document } = await interactive();
+  const items = [...document.querySelectorAll('.hero [data-lightbox-src]')];
+  assert.deepEqual(items.map(item => item.dataset.lightboxSrc), profile.portraits.map(p => p.src));
+  const viewer = document.getElementById('media-lightbox');
+  items.at(-1).click();
+  assert.ok(viewer.open);
+  viewer.querySelector('[data-next]').click();
+  assert.equal(viewer.querySelector('img').src, profile.portraits[0].src);
+  viewer.querySelector('[data-previous]').click();
+  assert.equal(viewer.querySelector('img').src, profile.portraits.at(-1).src);
+});
+
+test('projects, publications and hackathons keep independent sections and layouts', async () => {
   const { document } = await interactive();
   assert.equal(document.querySelector('[data-filter]'), null);
   assert.equal(document.querySelector('#projects .section-desc'), null);
   assert.ok(document.querySelector('#projects #work'));
-  assert.ok(document.querySelector('#hackathons'));
-  const list = document.querySelector('.work-list');
-  const controls = [...document.querySelectorAll('[data-view]')];
-  for (const control of controls.reverse()) {
-    control.click();
-    assert.equal(list.classList.contains('is-list'), control.dataset.view === 'list');
-    assert.equal(control.getAttribute('aria-pressed'), 'true');
-    assert.equal(list.querySelectorAll('.work-card').length, projects.length);
+  const sections = [...document.querySelectorAll('main > section[id]')].map(section => section.id);
+  assert.deepEqual(sections.slice(0, 3), ['projects', 'publications', 'hackathons']);
+  assert.equal(document.querySelectorAll('#publications .pub-card').length, publications.length);
+  for (const [id, category] of [['projects', 'research'], ['hackathons', 'hackathon']]) {
+    const section = document.getElementById(id);
+    assert.ok(document.querySelector(`.main-nav a[href="#${id}"]`));
+    const list = section.querySelector('.work-list');
+    const cards = [...list.querySelectorAll('.work-card:not([hidden])')];
+    const expected = projects.filter(item => item.category === category);
+    assert.deepEqual(cards.map(card => card.id), expected.map(item => `card-${item.slug}`));
+    section.querySelector('[data-view="list"]').click();
+    assert.ok(list.classList.contains('is-list'));
+    assert.equal(document.querySelectorAll('.work-list.is-list').length, 1);
+    section.querySelector('[data-view="grid"]').click();
+    assert.equal(list.classList.contains('is-list'), false);
   }
-  assert.equal(document.querySelectorAll('#projects .work-card:not([hidden])').length, projects.length);
 });
 
 test('project dialogs, mini media switcher, and lightbox modal operate interactively', async () => {

@@ -41,8 +41,9 @@ function header(prefix, home) {
         </svg>
       </a>
       <nav class="main-nav" id="main-nav" aria-label="Section navigation">
-        <a href="${anchor('projects')}">Work</a>
+        <a href="${anchor('projects')}">Projects</a>
         <a href="${anchor('publications')}">Publications</a>
+        <a href="${anchor('hackathons')}">Hackathons</a>
         <a href="${anchor('about')}">About</a>
         <a href="${anchor('experience')}">Experience</a>
       </nav>
@@ -56,6 +57,7 @@ function header(prefix, home) {
         </button>
       </div>
     </div>
+    ${home ? '<div class="reading-line" aria-hidden="true"></div>' : ''}
   </header>`;
 }
 
@@ -64,8 +66,7 @@ function footer(prefix) {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-bio">
-          <p class="footer-name">${e(profile.name)}</p>
-          <p class="footer-tagline">${e(profile.role)} · ${e(profile.location)}</p>
+          <a class="sign-off" href="mailto:${e(profile.email)}">Get in touch ${icons.arrowUpRight}</a>
         </div>
         <div class="footer-links-col">
           <a class="nv-link" href="mailto:${e(profile.email)}"><span>${e(profile.email)}</span>${icons.arrowUpRight}</a>
@@ -85,9 +86,16 @@ function footer(prefix) {
   </footer>
   <dialog class="lightbox" id="media-lightbox" aria-label="Media viewer">
     <div class="lightbox-content">
-      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close media viewer">✕ Close</button>
+      <div class="photo-tools">
+        <button data-lightbox-close aria-label="Close media viewer">×</button>
+        <div class="photo-nav" hidden>
+          <button data-previous aria-label="Previous photo">${icons.chevronRight}</button>
+          <span data-position></span>
+          <button data-next aria-label="Next photo">${icons.chevronRight}</button>
+        </div>
+      </div>
       <div class="lightbox-stage" id="lightbox-stage"></div>
-      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
     </div>
   </dialog>
   <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>`;
@@ -101,7 +109,7 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <title>${e(title)}</title>
   <meta name="description" content="${e(description)}">
   <meta property="og:title" content="${e(title)}">
@@ -129,12 +137,13 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
 function renderProjectCard(p) {
   const galleryItems = p.gallery;
   const drawerId = `drawer-${p.slug}`;
-  return `<article class="work-card reveal-item" id="card-${e(p.slug)}">
+  return `<article class="work-card" id="card-${e(p.slug)}">
     <div class="work-media-col">
       <div class="work-media-frame" data-media-frame="${e(p.slug)}">
         <video muted loop playsinline preload="none" poster="${e(p.cover || p.image)}" data-preview aria-label="${e(p.title)} preview">
           <source src="${e(p.videoPreview)}" type="video/mp4">
         </video>
+        ${p.award && p.category === 'hackathon' ? `<span class="rank">${e(p.award)}</span>` : ''}
         <a class="media-overlay-link" href="work/${e(p.slug)}/" aria-label="Open ${e(p.name)}"></a>
       </div>
       ${galleryItems.length > 1 ? `
@@ -190,12 +199,11 @@ function renderProjectCard(p) {
 function renderPublicationCard(pub) {
   const venue = pub.shortVenue || pub.venue;
   const bibId = `bibtex-${pub.slug}`;
-  return `<article class="pub-card reveal-item" id="pub-${e(pub.slug)}">
+  return `<article class="pub-card" id="pub-${e(pub.slug)}">
     <div class="pub-body">
       <div class="work-meta-top">
         <span>${e(venue)}</span>
         ${venue.includes(pub.year) ? '' : `<span aria-hidden="true">·</span><span>${e(pub.year)}</span>`}
-        <span class="award-badge">${e(pub.award || pub.status)}</span>
       </div>
       <h3><a href="publications/${e(pub.slug)}/">${e(pub.title)}</a></h3>
       <div class="work-actions">
@@ -217,6 +225,26 @@ function renderPublicationCard(pub) {
   </article>`;
 }
 
+const count = items => String(items.length).padStart(2, '0');
+
+function renderIndex(id, title, items) {
+  const titleId = id === 'projects' ? 'work' : 'hackathons-title';
+  return `<section class="container section" id="${id}" aria-labelledby="${titleId}">
+      <div class="section-header">
+        <h2 id="${titleId}">${title}<sup>${count(items)}</sup></h2>
+        <div class="views" role="group" aria-label="${title} layout">
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
+          </button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="List view">
+            <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="work-list">${items.map(renderProjectCard).join('')}</div>
+    </section>`;
+}
+
 export function renderHome() {
   const first = profile.portraits[0];
   return documentShell({
@@ -226,7 +254,15 @@ export function renderHome() {
     body: `
     <section class="hero container" aria-labelledby="hero-title">
       <div class="intro">
-        <div class="location">Delft, NL <time data-clock></time></div>
+        <div class="hero-meta">
+          <div class="snapshots" role="group" aria-label="Robotics field photos">
+            ${profile.portraits.map(photo => `
+              <button type="button" data-lightbox-src="${photo.src}" data-lightbox-caption="${e(photo.caption)}" aria-label="Enlarge photo: ${e(photo.caption)}">
+                <img src="${photo.src}" alt="${e(photo.alt)}" width="100" height="114">
+              </button>`).join('')}
+          </div>
+          <div class="location">Delft, NL <time data-clock></time></div>
+        </div>
         <h1 id="hero-title">${e(profile.name)}<span>.</span></h1>
         <p>Embodied AI Engineer at <strong>Motion1</strong><br>MSc Robotics at <strong>TU Delft</strong></p>
         <div class="hero-links">
@@ -258,24 +294,17 @@ export function renderHome() {
         </div>
       </div>
     </section>
-    <section class="container section" id="projects" aria-labelledby="work">
-      <div class="section-header" id="hackathons">
-        <h2 id="work">Selected work<sup>${String(projects.length).padStart(2, '0')}</sup></h2>
-        <div class="views" role="group" aria-label="Project layout">
-          <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view">
-            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
-          </button>
-          <button type="button" data-view="list" aria-pressed="false" aria-label="List view">
-            <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18"/></svg>
-          </button>
+    ${renderIndex('projects', 'Projects', projects.filter(p => p.category === 'research'))}
+    <section class="section" id="publications" aria-labelledby="publication-title">
+      <div class="container papers">
+        <div class="paper-intro">
+          <h2 id="publication-title">Publications<sup>${count(publications)}</sup></h2>
+          <canvas width="840" height="540" class="orbit" aria-hidden="true"></canvas>
         </div>
+        <div class="paper-index">${publications.map(renderPublicationCard).join('')}</div>
       </div>
-      <div class="work-list">${projects.toSorted((a,b) => a.order - b.order).map(renderProjectCard).join('')}</div>
     </section>
-    <section class="section container" id="publications">
-      <h2>Publications</h2>
-      <div>${publications.map(renderPublicationCard).join('')}</div>
-    </section>
+    ${renderIndex('hackathons', 'Hackathons', projects.filter(p => p.category === 'hackathon'))}
     <section class="section container bio" id="about">
       <figure>
         <img id="hero-portrait-img" loading="lazy" src="${first.src}" alt="${e(first.alt)}">
@@ -390,7 +419,7 @@ export function renderProject(p) {
     bodyClass: 'paper-page',
     body: `<article class="paper${isHackathon ? ' paper-story' : ''}">
       <header class="paper-header">
-        <a class="back-link" href="../../index.html#projects">← All projects</a>
+        <a class="back-link" href="../../index.html#${isHackathon ? 'hackathons' : 'projects'}">← All ${isHackathon ? 'hackathons' : 'projects'}</a>
         <p class="paper-venue">
           <span>${e(p.institution)}</span>
           <span class="work-meta-dot" aria-hidden="true">·</span>

@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#faf9f6"/>
+  <rect width="64" height="64" rx="12" fill="#ffffff"/>
   <path fill="#141414" transform="translate(6 17) skewX(-10)" d="M29 0H12C-1 0-3 17 10 18H17Q21 18 20 21Q20 23 16 23H3V30H18C31 30 33 12 20 12H12Q8 12 9 9Q9 7 13 7H29ZM31 0V18Q31 31 44 31T57 18V0H49V18Q49 24 44 24T39 18V0Z"/>
 </svg>

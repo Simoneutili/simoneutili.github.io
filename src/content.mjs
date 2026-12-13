@@ -61,7 +61,6 @@ export const projects = [
   // ==================== HACKATHONS ====================
   {
     slug: 'liminal',
-    order: 2,
     name: 'Liminal',
     focus: 'Two arms working together',
     cover: 'assets/media/liminal-vr-rig.jpg',
@@ -135,7 +134,6 @@ export const projects = [
 
   {
     slug: 'openhumanoid',
-    order: 1,
     name: 'OpenHumanoid',
     focus: 'Voice control for the Unitree G1',
     category: 'hackathon',
@@ -201,7 +199,6 @@ export const projects = [
 
   {
     slug: 'nursearm',
-    order: 5,
     name: 'NurseArm',
     focus: 'Assistive medication sorting',
     category: 'hackathon',
@@ -273,7 +270,6 @@ export const projects = [
 
   {
     slug: 'samxl-blade-climber',
-    order: 6,
     name: 'Blade climber',
     focus: 'Wind turbine inspection',
     category: 'hackathon',
@@ -333,7 +329,6 @@ export const projects = [
 
   {
     slug: 'moneyheister-amr',
-    order: 9,
     name: 'MoneyHeister',
     focus: 'Autonomous package transport',
     category: 'hackathon',
@@ -381,7 +376,7 @@ export const projects = [
   // ==================== RESEARCH & ENGINEERING PROJECTS ====================
   {
     slug: 'real2sim',
-    order: 4,
+    cover: 'assets/media/real2sim-fleet.jpg',
     name: 'Real2Sim',
     focus: 'Calibrating digital twins',
     category: 'research',
@@ -484,7 +479,6 @@ export const projects = [
 
   {
     slug: 'photosyntech',
-    order: 3,
     name: 'Photosyntech',
     focus: 'Autonomous flower picking',
     category: 'research',
@@ -580,7 +574,7 @@ export const projects = [
 
   {
     slug: 'haptic-teaching',
-    order: 7,
+    cover: 'assets/media/haptic-setup.jpg',
     name: 'Haptic guidance',
     focus: 'Teaching robots through touch',
     category: 'research',
@@ -662,7 +656,7 @@ export const projects = [
 
   {
     slug: 'mobile-manipulator',
-    order: 8,
+    cover: 'assets/media/barista-robot.png',
     name: 'Robot bartender',
     focus: 'Whole-body motion planning',
     category: 'research',

@@ -11,7 +11,7 @@ function applyTheme(theme, persist = false) {
   document.documentElement.setAttribute('data-theme', normalized);
   if (themeLabel) themeLabel.textContent = normalized === 'dark' ? 'Dark' : 'Light';
   if (themeToggle) themeToggle.setAttribute('aria-pressed', String(normalized === 'dark'));
-  if (themeMeta) themeMeta.setAttribute('content', normalized === 'dark' ? '#141412' : '#faf9f6');
+  if (themeMeta) themeMeta.setAttribute('content', normalized === 'dark' ? '#060606' : '#ffffff');
   if (persist) {
     try {
       window.localStorage?.setItem('su-theme', normalized);
@@ -151,15 +151,43 @@ document.querySelectorAll('[data-drawer-toggle]').forEach(button => {
 });
 
 const lightbox = document.getElementById('media-lightbox');
+const photoStage = document.getElementById('lightbox-stage');
+let photos = [], photoIndex = 0;
+function showPhoto(index) {
+  photoIndex = (index + photos.length) % photos.length;
+  const source = photos[photoIndex].dataset;
+  const photo = document.createElement('img');
+  photo.src = source.lightboxSrc;
+  photo.alt = source.lightboxCaption;
+  photoStage.replaceChildren(photo);
+  document.getElementById('lightbox-caption').textContent = photo.alt;
+  lightbox.querySelector('[data-position]').textContent = `${photoIndex + 1} / ${photos.length}`;
+}
 document.querySelectorAll('[data-lightbox-src]').forEach(button => {
   button.addEventListener('click', () => {
-    const photo = document.createElement('img');
-    photo.src = button.dataset.lightboxSrc;
-    photo.alt = button.dataset.lightboxCaption;
-    document.getElementById('lightbox-stage').replaceChildren(photo);
-    document.getElementById('lightbox-caption').textContent = photo.alt;
+    const group = button.closest('.snapshots, .work-drawer, .paper');
+    photos = [...group.querySelectorAll('[data-lightbox-src]')];
+    lightbox.querySelector('.photo-nav').hidden = photos.length < 2;
+    showPhoto(photos.indexOf(button));
     lightbox.showModal();
   });
+});
+lightbox.querySelector('[data-previous]').addEventListener('click', () => showPhoto(photoIndex - 1));
+lightbox.querySelector('[data-next]').addEventListener('click', () => showPhoto(photoIndex + 1));
+lightbox.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
+  if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
+});
+let swipeStart;
+photoStage.addEventListener('touchstart', event => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+});
+photoStage.addEventListener('touchend', event => {
+  if (!swipeStart) return;
+  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+  if (Math.abs(dx) > Math.max(50, Math.abs(dy))) showPhoto(photoIndex - Math.sign(dx));
+  swipeStart = null;
 });
 
 // Copy citation reference
@@ -208,11 +236,14 @@ if (clock) {
   window.setInterval(tick, 1000);
 }
 
-const views = document.querySelectorAll('[data-view]');
-views.forEach(button => button.addEventListener('click', () => {
-  document.querySelector('.work-list').classList.toggle('is-list', button.dataset.view === 'list');
-  views.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-}));
+document.querySelectorAll('.views').forEach(group => {
+  const views = group.querySelectorAll('[data-view]');
+  const list = group.closest('section').querySelector('.work-list');
+  views.forEach(button => button.addEventListener('click', () => {
+    list.classList.toggle('is-list', button.dataset.view === 'list');
+    views.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+  }));
+});
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const demo = document.querySelector('[data-demo]');
@@ -237,23 +268,64 @@ if ('IntersectionObserver' in window) {
   });
   document.querySelectorAll('.work-media-frame').forEach(frame => pause.observe(frame));
 
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-revealed');
-        reveal.unobserve(entry.target);
-      }
-    }
-  });
-  document.querySelectorAll('.reveal-item').forEach(item => reveal.observe(item));
-
   const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
   const sections = new IntersectionObserver(entries => {
     for (const entry of entries) {
       const link = links.find(a => a.hash === '#' + entry.target.id);
-      if (entry.isIntersecting) link?.setAttribute('aria-current', 'location');
-      else link?.removeAttribute('aria-current');
+      if (entry.isIntersecting) {
+        links.forEach(item => item.removeAttribute('aria-current'));
+        link?.setAttribute('aria-current', 'location');
+      } else link?.removeAttribute('aria-current');
     }
   }, { rootMargin: '-15% 0px -80% 0px' });
   document.querySelectorAll('main > section[id]').forEach(section => sections.observe(section));
+}
+
+// A bundle of elliptical paths folds into a torus as the papers pass through view.
+const orbit = document.querySelector('.orbit');
+if (orbit && 'IntersectionObserver' in window) {
+  const ctx = orbit.getContext('2d');
+  const { sin, cos, PI } = Math;
+  let frame = 0;
+  function paintOrbit() {
+    frame = 0;
+    const rect = orbit.getBoundingClientRect();
+    const progress = reducedMotion.matches ? .5 : (innerHeight - rect.top) / (innerHeight + rect.height);
+    const turn = progress * PI;
+    const pitch = .25 + .22*sin(turn * 2);
+    ctx.clearRect(0, 0, orbit.width, orbit.height);
+    ctx.lineWidth = 1.65;
+    for (let ring = 0; ring < 100; ring++) {
+      const a = ring * PI / 50;
+      const twist = 3*a + turn*2;
+      ctx.strokeStyle = `rgba(145, 226, 0, ${.6 + .34*sin(a+turn)})`;
+      ctx.beginPath();
+      for (let i = 0; i <= 64; i++) {
+        const b = i * PI / 32;
+        const radius = 224 + 104*cos(b) + 32*sin(twist);
+        const x = radius * cos(a);
+        const z = radius * sin(a);
+        const y = 95*sin(b) + 60*cos(twist);
+        ctx.lineTo(420 + x*.98 + z*.14, 270 + y*cos(pitch) + z*sin(pitch) - x*.18);
+      }
+      ctx.stroke();
+    }
+  }
+  function queueOrbit() {
+    if (!frame) frame = requestAnimationFrame(paintOrbit);
+  }
+  const observeOrbit = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) {
+      queueOrbit();
+      if (!reducedMotion.matches) window.addEventListener('scroll', queueOrbit, { passive: true });
+    } else {
+      window.removeEventListener('scroll', queueOrbit);
+    }
+  });
+  observeOrbit.observe(orbit);
+  reducedMotion.addEventListener('change', () => {
+    window.removeEventListener('scroll', queueOrbit);
+    observeOrbit.unobserve(orbit);
+    observeOrbit.observe(orbit);
+  });
 }

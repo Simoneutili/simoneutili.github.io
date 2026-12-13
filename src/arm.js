@@ -115,8 +115,8 @@ const buffer = new Uint32Array(pixels.data.buffer);
 const depth = new Float32Array(buffer.length / 16);
 const projected = new Float32Array(cloud.length / 9 * 5);
 const palette = [
-  [0xff161515, 0xff110f0f, 0xff074bff, 0xff0024cb, 0xff358aff],
-  [0xfff3f5f4, 0xffffffff, 0xff1257ff, 0xff0632dc, 0xff459bff]
+  [0xff1a1918, 0xff090909, 0xff00b976, 0xff007849, 0xff30dc9e],
+  [0xfff7f5f5, 0xffffffff, 0xff00cc82, 0xff009054, 0xff55ffbf]
 ];
 
 function ease(t) {
@@ -140,7 +140,8 @@ const pickup = pose(1)[3];
 function draw(yaw, pitch, phase) {
   const colors = palette[Number(document.documentElement.dataset.theme === 'dark')];
   const cy = cos(yaw), sy = sin(yaw), cp = cos(pitch), sp = sin(pitch);
-  const opening = motion.matches || paused ? 0 : (1 - ease(phase / .85)) * 300;
+  const exit = ease((departure - .16) / .77);
+  const opening = motion.matches || paused ? 0 : Math.max(1 - ease(phase / .85), exit) * 300;
   const t = phase % 12;
   const reach = ease((t-1.6)/2) - ease((t-4.1)/2) + ease((t-7)/2) - ease((t-9.5)/2);
   const gap = 9 * (1 - ease((t-3.6)/.5) + ease((t-9)/.5));
@@ -205,7 +206,7 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let yaw = .34, pitch = .23, phase = 0, drag, frame, lastTime = 0;
 const pause = document.querySelector('[data-pause]');
 const reset = document.querySelector('[data-reset]');
-let visible = false, paused = motion.matches;
+let visible = false, paused = motion.matches, departure = 0;
 function setPaused(value) {
   paused = value;
   pause.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
@@ -229,7 +230,11 @@ function animate(time) {
   if (time - lastTime >= 32 || !playing) {
     if (playing) phase += Math.min(time - lastTime, 70) / 1000;
     lastTime = time;
-    draw(yaw + sin(phase*.55)*.075, pitch, phase);
+    if (playing) {
+      const bounds = canvas.getBoundingClientRect();
+      departure = Math.max(0, -bounds.top / bounds.height);
+    }
+    draw(yaw + sin(phase*.55)*.075 + departure*.7, pitch, phase);
   }
   if (playing) requestDraw();
 }
