@@ -13,8 +13,8 @@ A static portfolio built with Node.js 22+ and vanilla JavaScript. Images, video,
 
 Edit `src/content.mjs` to update the profile, projects, publications and experience. Each project uses its name and focus in the grid, its full title and summary in the list, and a dedicated page for the case study. Gallery items can supply a shortLabel for compact controls. The research and hackathon sections follow the order within each category. The first section uses the portrait list, biography and thesis availability from the profile. Publication covers are thumbnails of the first page of each PDF. Keep the original media in `public/assets/media/` and documents in `public/documents/`.
 
-The templates are in `src/render.mjs`, styling in `src/styles.css` and interface behavior in `src/main.js`. The home page loads `src/arm.js` separately. It samples a procedural robot into a point cloud and draws the articulated model on a canvas.
+The templates are in `src/render.mjs`, styling in `src/styles.css` and interface behavior in `src/main.js`.
 
 Scroll down and back up through Projects, Publications and Hackathons to check how each card scales into view. Hover or tab through the cards to check the green outline. Use the labelled buttons or arrow keys to switch previews. Switch between grid and list to check that the selected media stays in place. The plus button opens details and media. Expand the skills and coursework under Experience and Education.
 
-Drag the arm horizontally or use the arrow keys to rotate it. Home resets the view. With reduced motion enabled the arm starts paused and scroll animations are disabled.
+The three opening portraits fan out as the page loads and fold together on scroll. Select a side photo, swipe or use the arrow keys to change the featured image. Select the central photo to open the full image and check that closing the viewer keeps the last image selected. Reduced motion disables the transitions.

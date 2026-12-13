@@ -23,16 +23,19 @@ export const profile = {
   portraits: [
     {
       src: 'assets/media/profile-g1.jpg',
+      label: 'Unitree G1 · ETH Zurich',
       alt: 'Simone Utili operating the Unitree G1 humanoid robot at ETH Zurich',
       caption: 'Testing locomotion on the Unitree G1 at ETH Zurich'
     },
     {
       src: 'assets/media/profile-builder.jpg',
+      label: 'Prototyping · TU Delft',
       alt: 'Simone Utili assembling and testing an autonomous mobile robot at TU Delft',
       caption: 'Prototyping mobile hardware at TU Delft'
     },
     {
       src: 'assets/media/profile-exomars.jpg',
+      label: 'ExoMars · ESA ESTEC',
       alt: 'Simone Utili next to the ExoMars Rosalind Franklin Rover at ESA ESTEC',
       caption: 'ExoMars Rosalind Franklin Rover at ESA ESTEC'
     }

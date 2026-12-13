@@ -124,7 +124,6 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
   <script>${themeInitScript}</script>
   <link rel="stylesheet" href="${prefix}styles.css">
   <script src="${prefix}main.js" defer></script>
-  ${home ? '<script type="module" src="arm.js"></script>' : ''}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
   ${header(prefix, home)}
@@ -269,18 +268,10 @@ export function renderHome() {
     body: `
     <section class="hero container" id="about" aria-labelledby="hero-title">
       <div class="intro">
-        <div class="hero-meta">
-          <div class="snapshots" role="group" aria-label="Robotics field photos">
-            ${profile.portraits.map(photo => `
-              <button type="button" data-lightbox-src="${photo.src}" data-lightbox-caption="${e(photo.caption)}" aria-label="Enlarge photo: ${e(photo.caption)}">
-                <img src="${photo.src}" alt="${e(photo.alt)}" width="100" height="114">
-              </button>`).join('')}
-          </div>
-          <button type="button" class="opportunity" data-drawer-toggle="thesis" aria-controls="thesis" aria-expanded="false">
-            <span>${e(status.title)} ${icons.chevronRight}</span>
-            <span>${e(status.timing)}</span>
-          </button>
-        </div>
+        <button type="button" class="opportunity" data-drawer-toggle="thesis" aria-controls="thesis" aria-expanded="false">
+          <span>${e(status.title)} ${icons.chevronRight}</span>
+          <span>${e(status.timing)}</span>
+        </button>
         <h1 id="hero-title">${e(profile.name)}<span>.</span></h1>
         ${profile.bio.map(paragraph => `<p>${emphasize(paragraph)}</p>`).join('')}
         <div class="hero-links">
@@ -292,23 +283,21 @@ export function renderHome() {
           <span class="base">${e(profile.location)}</span>
         </div>
       </div>
-      <div class="study">
-        <svg viewBox="0 0 600 500" fill="none" aria-hidden="true" class="guides">
-          <path d="M32 65h12m-6-6v12m510-6h12m-6-6v12M32 440h12m-6-6v12m510-6h12m-6-6v12" stroke="currentColor"/>
-          <ellipse cx="371" cy="428" rx="157" ry="38" stroke="currentColor" stroke-dasharray="2 5"/>
-        </svg>
-        <canvas id="arm" width="1200" height="1000" tabindex="0" role="img" aria-label="Articulated robot arm. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
-        <span class="hint"><svg width="24" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 12C-4 11 0 3 13 3s17 8 3 9m2-3-3 3 3 3"/></svg>Drag to rotate</span>
-        <div class="motion-controls">
-          <button data-reset hidden>Reset view</button>
-          <button data-pause aria-label="Pause animation">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path class="stop" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
-              <path class="start" d="M4 2l9 6-9 6z"/>
-            </svg>
-          </button>
+      <figure class="portraits" aria-label="Robotics field photos">
+        <div class="snapshots">
+          ${profile.portraits.map((photo, index) => `
+            <button type="button" data-slot="${index}" data-lightbox-src="${e(photo.src)}"
+              data-lightbox-caption="${e(photo.caption)}" data-label="${e(photo.label)}"
+              aria-label="${index ? 'Select' : 'Enlarge'} ${e(photo.label)}">
+              <img src="${e(photo.src)}" alt="${e(photo.alt)}" draggable="false"${index ? '' : ' fetchpriority="high"'}>
+            </button>`).join('')}
         </div>
-      </div>
+        <figcaption>
+          <button type="button" data-portrait-prev aria-label="Previous portrait">${icons.chevronRight}</button>
+          <span aria-live="polite">${e(profile.portraits[0].label)}</span>
+          <button type="button" data-portrait-next aria-label="Next portrait">${icons.chevronRight}</button>
+        </figcaption>
+      </figure>
     </section>
     <dialog class="work-drawer" id="thesis" aria-label="MSc thesis opportunities">
       <div class="drawer-header">

@@ -175,14 +175,15 @@ function showPhoto(index) {
   document.getElementById('lightbox-caption').textContent = photo.alt;
   lightbox.querySelector('[data-position]').textContent = `${photoIndex + 1} / ${photos.length}`;
 }
-document.querySelectorAll('[data-lightbox-src]').forEach(button => {
-  button.addEventListener('click', () => {
-    const group = button.closest('.snapshots, .work-drawer, .paper');
-    photos = [...group.querySelectorAll('[data-lightbox-src]')];
-    lightbox.querySelector('.photo-nav').hidden = photos.length < 2;
-    showPhoto(photos.indexOf(button));
-    lightbox.showModal();
-  });
+function openGallery(button) {
+  const group = button.closest('.snapshots, .work-drawer, .paper');
+  photos = [...group.querySelectorAll('[data-lightbox-src]')];
+  lightbox.querySelector('.photo-nav').hidden = photos.length < 2;
+  showPhoto(photos.indexOf(button));
+  lightbox.showModal();
+}
+document.querySelectorAll('.work-drawer [data-lightbox-src], .paper [data-lightbox-src]').forEach(button => {
+  button.addEventListener('click', () => openGallery(button));
 });
 lightbox.querySelector('[data-previous]').addEventListener('click', () => showPhoto(photoIndex - 1));
 lightbox.querySelector('[data-next]').addEventListener('click', () => showPhoto(photoIndex + 1));
@@ -190,17 +191,59 @@ lightbox.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showPhoto(photoIndex - 1);
   if (event.key === 'ArrowRight') showPhoto(photoIndex + 1);
 });
-let swipeStart;
-photoStage.addEventListener('touchstart', event => {
-  swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-});
-photoStage.addEventListener('touchend', event => {
-  if (!swipeStart) return;
-  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
-  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
-  if (Math.abs(dx) > Math.max(50, Math.abs(dy))) showPhoto(photoIndex - Math.sign(dx));
-  swipeStart = null;
-});
+function onSwipe(stage, move) {
+  let start;
+  stage.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  });
+  stage.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) {
+      if (event.cancelable) event.preventDefault();
+      move(-Math.sign(dx));
+    }
+    start = null;
+  });
+}
+onSwipe(photoStage, step => showPhoto(photoIndex + step));
+
+const portraits = document.querySelector('.portraits');
+if (portraits) {
+  const stack = portraits.querySelector('.snapshots');
+  const cards = [...stack.querySelectorAll('button')];
+  const caption = portraits.querySelector('figcaption span');
+  let current = 0;
+  function select(index) {
+    current = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => {
+      card.dataset.slot = (i - current + cards.length) % cards.length;
+      card.setAttribute('aria-label', (i === current ? 'Enlarge ' : 'Select ') + card.dataset.label);
+    });
+    caption.textContent = cards[current].dataset.label;
+  }
+  portraits.querySelector('[data-portrait-prev]').addEventListener('click', () => select(current - 1));
+  portraits.querySelector('[data-portrait-next]').addEventListener('click', () => select(current + 1));
+  portraits.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    if (stack.contains(event.target)) cards[current].focus({preventScroll: true});
+  });
+  onSwipe(stack, step => select(current + step));
+  cards.forEach((card, index) => {
+    card.addEventListener('click', () => {
+      if (current === index) openGallery(card);
+      else select(index);
+    });
+  });
+  lightbox.addEventListener('close', () => {
+    if (photos[0] !== cards[0]) return;
+    select(photoIndex);
+    cards[current].focus({preventScroll: true});
+  });
+}
 
 // Copy citation reference
 let toastTimer;

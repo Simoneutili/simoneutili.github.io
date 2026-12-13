@@ -144,13 +144,29 @@ test('all selected portraits open from the hero and cycle in both directions', a
   const { document } = await interactive();
   const items = [...document.querySelectorAll('.hero [data-lightbox-src]')];
   assert.deepEqual(items.map(item => item.dataset.lightboxSrc), profile.portraits.map(p => p.src));
+  assert.equal(document.querySelector('#about canvas, script[src$="arm.js"]'), null);
   const viewer = document.getElementById('media-lightbox');
+  const current = () => document.querySelector('.snapshots [data-slot="0"]');
+  const label = document.querySelector('.portraits figcaption span');
+  assert.equal(current(), items[0]);
+  document.querySelector('[data-portrait-next]').click();
+  assert.equal(current(), items[1]);
+  assert.equal(label.textContent, profile.portraits[1].label);
+  document.querySelector('[data-portrait-prev]').click();
+  assert.equal(current(), items[0]);
   items.at(-1).click();
+  assert.equal(viewer.open, false);
+  assert.equal(current(), items.at(-1));
+  assert.equal(label.textContent, profile.portraits.at(-1).label);
+  current().click();
   assert.ok(viewer.open);
   viewer.querySelector('[data-next]').click();
   assert.equal(viewer.querySelector('img').src, profile.portraits[0].src);
   viewer.querySelector('[data-previous]').click();
   assert.equal(viewer.querySelector('img').src, profile.portraits.at(-1).src);
+  viewer.querySelector('[data-previous]').click();
+  viewer.querySelector('[data-lightbox-close]').click();
+  assert.equal(current(), items[1]);
 });
 
 test('projects, publications and hackathons keep independent sections and layouts', async () => {
