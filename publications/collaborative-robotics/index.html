@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#ffffff">
   <title>La Robotica Collaborativa in Emilia-Romagna · Simone Utili</title>
   <meta name="description" content="Empirical mapping and technical analysis of collaborative robotics adoption, safety standards, and vision integration across manufacturing enterprises and research laboratories in Emilia-Romagna, Italy.">
   <meta property="og:title" content="La Robotica Collaborativa in Emilia-Romagna · Simone Utili">
@@ -14,8 +14,6 @@
   <meta property="og:image" content="https://simoneutili.github.io/assets/media/liminal-award-team.jpg">
   <meta name="author" content="Simone Utili">
   <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="../../assets/fonts/sf-pro-display-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/sf-pro-text-400.woff2" as="font" type="font/woff2" crossorigin>
   <script>(function(){try{var q=new URLSearchParams(window.location.search).get('theme');var saved=localStorage.getItem('su-theme');var t=(q==='dark'||q==='light')?q:(saved==='dark'?'dark':'light');document.documentElement.dataset.theme=t;document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.dataset.theme='light';}})();</script>
   <link rel="stylesheet" href="../../styles.css">
   <script src="../../main.js" defer></script>
@@ -25,29 +23,28 @@
   <header class="site-header" id="site-header">
     <div class="header-inner container">
       <a class="wordmark" href="../../index.html" aria-label="Simone Utili home">
-        <span class="wordmark-name">Simone Utili</span>
+        <svg viewBox="0 0 63 32" width="52" height="32" fill="currentColor" aria-hidden="true">
+          <path transform="translate(5 0) skewX(-10)" d="M29 0H12C-1 0-3 17 10 18H17Q21 18 20 21Q20 23 16 23H3V30H18C31 30 33 12 20 12H12Q8 12 9 9Q9 7 13 7H29ZM31 0V18Q31 31 44 31T57 18V0H49V18Q49 24 44 24T39 18V0Z"/>
+        </svg>
       </a>
-
       <nav class="main-nav" id="main-nav" aria-label="Section navigation">
-        <a href="../../index.html#about" data-section-link="about">About</a>
-        <a href="../../index.html#projects" data-section-link="projects">Research</a>
-        <a href="../../index.html#publications" data-section-link="publications">Publications</a>
-        <a href="../../index.html#hackathons" data-section-link="hackathons">Hackathons</a>
-        <a href="../../index.html#experience" data-section-link="experience">Experience</a>
-        <a class="nav-cv" href="../../documents/simone-utili-cv.pdf" target="_blank" rel="noopener">CV<svg class="icon icon-ext" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="../../index.html#about">About</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#publications">Publications</a>
+        <a href="../../index.html#hackathons">Hackathons</a>
+        <a href="../../index.html#experience">Experience</a>
       </nav>
-
       <div class="header-controls">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Toggle light / dark mode">
-          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="theme-toggle-label" data-theme-label>Light</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span hidden data-theme-label>Light</span>
         </button>
+        <a class="contact-link" href="mailto:simoutili@gmail.com">Get in touch <svg class="icon icon-ext" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
           <span>Menu</span>
         </button>
       </div>
     </div>
+    
   </header>
   <main id="main"><article class="publication-detail container">
       <a class="back-link" href="../../index.html#publications">← Back to Publications</a>
@@ -56,7 +53,7 @@
           <p class="nv-kicker">Industry White Paper · 2025–2026</p>
           <h1>La Robotica Collaborativa in Emilia-Romagna</h1>
           <p class="case-deck" lang="it">Stato dell’arte, trend globali e analisi dell’ecosistema regionale (Emilia-Romagna, Italy)</p>
-          <p class="work-authors">Clust-ER MECH Working Group (Co-authored by <strong class="author-self">Simone Utili</strong>, CRIT Research, ART-ER, UNIBO, UNIMORE, UNIFE)</p>
+          <p class="work-authors">Clust-ER MECH Working Group (Co-authored by <strong>Simone Utili</strong>, CRIT Research, ART-ER, UNIBO, UNIMORE, UNIFE)</p>
           <p class="publication-detail-description">Empirical mapping and technical analysis of collaborative robotics adoption, safety standards, and vision integration across manufacturing enterprises and research laboratories in Emilia-Romagna, Italy.</p>
           <p>Co-author &amp; Research Analyst · Contributed to survey design, stakeholder interviews, and adoption analysis across Emilia-Romagna, Italy.</p>
           <div class="work-actions">
@@ -91,8 +88,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-bio">
-          <p class="footer-name">Simone Utili</p>
-          <p class="footer-tagline">MSc Robotics · TU Delft · Delft, Netherlands</p>
+          <a class="sign-off" href="mailto:simoutili@gmail.com">Get in touch <svg class="icon icon-ext" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <div class="footer-links-col">
           <a class="nv-link" href="mailto:simoutili@gmail.com"><span>simoutili@gmail.com</span><svg class="icon icon-ext" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -110,14 +106,20 @@
       </div>
     </div>
   </footer>
-  <div class="lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
-    <div class="lightbox-backdrop" data-lightbox-close></div>
+  <dialog class="lightbox" id="media-lightbox" aria-label="Media viewer">
     <div class="lightbox-content">
-      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close media viewer">✕ Close</button>
+      <div class="photo-tools">
+        <button data-lightbox-close aria-label="Close media viewer">×</button>
+        <div class="photo-nav" hidden>
+          <button data-previous aria-label="Previous photo"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span data-position></span>
+          <button data-next aria-label="Next photo"><svg class="icon icon-chevron-right" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
       <div class="lightbox-stage" id="lightbox-stage"></div>
-      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
     </div>
-  </div>
+  </dialog>
   <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
