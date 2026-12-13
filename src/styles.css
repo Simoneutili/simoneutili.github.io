@@ -1443,7 +1443,7 @@ html:not(.js) :is(.views,.study,.more,.mini-gallery-bar,.portraits,.header-contr
 }
 @media (max-width: 700px) {
   .wordmark svg { width: 43px; }
-  .hero { display: block; padding-block: 36px 32px; }
+  .hero { display: block; padding-block: 24px 32px; }
   .hero h1 { font-size: min(16.7vw, 90px); margin-block: 24px 12px; }
   .hero-meta { gap: clamp(32px, 11vw, 52px); }
   .snapshots button { width: clamp(64px, 18vw, 82px); padding: 3px; }
@@ -1493,7 +1493,6 @@ html:not(.js) :is(.views,.study,.more,.mini-gallery-bar,.portraits,.header-contr
   from { opacity: .08; translate: 0 38px; }
   to { opacity: 1; translate: 0; }
 }
-@keyframes fade-guide { to { opacity: 0; } }
 @keyframes progress { to { transform: scaleX(1); } }
 @keyframes fan {
   from { transform: translateX(var(--from)) rotate(0deg) scale(.85); opacity: .4; }
@@ -1515,11 +1514,6 @@ html:not(.js) :is(.views,.study,.more,.mini-gallery-bar,.portraits,.header-contr
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hint, .guides {
-      animation: fade-guide linear both;
-      animation-timeline: scroll(root);
-      animation-range: 6vh 30vh;
-    }
     .reading-line { animation: progress linear both; animation-timeline: scroll(root); }
     .snapshots button:first-child { --drift: -15%; --from: 72%; }
     .snapshots button:nth-child(2) { --from: 0%; }
@@ -1534,20 +1528,20 @@ html:not(.js) :is(.views,.study,.more,.mini-gallery-bar,.portraits,.header-contr
       animation-timeline: view();
       animation-range: entry 0% entry 45%;
     }
-    .work-list:not(.is-list) .work-card {
+    #hackathons:not(.rail) .work-list:not(.is-list) .work-card {
       animation: unfold cubic-bezier(.17,.6,.35,1) both;
       animation-timeline: view();
       animation-range: entry 0% entry 55%;
     }
     @media (min-width: 701px) {
-      .work-list:not(.is-list) .work-card:nth-child(even) { animation-range: entry 4% entry 68%; }
+      #hackathons:not(.rail) .work-list:not(.is-list) .work-card:nth-child(even) { animation-range: entry 4% entry 68%; }
     }
-    .work-list:not(.is-list) .work-media-frame :is(video,img) {
+    .section:not(.rail) .work-list:not(.is-list) .work-media-frame :is(video,img) {
       scale: 1.09;
       animation: drift linear both;
       animation-timeline: view();
     }
-    .section h2, .pub-card, .is-list .work-card, .timeline-card, .bio p, .sign-off {
+    .section:not(#projects) h2, .pub-card, .is-list .work-card, .timeline-card, .bio p, .sign-off {
       animation: lift ease-out both;
       animation-timeline: view();
       animation-range: entry 0% cover 15%;
@@ -1562,6 +1556,165 @@ html:not(.js) :is(.views,.study,.more,.mini-gallery-bar,.portraits,.header-contr
       background: linear-gradient(var(--border), var(--border)) left top / 100% 1px no-repeat;
       animation-name: lift, draw-line;
       animation-range: entry 0% cover 16%, entry 0% cover 35%;
+    }
+  }
+}
+
+main { --bar: 71px; }
+@media (max-width: 840px) { main { --bar: 69px; } }
+
+/* The pinned drawing and the section below it share the same heading position. */
+.scroll-cue { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  main:has(.story.interactive) {
+    background: var(--bg-subtle);
+    overflow: clip;
+  }
+  .story.interactive::after { content: ''; display: block; height: 165svh; }
+  .interactive .stage {
+    position: sticky;
+    top: var(--bar);
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--bar));
+    overflow: clip;
+    background: color-mix(in srgb, var(--bg-subtle) calc(var(--wash, 0) * 100%), var(--bg));
+  }
+  .stage .study::before, .stage .hint, .stage .motion-controls, .stage .guides { opacity: var(--guides, 1); }
+  .stage .study[inert], .stage:has(.study[inert]) .scroll-cue { pointer-events: none; }
+  .stage #arm { will-change: transform; }
+  .interactive .scroll-cue {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 12px;
+    position: absolute;
+    bottom: 4svh;
+    opacity: var(--guides, 1);
+    color: var(--muted);
+    font-size: .82rem;
+    font-weight: 500;
+  }
+  .scroll-cue span {
+    display: block;
+    width: 18px;
+    height: 27px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 12px;
+  }
+  .scroll-cue span::after {
+    display: block;
+    content: '';
+    width: 4px;
+    height: 7px;
+    margin: 4px auto;
+    border-radius: 3px;
+    background: var(--accent);
+    animation: wheel 1.7s ease-in-out infinite;
+  }
+  @keyframes wheel {
+    0% { opacity: 0; transform: translateY(0); }
+    30% { opacity: 1; }
+    95%,100% { opacity: 0; transform: translateY(9px); }
+  }
+  .story.interactive + #projects {
+    position: relative;
+    margin-top: -72svh;
+    box-shadow: none;
+    background: transparent;
+  }
+  .interactive + #projects h2 { opacity: var(--heading, 1); }
+  .interactive + #projects .views { opacity: var(--views, 1); }
+  .story ~ #about {
+    background: var(--bg);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
+  }
+  @media (max-height: 780px), (max-width: 700px) {
+    .interactive .scroll-cue { bottom: 10px; }
+    .interactive .hero { padding-bottom: 60px; }
+  }
+}
+
+.rail-controls { display: none; }
+#hackathons.rail { padding-block: 0; }
+.rail::after { content: ''; display: block; height: var(--distance); }
+.rail .index-stage {
+  position: sticky;
+  top: var(--bar);
+  min-height: calc(100svh - var(--bar));
+  padding-block: clamp(24px, 5svh, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#hackathons.rail .work-list {
+  display: flex;
+  position: relative;
+  will-change: transform;
+}
+.rail .work-card { flex: 0 0 min(48%, 83svh); min-width: 0; }
+#hackathons.rail .work-card .work-media-frame { aspect-ratio: 1.65; }
+.rail .rail-controls { display: flex; align-items: center; gap: 12px; margin-top: 30px; }
+.rail .rail-controls button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+}
+.rail .rail-controls button:disabled { opacity: .25; cursor: default; }
+.rail .rail-controls button:hover:not(:disabled) { background: var(--accent); color: black; }
+[data-step="-1"] { transform: rotate(180deg); }
+.rail .rail-meter {
+  display: block;
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  margin-right: 20px;
+  background: var(--border);
+}
+.rail-meter::before {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 25%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform: translateX(calc(var(--progress, 0) * 300%));
+}
+@media (max-width: 840px) {
+  .rail .work-card { flex-basis: min(87%, 59svh); }
+  #hackathons.rail .work-card .work-media-frame { aspect-ratio: 1.2; }
+}
+
+@keyframes stack {
+  0% { translate: 0 70px; scale: .88; }
+  26%, 54% { translate: 0 0; scale: 1; filter: brightness(1); }
+  100% { translate: 0 0; scale: .91; filter: brightness(.76); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 610px) {
+    #projects .work-list:not(.is-list) .work-card {
+      align-self: start;
+      position: sticky;
+      top: calc(var(--bar) + 4svh);
+      transform-origin: center top;
+      animation: stack linear both;
+      animation-timeline: view();
+      animation-range: entry 0% contain 100%;
+    }
+    #projects .work-list:not(.is-list) .work-card:last-child {
+      animation-name: unfold;
+      animation-range: entry 0% entry 60%;
+    }
+    @media (min-width: 701px) {
+      #projects .work-list:not(.is-list) .work-card:nth-last-child(2) {
+        animation-name: unfold;
+        animation-range: entry 0% entry 60%;
+      }
     }
   }
 }

@@ -238,9 +238,12 @@ if (clock) {
 
 document.querySelectorAll('.views').forEach(group => {
   const views = group.querySelectorAll('[data-view]');
-  const list = group.closest('section').querySelector('.work-list');
+  const section = group.closest('section');
+  const list = section.querySelector('.work-list');
   views.forEach(button => button.addEventListener('click', () => {
+    const pinned = section.classList.contains('rail') && section.getBoundingClientRect().top < 0;
     list.classList.toggle('is-list', button.dataset.view === 'list');
+    if (pinned && list.classList.contains('is-list')) section.scrollIntoView({behavior: 'instant'});
     views.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
   }));
 });
@@ -328,4 +331,60 @@ if (orbit && 'IntersectionObserver' in window) {
     observeOrbit.unobserve(orbit);
     observeOrbit.observe(orbit);
   });
+}
+
+// Drive the horizontal gallery with ordinary document scroll, including anchor jumps.
+const hackathons = document.querySelector('#hackathons');
+if (hackathons && 'ResizeObserver' in window) {
+  const panel = hackathons.querySelector('.index-stage');
+  const list = panel.querySelector('.work-list');
+  const steps = [...panel.querySelectorAll('[data-step]')];
+  const room = window.matchMedia('(min-height: 570px)');
+  let travel = 0, distance = 0, start = 0, position = 0, frame;
+  function paint() {
+    frame = 0;
+    if (!travel) return;
+    start = hackathons.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(panel).top);
+    const progress = Math.min(1, Math.max(0, (scrollY - start) / distance));
+    const next = progress * travel;
+    if (next === position && list.style.transform) return;
+    position = next;
+    list.style.transform = `translate3d(${-position}px,0,0)`;
+    panel.style.setProperty('--progress', progress);
+    steps[0].disabled = position < 1;
+    steps[1].disabled = position > travel - 1;
+  }
+  function queue() {
+    if (!frame) frame = requestAnimationFrame(paint);
+  }
+  function measure() {
+    const active = room.matches && !reducedMotion.matches && !list.classList.contains('is-list');
+    hackathons.classList.toggle('rail', active);
+    travel = active ? Math.max(0, list.scrollWidth - list.clientWidth) : 0;
+    distance = Math.round(travel * .86);
+    hackathons.style.setProperty('--distance', distance + 'px');
+    if (!travel) list.style.removeProperty('transform');
+    queue();
+  }
+  function moveTo(x) {
+    scrollTo({ top: start + Math.min(travel, Math.max(0, x)) / travel * distance, behavior: 'smooth' });
+  }
+  for (const step of steps) {
+    step.addEventListener('click', () => moveTo(position + Number(step.dataset.step) * list.children[1].offsetLeft));
+  }
+  list.addEventListener('focusin', event => {
+    if (!travel || !event.target.matches(':focus-visible') || event.target.closest('dialog')) return;
+    const card = event.target.closest('.work-card');
+    if (card && (card.offsetLeft < position-1 || card.offsetLeft + card.offsetWidth > position + list.clientWidth + 1)) {
+      moveTo(card.offsetLeft);
+    }
+  });
+  const resize = new ResizeObserver(measure);
+  resize.observe(panel);
+  resize.observe(list.firstElementChild);
+  reducedMotion.addEventListener('change', measure);
+  room.addEventListener('change', measure);
+  panel.querySelector('.views').addEventListener('click', measure);
+  window.addEventListener('scroll', queue, { passive: true });
+  measure();
 }

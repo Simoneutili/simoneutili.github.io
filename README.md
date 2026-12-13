@@ -15,4 +15,6 @@ Edit `src/content.mjs` to update the profile, projects, publications and experie
 
 The templates are in `src/render.mjs`, styling in `src/styles.css` and interface behavior in `src/main.js`. The home page loads `src/arm.js` separately. It samples a procedural robot into a point cloud and draws the articulated model on a canvas.
 
-Check both grids and their independent list views, gallery navigation, theme and mobile menu in Chrome. Scroll through the publications section to check the animated illustration. Drag the arm horizontally or use the arrow keys to rotate it. Home resets the view. With reduced motion enabled, the arm starts paused and previews wait for explicit input.
+Scroll from the top in Chrome to test the arm turning into the Projects heading, stacking cards, the illustration beside Publications and the horizontal Hackathons gallery. Scroll back to check the reverse transitions. The navigation links skip to individual sections, and both project collections offer a list view.
+
+Drag the arm horizontally or use the arrow keys to rotate it. Home resets the view. With reduced motion enabled the arm starts paused, the galleries use a grid, and the page skips pinned transitions.

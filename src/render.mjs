@@ -230,10 +230,11 @@ const count = items => String(items.length).padStart(2, '0');
 function renderIndex(id, title, items) {
   const titleId = id === 'projects' ? 'work' : 'hackathons-title';
   return `<section class="container section" id="${id}" aria-labelledby="${titleId}">
+    <div class="index-stage">
       <div class="section-header">
-        <h2 id="${titleId}">${title}<sup>${count(items)}</sup></h2>
+        <h2 id="${titleId}"><span>${title}</span><sup>${count(items)}</sup></h2>
         <div class="views" role="group" aria-label="${title} layout">
-          <button type="button" data-view="grid" aria-pressed="true" aria-label="Grid view">
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="Gallery view">
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
           </button>
           <button type="button" data-view="list" aria-pressed="false" aria-label="List view">
@@ -242,6 +243,13 @@ function renderIndex(id, title, items) {
         </div>
       </div>
       <div class="work-list">${items.map(renderProjectCard).join('')}</div>
+      ${id === 'hackathons' ? `
+        <div class="rail-controls">
+          <div class="rail-meter" aria-hidden="true"></div>
+          <button data-step="-1" aria-label="Previous hackathon">${icons.chevronRight}</button>
+          <button data-step="1" aria-label="Next hackathon">${icons.chevronRight}</button>
+        </div>` : ''}
+    </div>
     </section>`;
 }
 
@@ -252,48 +260,53 @@ export function renderHome() {
     description: 'Robotics projects and publications by Simone Utili, Embodied AI Engineer at Motion1 and MSc Robotics student at TU Delft.',
     home: true,
     body: `
-    <section class="hero container" aria-labelledby="hero-title">
-      <div class="intro">
-        <div class="hero-meta">
-          <div class="snapshots" role="group" aria-label="Robotics field photos">
-            ${profile.portraits.map(photo => `
-              <button type="button" data-lightbox-src="${photo.src}" data-lightbox-caption="${e(photo.caption)}" aria-label="Enlarge photo: ${e(photo.caption)}">
-                <img src="${photo.src}" alt="${e(photo.alt)}" width="100" height="114">
-              </button>`).join('')}
+    <div class="story">
+      <div class="stage">
+        <section class="hero container" aria-labelledby="hero-title">
+          <div class="intro">
+            <div class="hero-meta">
+              <div class="snapshots" role="group" aria-label="Robotics field photos">
+                ${profile.portraits.map(photo => `
+                  <button type="button" data-lightbox-src="${photo.src}" data-lightbox-caption="${e(photo.caption)}" aria-label="Enlarge photo: ${e(photo.caption)}">
+                    <img src="${photo.src}" alt="${e(photo.alt)}" width="100" height="114">
+                  </button>`).join('')}
+              </div>
+              <div class="location">Delft, NL <time data-clock></time></div>
+            </div>
+            <h1 id="hero-title">${e(profile.name)}<span>.</span></h1>
+            <p>Embodied AI Engineer at <strong>Motion1</strong><br>MSc Robotics at <strong>TU Delft</strong></p>
+            <div class="hero-links">
+              <a class="primary" href="#projects">View work
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+              </a>
+              <a href="${e(profile.github)}" target="_blank" rel="noopener" aria-label="GitHub">${icons.code}</a>
+              <a href="${e(profile.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 3.5Q2 2 3.5 2h17Q22 2 22 3.5v17q0 1.5-1.5 1.5h-17Q2 22 2 20.5ZM5 9h3v10H5Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9v10h3v-5q0-2.5 1.8-2.5 1.7 0 1.7 2.5v5h3v-5.7q0-4.6-3.5-4.6-2 0-3.1 1.7V9Z"/></svg>
+              </a>
+              <a href="${e(profile.cv)}" target="_blank" rel="noopener" class="cv">CV ${icons.arrowUpRight}</a>
+            </div>
           </div>
-          <div class="location">Delft, NL <time data-clock></time></div>
-        </div>
-        <h1 id="hero-title">${e(profile.name)}<span>.</span></h1>
-        <p>Embodied AI Engineer at <strong>Motion1</strong><br>MSc Robotics at <strong>TU Delft</strong></p>
-        <div class="hero-links">
-          <a class="primary" href="#projects">View work
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
-          </a>
-          <a href="${e(profile.github)}" target="_blank" rel="noopener" aria-label="GitHub">${icons.code}</a>
-          <a href="${e(profile.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 3.5Q2 2 3.5 2h17Q22 2 22 3.5v17q0 1.5-1.5 1.5h-17Q2 22 2 20.5ZM5 9h3v10H5Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9v10h3v-5q0-2.5 1.8-2.5 1.7 0 1.7 2.5v5h3v-5.7q0-4.6-3.5-4.6-2 0-3.1 1.7V9Z"/></svg>
-          </a>
-          <a href="${e(profile.cv)}" target="_blank" rel="noopener" class="cv">CV ${icons.arrowUpRight}</a>
-        </div>
-      </div>
-      <div class="study">
-        <svg viewBox="0 0 600 500" fill="none" aria-hidden="true" class="guides">
-          <path d="M32 65h12m-6-6v12m510-6h12m-6-6v12M32 440h12m-6-6v12m510-6h12m-6-6v12" stroke="currentColor"/>
-          <ellipse cx="371" cy="428" rx="157" ry="38" stroke="currentColor" stroke-dasharray="2 5"/>
-        </svg>
-        <canvas id="arm" width="1200" height="1000" tabindex="0" role="img" aria-label="Articulated robot arm. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
-        <span class="hint"><svg width="24" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 12C-4 11 0 3 13 3s17 8 3 9m2-3-3 3 3 3"/></svg>Drag to rotate</span>
-        <div class="motion-controls">
-          <button data-reset hidden>Reset view</button>
-          <button data-pause aria-label="Pause animation">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path class="stop" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
-              <path class="start" d="M4 2l9 6-9 6z"/>
+          <div class="study">
+            <svg viewBox="0 0 600 500" fill="none" aria-hidden="true" class="guides">
+              <path d="M32 65h12m-6-6v12m510-6h12m-6-6v12M32 440h12m-6-6v12m510-6h12m-6-6v12" stroke="currentColor"/>
+              <ellipse cx="371" cy="428" rx="157" ry="38" stroke="currentColor" stroke-dasharray="2 5"/>
             </svg>
-          </button>
-        </div>
+            <canvas id="arm" width="1200" height="1000" tabindex="0" role="img" aria-label="Articulated robot arm. Drag or use the arrow keys to rotate. Home resets the view."></canvas>
+            <span class="hint"><svg width="24" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="M10 12C-4 11 0 3 13 3s17 8 3 9m2-3-3 3 3 3"/></svg>Drag to rotate</span>
+            <div class="motion-controls">
+              <button data-reset hidden>Reset view</button>
+              <button data-pause aria-label="Pause animation">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path class="stop" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
+                  <path class="start" d="M4 2l9 6-9 6z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </section>
+        <a class="scroll-cue" href="#projects"><span></span>Scroll to explore</a>
       </div>
-    </section>
+    </div>
     ${renderIndex('projects', 'Projects', projects.filter(p => p.category === 'research'))}
     <section class="section" id="publications" aria-labelledby="publication-title">
       <div class="container papers">
