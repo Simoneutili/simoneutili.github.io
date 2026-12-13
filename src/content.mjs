@@ -47,7 +47,7 @@ export const projects = [
   {
     slug: 'liminal',
     name: 'Liminal',
-    focus: 'Coordinating two robot arms',
+    focus: 'Two robot arms coordinate to complete multi-step tasks.',
     cover: 'assets/media/liminal-vr-rig.jpg',
     category: 'hackathon',
     title: 'Liminal: Long-Horizon Bimanual Manipulation with FLUX.3-Action',
@@ -75,9 +75,9 @@ export const projects = [
     demoPoster: 'assets/media/liminal-award-team.jpg',
     demoCaption: 'Project presentation and a complete multi-step task on the two-arm robot.',
     gallery: [
-      { type: 'video', src: 'assets/media/liminal-presentation.mp4', poster: 'assets/media/liminal-award-team.jpg', label: 'Presentation', caption: 'Project presentation and a complete multi-step task on the two-arm robot.' },
+      { type: 'video', src: 'assets/media/liminal-presentation.mp4', poster: 'assets/media/liminal-award-team.jpg', label: 'Presentation', shortLabel: 'Demo', caption: 'Project presentation and a complete multi-step task on the two-arm robot.' },
       { type: 'video', src: 'assets/media/liminal-vr-teleop.mp4', poster: 'assets/media/liminal-vr-rig.jpg', label: 'Teleop', caption: 'Collecting demonstrations by teleoperation, then running the learned policy.' },
-      { type: 'image', src: 'assets/media/liminal-closeup.jpg', label: 'Hardware', caption: 'The 3D-printed two-arm station with an overhead depth camera and wrist cameras.' },
+      { type: 'image', src: 'assets/media/liminal-closeup.jpg', label: 'Hardware', shortLabel: 'Rig', caption: 'The 3D-printed two-arm station with an overhead depth camera and wrist cameras.' },
       { type: 'image', src: 'assets/media/liminal-vr-rig.jpg', label: 'Setup', caption: 'Recording two-arm demonstrations and testing the policy from a remote machine.' },
       { type: 'image', src: 'assets/media/liminal-kickoff.jpg', label: 'Kickoff', caption: 'Day one of the Zurich Physical AI Hackathon.' }
     ],
@@ -120,7 +120,7 @@ export const projects = [
   {
     slug: 'openhumanoid',
     name: 'OpenHumanoid',
-    focus: 'Voice control for the Unitree G1',
+    focus: 'Voice commands guide a Unitree G1 humanoid in real time.',
     category: 'hackathon',
     title: 'OpenHumanoid: Commanding a Unitree G1 Humanoid in Natural Language',
     subtitle: 'Voice, web, and WhatsApp control of a humanoid robot, built in 48 hours',
@@ -144,9 +144,9 @@ export const projects = [
     demoCaption: 'Testing walking and gestures on the Unitree G1 in the ETH hangar.',
     gallery: [
       { type: 'video', src: 'assets/media/openhumanoid-simone-g1-live.mp4', poster: 'assets/media/profile-g1.jpg', label: 'G1 Live', caption: 'Testing whole-body gestures and balance on the Unitree G1 in the ETH hangar.' },
-      { type: 'video', src: 'assets/media/openhumanoid-preview.mp4', poster: 'assets/media/profile-g1.jpg', label: 'Locomotion', caption: 'The G1 walking and following velocity commands.' },
+      { type: 'video', src: 'assets/media/openhumanoid-preview.mp4', poster: 'assets/media/profile-g1.jpg', label: 'Locomotion', shortLabel: 'Walk', caption: 'The G1 walking and following velocity commands.' },
       { type: 'video', src: 'assets/media/openhumanoid-arena.mp4', poster: 'assets/media/openhumanoid-ring.jpg', label: 'Arena', caption: 'The final showcase at the end of the 48 hours.' },
-      { type: 'image', src: 'assets/media/profile-g1.jpg', label: 'Untethered', caption: 'Walking next to the G1 during an untethered test.' }
+      { type: 'image', src: 'assets/media/profile-g1.jpg', label: 'Untethered', shortLabel: 'Test', caption: 'Walking next to the G1 during an untethered test.' }
     ],
     sections: [
       {
@@ -185,7 +185,7 @@ export const projects = [
   {
     slug: 'nursearm',
     name: 'NurseArm',
-    focus: 'Assistive medication sorting',
+    focus: 'A robot arm learns to sort pills from human demonstrations.',
     category: 'hackathon',
     title: 'NurseArm: An Assistive Robot Arm for Sorting Medication',
     subtitle: 'A robot arm that sorts pills on a schedule, and what it taught us about long tasks',
@@ -256,7 +256,7 @@ export const projects = [
   {
     slug: 'samxl-blade-climber',
     name: 'Blade climber',
-    focus: 'Wind turbine inspection',
+    focus: 'Suction cups let a robot climb a wind turbine blade for inspection.',
     category: 'hackathon',
     title: 'A Suction-Cup Climbing Robot for Wind-Turbine Blade Inspection',
     subtitle: 'A pneumatic robot that pulls itself up a blade, one anchor point at a time',
@@ -279,9 +279,9 @@ export const projects = [
     demoPoster: 'assets/media/samxl-climber.jpg',
     demoCaption: 'The prototype, the concept sketch, and the full-scale blade used for testing.',
     gallery: [
-      { type: 'image', src: 'assets/media/samxl-climber.jpg', label: 'Prototype', caption: 'The assembled prototype: laser-cut plates, aluminum arm, pneumatic valves, and controller.' },
-      { type: 'image', src: 'assets/media/samxl-gait-diagram.png', label: 'Crawling Cycle', caption: 'The four-step climbing cycle with the arm and suction cup.' },
-      { type: 'image', src: 'assets/media/samxl-prototype2.jpg', label: 'Pneumatics', caption: 'Top view of the vacuum tubing, valve relays, and the two servo motors.' },
+      { type: 'image', src: 'assets/media/samxl-climber.jpg', label: 'Prototype', shortLabel: 'Build', caption: 'The assembled prototype: laser-cut plates, aluminum arm, pneumatic valves, and controller.' },
+      { type: 'image', src: 'assets/media/samxl-gait-diagram.png', label: 'Crawling Cycle', shortLabel: 'Cycle', caption: 'The four-step climbing cycle with the arm and suction cup.' },
+      { type: 'image', src: 'assets/media/samxl-prototype2.jpg', label: 'Pneumatics', shortLabel: 'Valves', caption: 'Top view of the vacuum tubing, valve relays, and the two servo motors.' },
       { type: 'image', src: 'assets/media/samxl-facility.jpg', label: 'Testbed', caption: 'The full-scale wind-turbine blade in the SAM XL hall at TU Delft.' }
     ],
     sections: [
@@ -315,7 +315,7 @@ export const projects = [
   {
     slug: 'moneyheister-amr',
     name: 'MoneyHeister',
-    focus: 'Remote-controlled package delivery',
+    focus: 'A remote-controlled robot collects, protects and delivers packages.',
     category: 'hackathon',
     title: 'A Package-Carrying Robot for a Competitive Arena',
     subtitle: 'My first hackathon: a remote-controlled robot that collects, protects, and delivers packages',
@@ -335,9 +335,9 @@ export const projects = [
     demoPoster: 'assets/media/profile-builder.jpg',
     demoCaption: 'Driving the robot in a TU Delft hallway and testing the 3D-printed gear lift.',
     gallery: [
-      { type: 'video', src: 'assets/media/rsa-intro-preview.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Drive Test', caption: 'Driving the remote-controlled robot in a TU Delft hallway.' },
-      { type: 'video', src: 'assets/media/rsa-intro-mechanism.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Mechanism', caption: 'Bench test of the 3D-printed gear lift.' },
-      { type: 'image', src: 'assets/media/profile-builder.jpg', label: 'Assembly', caption: 'Wiring and testing the chassis and motor drivers.' }
+      { type: 'video', src: 'assets/media/rsa-intro-preview.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Drive Test', shortLabel: 'Drive', caption: 'Driving the remote-controlled robot in a TU Delft hallway.' },
+      { type: 'video', src: 'assets/media/rsa-intro-mechanism.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Mechanism', shortLabel: 'Lift', caption: 'Bench test of the 3D-printed gear lift.' },
+      { type: 'image', src: 'assets/media/profile-builder.jpg', label: 'Assembly', shortLabel: 'Build', caption: 'Wiring and testing the chassis and motor drivers.' }
     ],
     sections: [
       {
@@ -363,7 +363,7 @@ export const projects = [
     slug: 'real2sim',
     cover: 'assets/media/real2sim-fleet.jpg',
     name: 'Real2Sim',
-    focus: 'Digital twin calibration with reinforcement learning',
+    focus: 'Calibrating a digital twin cut the robot arm’s velocity error by over 80%.',
     category: 'research',
     title: 'Online Real2Sim Calibration of Velocity-Controlled Digital Twins via Reinforcement Learning',
     subtitle: 'Teaching a simulated robot arm to move like the real one',
@@ -395,9 +395,9 @@ export const projects = [
     demoPoster: 'assets/digital-twin.jpg',
     demoCaption: 'Calibration running in NVIDIA Isaac Lab, with simulated and real joint velocities compared side by side.',
     gallery: [
-      { type: 'video', src: 'assets/media/real2sim-preview.mp4', poster: 'assets/digital-twin.jpg', label: 'Calibration', caption: 'The simulated TIAGo next to the real joint velocities it is being matched to.' },
-      { type: 'image', src: 'assets/media/real2sim-fleet.jpg', label: 'RL Training', caption: 'Training on many copies of the simulated robot in parallel.' },
-      { type: 'image', src: 'assets/media/real2sim-architecture.png', fit: 'contain', label: 'Architecture', caption: 'The system architecture from the paper: Isaac Lab and the real robot exchange commands and joint states through a ROS 2 bridge.' }
+      { type: 'video', src: 'assets/media/real2sim-preview.mp4', poster: 'assets/digital-twin.jpg', label: 'Calibration', shortLabel: 'Demo', caption: 'The simulated TIAGo next to the real joint velocities it is being matched to.' },
+      { type: 'image', src: 'assets/media/real2sim-fleet.jpg', label: 'RL Training', shortLabel: 'Training', caption: 'Training on many copies of the simulated robot in parallel.' },
+      { type: 'image', src: 'assets/media/real2sim-architecture.png', fit: 'contain', label: 'Architecture', shortLabel: 'System', caption: 'The system architecture from the paper: Isaac Lab and the real robot exchange commands and joint states through a ROS 2 bridge.' }
     ],
     sections: [
       {
@@ -465,7 +465,7 @@ export const projects = [
   {
     slug: 'photosyntech',
     name: 'Photosyntech',
-    focus: 'Autonomous greenhouse inspection',
+    focus: 'I led navigation for a greenhouse robot that finds and removes dead flowers.',
     category: 'research',
     title: 'Photosyntech: Autonomous Greenhouse Mobile Manipulator',
     subtitle: 'A mobile robot that patrols a greenhouse, inspects each planter, and removes dead flowers',
@@ -488,12 +488,12 @@ export const projects = [
     demoPoster: 'assets/media/photosyntech-flower-grab.jpg',
     demoCaption: 'The real robot picks a dead flower with its custom gripper and drops it in the onboard bin.',
     gallery: [
-      { type: 'video', src: 'assets/media/photosyntech-flower-grab.mp4', poster: 'assets/media/photosyntech-flower-grab.jpg', label: 'Flower Removal', caption: 'The arm and custom gripper pick a dead flower from the planter and drop it in the onboard bin.' },
-      { type: 'video', src: 'assets/media/photosyntech-real-scan.mp4', poster: 'assets/media/photosyntech-scan.jpg', label: 'Planter Scan', caption: 'Close-range inspection of a planter on the real robot, followed by dead-flower removal.' },
-      { type: 'video', src: 'assets/media/photosyntech-real-nav.mp4', poster: 'assets/media/photosyntech-entry.jpg', label: 'Navigation', caption: 'Driving between planters and scanning one sideways on the real robot (5× speed).' },
-      { type: 'video', src: 'assets/media/photosyntech-hmi-demo.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Dashboard', caption: 'The operator dashboard: live map, planter queue, and climate and flower readings for each planter.' },
-      { type: 'video', src: 'assets/media/photosyntech-hmi-teleop.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Teleoperation', caption: 'Driving the base and arm remotely from the dashboard, with live LiDAR and camera views.' },
-      { type: 'video', src: 'assets/media/photosyntech-sim-scan.mp4', poster: 'assets/media/photosyntech-sim-poster.jpg', label: 'Simulation', caption: 'The sideways planter scan in simulation, with flowers detected from the wrist camera.' },
+      { type: 'video', src: 'assets/media/photosyntech-flower-grab.mp4', poster: 'assets/media/photosyntech-flower-grab.jpg', label: 'Flower Removal', shortLabel: 'Gripper', caption: 'The arm and custom gripper pick a dead flower from the planter and drop it in the onboard bin.' },
+      { type: 'video', src: 'assets/media/photosyntech-real-scan.mp4', poster: 'assets/media/photosyntech-scan.jpg', label: 'Planter Scan', shortLabel: 'Scan', caption: 'Close-range inspection of a planter on the real robot, followed by dead-flower removal.' },
+      { type: 'video', src: 'assets/media/photosyntech-real-nav.mp4', poster: 'assets/media/photosyntech-entry.jpg', label: 'Navigation', shortLabel: 'Drive', caption: 'Driving between planters and scanning one sideways on the real robot (5× speed).' },
+      { type: 'video', src: 'assets/media/photosyntech-hmi-demo.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Dashboard', shortLabel: 'Map', caption: 'The operator dashboard: live map, planter queue, and climate and flower readings for each planter.' },
+      { type: 'video', src: 'assets/media/photosyntech-hmi-teleop.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Teleoperation', shortLabel: 'Teleop', caption: 'Driving the base and arm remotely from the dashboard, with live LiDAR and camera views.' },
+      { type: 'video', src: 'assets/media/photosyntech-sim-scan.mp4', poster: 'assets/media/photosyntech-sim-poster.jpg', label: 'Simulation', shortLabel: 'Sim', caption: 'The sideways planter scan in simulation, with flowers detected from the wrist camera.' },
       { type: 'image', src: 'assets/media/photosyntech-setup.jpg', label: 'Arena', caption: 'The test arena at TU Delft: rows of planters with tag markers, and the robot.' },
       { type: 'image', src: 'assets/media/photosyntech-planters.jpg', label: 'Planters', caption: 'A row of planters with identification tags, pest markers, and flowers of different varieties.' }
     ],
@@ -561,7 +561,7 @@ export const projects = [
     slug: 'haptic-teaching',
     cover: 'assets/media/haptic-setup.jpg',
     name: 'Haptic guidance',
-    focus: 'Force feedback for teleoperation',
+    focus: 'Fading force feedback helped 20 people teach a robot about a third faster.',
     category: 'research',
     title: 'Haptic Guidance Strategies for Teleoperation-Based Learning from Demonstration',
     subtitle: 'Does force feedback help people teach robots better? A user study with 20 participants',
@@ -584,10 +584,10 @@ export const projects = [
     demoPoster: 'assets/media/haptic-setup.jpg',
     demoCaption: 'Recording a demonstration with the haptic device while the learned path updates on screen.',
     gallery: [
-      { type: 'video', src: 'assets/media/haptic-preview.mp4', poster: 'assets/media/haptic-setup.jpg', label: 'Teleop Demo', caption: 'Recording a demonstration with the haptic device while the learned path updates on screen.' },
+      { type: 'video', src: 'assets/media/haptic-preview.mp4', poster: 'assets/media/haptic-setup.jpg', label: 'Teleop Demo', shortLabel: 'Demo', caption: 'Recording a demonstration with the haptic device while the learned path updates on screen.' },
       { type: 'image', src: 'assets/media/haptic-setup.jpg', label: 'Setup', caption: 'The study setup: the Haply 2DIY device next to the laptop running the task.' },
-      { type: 'image', src: 'assets/media/haply-2diy.png', label: 'Haply 2DIY', caption: 'The Haply 2DIY, a desktop device that measures hand position and pushes back with force.' },
-      { type: 'image', src: 'assets/haptic.png', label: 'Interface', caption: 'The study interface: the crack to trace on the left, the Mars station scene and learned path on the right.' }
+      { type: 'image', src: 'assets/media/haply-2diy.png', label: 'Haply 2DIY', shortLabel: 'Haply', caption: 'The Haply 2DIY, a desktop device that measures hand position and pushes back with force.' },
+      { type: 'image', src: 'assets/haptic.png', label: 'Interface', shortLabel: 'UI', caption: 'The study interface: the crack to trace on the left, the Mars station scene and learned path on the right.' }
     ],
     sections: [
       {
@@ -643,7 +643,7 @@ export const projects = [
     slug: 'mobile-manipulator',
     cover: 'assets/media/barista-robot.png',
     name: 'Robot bartender',
-    focus: 'Whole-body planning for a mobile robot',
+    focus: 'Route planning raised navigation success from 74% to 96% in simulation.',
     category: 'research',
     title: 'Whole-Body Motion Planning & MPC for a Bartender Mobile Manipulator',
     subtitle: 'When does a robot need a global plan, and when is a local controller enough?',
@@ -666,8 +666,8 @@ export const projects = [
     demoPoster: 'assets/mobile-manipulator.png',
     demoCaption: 'The full task in simulation: drive to the bar, grasp the bottle, carry it across the room, and place it on a table.',
     gallery: [
-      { type: 'video', src: 'assets/media/barista-preview.mp4', poster: 'assets/mobile-manipulator.png', label: 'Pick & Place', caption: 'The full task in simulation, from the bar to the table.' },
-      { type: 'image', src: 'assets/mobile-manipulator.png', label: 'Environment', caption: 'The simulated 20 m × 10 m restaurant with a bar counter, tables, and moving obstacles.' },
+      { type: 'video', src: 'assets/media/barista-preview.mp4', poster: 'assets/mobile-manipulator.png', label: 'Pick & Place', shortLabel: 'Serve', caption: 'The full task in simulation, from the bar to the table.' },
+      { type: 'image', src: 'assets/mobile-manipulator.png', label: 'Environment', shortLabel: 'Scene', caption: 'The simulated 20 m × 10 m restaurant with a bar counter, tables, and moving obstacles.' },
       { type: 'image', src: 'assets/media/barista-robot.png', label: 'Robot', caption: 'Albert: a Clearpath Boxer base carrying a Franka Panda arm.' }
     ],
     sections: [

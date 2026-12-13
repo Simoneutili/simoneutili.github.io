@@ -178,6 +178,30 @@ test('projects, publications and hackathons keep independent sections and layout
   }
 });
 
+test('compact and detailed previews share labelled controls for every project and hackathon', async () => {
+  const { document } = await interactive();
+  for (const project of projects) {
+    const card = document.getElementById('card-' + project.slug);
+    const frame = card.querySelector('.work-media-frame');
+    const choices = [...card.querySelectorAll('[data-switch-media]')];
+    const [prev, next] = card.querySelectorAll('.media-step');
+    const files = [...new Set([project.videoPreview, ...project.gallery.map(item => item.src)])];
+    assert.deepEqual(choices.map(button => button.dataset.mediaSrc), files);
+    assert.ok(choices.every(button => button.textContent.trim() && button.getAttribute('aria-label')));
+    assert.equal(card.querySelector('p.short-name').textContent, project.focus);
+    assert.equal(card.querySelector('p.list-only').textContent, project.summary);
+    prev.click();
+    assert.equal(frame.firstElementChild.src, files.at(-1));
+    card.closest('section').querySelector('[data-view=list]').click();
+    assert.equal(choices.at(-1).getAttribute('aria-pressed'), 'true');
+    next.click();
+    assert.equal(frame.firstElementChild.src, project.videoPreview);
+    assert.equal(choices[0].getAttribute('aria-pressed'), 'true');
+    assert.equal(card.querySelectorAll('.mini-media-btn[aria-pressed=true]').length, 1);
+    card.closest('section').querySelector('[data-view=grid]').click();
+  }
+});
+
 test('project dialogs, mini media switcher, and lightbox modal operate interactively', async () => {
   const { document } = await interactive();
   const liminalToggle = document.querySelector('[data-drawer-toggle="drawer-liminal"]');

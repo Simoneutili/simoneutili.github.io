@@ -64,36 +64,70 @@ if (menuButton && navigation) {
 }
 
 // Project media
-document.querySelectorAll('[data-switch-media]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const slug = btn.getAttribute('data-switch-media');
-    const frame = document.querySelector(`[data-media-frame="${slug}"]`);
-    if (!frame) return;
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.mini-gallery-bar').forEach(bar => {
+  const frame = bar.closest('.work-card').querySelector('.work-media-frame');
+  const choices = [...bar.querySelectorAll('[data-switch-media]')];
+  const [previous, next] = bar.querySelectorAll('.media-step');
+  let active = 0;
 
-    const type = btn.getAttribute('data-media-type');
-    const src = btn.getAttribute('data-media-src');
-    const poster = btn.getAttribute('data-media-poster') || '';
-    const caption = btn.getAttribute('data-media-caption') || '';
-
-    document.querySelectorAll(`[data-switch-media="${slug}"]`).forEach(sibling => {
-      const active = sibling === btn;
-      sibling.setAttribute('aria-pressed', String(active));
+  // Fit complete labels around the selection. Narrow screens keep both arrows.
+  function fit() {
+    const widths = choices.map(button => button.offsetWidth);
+    const available = bar.clientWidth - 8;
+    const compact = available <= 190;
+    const overflow = compact || widths.reduce((sum, width) => sum + width, 0) > available;
+    previous.hidden = next.hidden = !overflow;
+    let left = active, right = active;
+    let remaining = compact ? 0 : available - (overflow ? 64 : 0) - widths[active];
+    while (widths[left - 1] <= remaining || widths[right + 1] <= remaining) {
+      if (widths[left - 1] <= remaining) remaining -= widths[--left];
+      if (widths[right + 1] <= remaining) remaining -= widths[++right];
+    }
+    choices.forEach((button, index) => {
+      button.classList.toggle('outside', index < left || index > right);
     });
+  }
 
-    const isVideo = type === 'video';
-    const media = document.createElement(isVideo ? 'video' : 'img');
-    media.src = src;
-    if (isVideo) {
+  function select(index) {
+    active = (index + choices.length) % choices.length;
+    const {mediaType, mediaSrc, mediaPoster, mediaCaption} = choices[active].dataset;
+    choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === active)));
+    fit();
+
+    const video = mediaType === 'video';
+    const media = document.createElement(video ? 'video' : 'img');
+    if (video) {
       media.muted = media.loop = media.playsInline = true;
-      media.poster = poster;
-      media.setAttribute('aria-label', caption);
+      if (active === 0) media.setAttribute('data-preview', '');
+      media.poster = mediaPoster;
+      media.setAttribute('aria-label', mediaCaption);
     } else {
       media.className = 'work-image-preview';
-      media.alt = caption;
+      media.alt = mediaCaption;
     }
+    media.src = mediaSrc;
     frame.firstElementChild.replaceWith(media);
-    if (isVideo) media.play?.().catch(() => {});
+    if (!reducedMotion.matches) {
+      media.animate?.([{opacity: .45, transform: 'scale(1.07)'}, {opacity: 1, transform: 'scale(1)'}],
+        {duration: 350, easing: 'ease-out'});
+    }
+    if (video) media.play?.().catch(() => {});
+  }
+
+  choices.forEach((button, i) => button.addEventListener('click', () => select(i)));
+  previous.addEventListener('click', () => select(active - 1));
+  next.addEventListener('click', () => select(active + 1));
+  bar.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(active + (event.key === 'ArrowLeft' ? -1 : 1));
+    choices[active].focus({preventScroll: true});
   });
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(fit).observe(bar);
+    document.fonts.ready.then(fit);
+  }
 });
 
 document.querySelectorAll('[data-bibtex-toggle]').forEach(button => {
@@ -212,10 +246,9 @@ document.querySelectorAll('.views').forEach(group => {
   }));
 });
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const demo = document.querySelector('[data-demo]');
 if (demo && !reducedMotion.matches) demo.play?.().catch(() => {});
-document.querySelectorAll('.work-media-col').forEach(frame => {
+document.querySelectorAll('.work-media-frame').forEach(frame => {
   frame.addEventListener('pointerenter', event => {
     const preview = frame.querySelector('video');
     if (preview && !reducedMotion.matches && event.pointerType === 'mouse') {
@@ -228,21 +261,23 @@ document.querySelectorAll('.work-media-col').forEach(frame => {
 });
 
 if ('IntersectionObserver' in window) {
+  if (!CSS.supports('animation-timeline: view(block 0)')) {
+    const entrance = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting || reducedMotion.matches) continue;
+        target.animate([{opacity: .3, transform: 'translateY(32px) scale(.96)'}, {opacity: 1, transform: 'none'}],
+          {duration: 500, easing: 'ease-out'});
+      }
+    });
+    document.querySelectorAll('.section-header, .work-card, .pub-card, .position').forEach(item => entrance.observe(item));
+  }
+
   const pause = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) entry.target.querySelector('video')?.pause();
     }
   });
   document.querySelectorAll('.work-media-frame').forEach(frame => pause.observe(frame));
-
-  const items = document.querySelectorAll('.section-header, .work-card, .pub-card, .position');
-  const reveal = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting, boundingClientRect} of entries) {
-      if (isIntersecting) target.classList.add('in-view');
-      else if (boundingClientRect.top >= innerHeight) target.classList.remove('in-view');
-    }
-  }, { rootMargin: '0px 0px 32px' });
-  items.forEach(item => reveal.observe(item));
 
   const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
   const sections = new IntersectionObserver(entries => {

@@ -137,38 +137,53 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
 function renderProjectCard(p) {
   const galleryItems = p.gallery;
   const drawerId = `drawer-${p.slug}`;
+  const preview = { type: 'video', src: p.videoPreview, label: 'Demo', caption: p.demoCaption };
+  const media = galleryItems[0].src === p.videoPreview ? galleryItems : [preview, ...galleryItems];
+  const links = `<div class="work-links-inline">
+        <a class="nv-link" href="work/${e(p.slug)}/"><span>Project Page</span>${icons.chevronRight}</a>
+        ${p.repo ? external(p.repo, p.repo === profile.github ? 'GitHub' : 'Code', 'nv-link') : ''}
+        ${p.website ? external(p.website, 'Website', 'nv-link') : ''}
+        ${p.modelUrl ? external(p.modelUrl, p.modelLabel || 'Model', 'nv-link') : ''}
+        ${p.paperUrl ? external(p.paperUrl, 'Paper', 'nv-link') : ''}
+        ${p.pdfUrl ? `<a class="nv-link" href="${e(p.pdfUrl)}" target="_blank" rel="noopener"><span>${e(p.pdfLabel || 'PDF')}</span>${icons.arrowUpRight}</a>` : ''}
+        ${p.video ? external(p.video, 'Video', 'nv-link') : ''}
+        ${p.event ? external(p.event, 'Event', 'nv-link') : ''}
+      </div>`;
   return `<article class="work-card" id="card-${e(p.slug)}">
-    <div class="work-media-col">
-      <div class="work-media-frame" data-media-frame="${e(p.slug)}">
-        <video muted loop playsinline preload="none" poster="${e(p.cover || p.image)}" data-preview aria-label="${e(p.title)} preview">
-          <source src="${e(p.videoPreview)}" type="video/mp4">
-        </video>
-        ${p.award && p.category === 'hackathon' ? `<span class="rank">${e(p.award)}</span>` : ''}
-        <a class="media-overlay-link" href="work/${e(p.slug)}/" aria-label="Open ${e(p.name)}"></a>
-      </div>
-      ${galleryItems.length > 1 ? `
-        <div class="mini-gallery-bar" role="group" aria-label="Switch media preview for ${e(p.title)}">
-          ${galleryItems.slice(0, 5).map((item, idx) => `
-            <button type="button" class="mini-media-btn"
-              data-switch-media="${e(p.slug)}"
-              data-media-type="${e(item.type)}"
-              data-media-src="${e(item.src)}"
-              data-media-poster="${e(item.poster || p.image)}"
-              data-media-caption="${e(item.caption)}"
-              aria-pressed="${idx === 0 ? 'true' : 'false'}"
-              title="${e(item.label)}">
-              <span class="sr-only">${e(item.label)}</span>
-            </button>
-          `).join('')}
-        </div>
-      ` : ''}
+    <div class="work-media-frame" aria-live="polite" data-media-frame="${e(p.slug)}">
+      <video muted loop playsinline preload="none" poster="${e(p.cover || p.image)}" data-preview aria-label="${e(p.title)} preview">
+        <source src="${e(p.videoPreview)}" type="video/mp4">
+      </video>
+      ${p.award && p.category === 'hackathon' ? `<span class="rank">${e(p.award)}</span>` : ''}
+      <a class="media-overlay-link" href="work/${e(p.slug)}/" aria-label="Open ${e(p.name)}"></a>
     </div>
     <div class="work-caption">
-      <div>
-        <h3><a href="work/${e(p.slug)}/">${e(p.name)}</a></h3>
-        <p>${e(p.focus)}</p>
+      <div class="work-meta-top list-only">${e(p.institution)} · ${e(p.period)}</div>
+      <h3><a href="work/${e(p.slug)}/"><span class="short-name">${e(p.name)}</span><span class="list-only">${e(p.title)}</span></a></h3>
+      <p class="short-name">${e(p.focus)}</p>
+      <p class="list-only">${e(p.summary)}</p>
+      <div class="card-actions">
+        <button type="button" class="more" aria-expanded="false" aria-controls="${drawerId}" data-drawer-toggle="${drawerId}" aria-label="Details and media for ${e(p.name)}">
+          <span class="list-only">Details &amp; Media (${galleryItems.length}) ${icons.chevronRight}</span>
+        </button>
+        <div class="list-only">${links}</div>
       </div>
-      <button type="button" class="more" aria-expanded="false" aria-controls="${drawerId}" data-drawer-toggle="${drawerId}" aria-label="Details and media for ${e(p.name)}"></button>
+    </div>
+    <div class="mini-gallery-bar" role="group" aria-label="${e(p.name)} previews">
+      <button type="button" class="media-step" aria-label="Previous preview">${icons.chevronRight}</button>
+      <div class="media-choices">
+        ${media.map((item, idx) => `<button type="button" class="mini-media-btn"
+          data-switch-media="${e(p.slug)}"
+          data-media-type="${e(item.type)}"
+          data-media-src="${e(item.src)}"
+          data-media-poster="${e(item.poster || p.image)}"
+          data-media-caption="${e(item.caption)}"
+          aria-label="${e(item.label)}"
+          aria-pressed="${idx === 0}">
+          ${item.shortLabel ? `<span class="full-label">${e(item.label)}</span><span class="short-label">${e(item.shortLabel)}</span>` : e(item.label)}
+        </button>`).join('')}
+      </div>
+      <button type="button" class="media-step" aria-label="Next preview">${icons.chevronRight}</button>
     </div>
     <dialog class="work-drawer" id="${drawerId}" aria-label="${e(p.name)}">
       <div class="drawer-header">
@@ -179,16 +194,7 @@ function renderProjectCard(p) {
         ${p.award ? `<span class="award-badge">${e(p.award)}</span>` : ''}
       </div>
       <p>${e(p.summary)}</p>
-      <div class="work-links-inline">
-        <a class="nv-link" href="work/${e(p.slug)}/"><span>Project Page</span>${icons.chevronRight}</a>
-        ${p.repo ? external(p.repo, 'Code', 'nv-link') : ''}
-        ${p.website ? external(p.website, 'Website', 'nv-link') : ''}
-        ${p.modelUrl ? external(p.modelUrl, p.modelLabel || 'Model', 'nv-link') : ''}
-        ${p.paperUrl ? external(p.paperUrl, 'Paper', 'nv-link') : ''}
-        ${p.pdfUrl ? `<a class="nv-link" href="${e(p.pdfUrl)}" target="_blank" rel="noopener"><span>${e(p.pdfLabel || 'PDF')}</span>${icons.arrowUpRight}</a>` : ''}
-        ${p.video ? external(p.video, 'Video', 'nv-link') : ''}
-        ${p.event ? external(p.event, 'Event', 'nv-link') : ''}
-      </div>
+      ${links}
       <div class="drawer-gallery-grid">
         ${galleryItems.map(item => renderGalleryItem(item, p, '')).join('')}
       </div>
@@ -409,7 +415,7 @@ export function renderProject(p) {
   const buttons = [
     p.paperUrl && button(p.paperUrl, 'IEEE Xplore', icons.web),
     p.pdfUrl && button(p.pdfUrl, p.pdfLabel || 'PDF', icons.paper, true),
-    p.repo && button(p.repo, 'Code', icons.code),
+    p.repo && button(p.repo, p.repo === profile.github ? 'GitHub' : 'Code', icons.code),
     p.video && button(p.video, 'Video', icons.play),
     p.website && button(p.website, 'Project site', icons.web),
     p.modelUrl && button(p.modelUrl, p.modelLabel || 'Model', icons.web),
