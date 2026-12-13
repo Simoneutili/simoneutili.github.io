@@ -7,7 +7,11 @@ A static portfolio built with Node.js 22+ and vanilla JavaScript. Images, video,
 - `npm ci` installs the test dependencies.
 - `npm run dev` builds the site and watches `src/` and `public/` at http://localhost:4173.
 - `npm run check` builds and tests the generated pages, links, media and interactions.
-- `npm run build` generates the static site in `dist/`. Pushing to `main` triggers GitHub Pages.
+- `npm run build` generates the static site in `dist/`. GitHub Pages serves the root of `gh-pages`. The current deployment rules block direct deployment from `main`.
+
+## Production
+
+Keep the source on `main`. To publish a reviewed revision, run `npm run check` and commit the contents of `dist/`, including `.nojekyll`, on a release branch based on `gh-pages`. Merge that release into `gh-pages` and verify the Pages deployment and the public site at https://simoneutili.github.io/.
 
 ## Editing the portfolio
 
