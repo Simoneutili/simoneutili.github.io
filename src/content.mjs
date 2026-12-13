@@ -61,6 +61,10 @@ export const projects = [
   // ==================== HACKATHONS ====================
   {
     slug: 'liminal',
+    order: 2,
+    name: 'Liminal',
+    focus: 'Two arms working together',
+    cover: 'assets/media/liminal-vr-rig.jpg',
     category: 'hackathon',
     title: 'Liminal: Long-Horizon Bimanual Manipulation with FLUX.3-Action',
     subtitle: 'Two robot arms, one learned policy each, and a simple planner that makes them work together',
@@ -131,6 +135,9 @@ export const projects = [
 
   {
     slug: 'openhumanoid',
+    order: 1,
+    name: 'OpenHumanoid',
+    focus: 'Voice control for the Unitree G1',
     category: 'hackathon',
     title: 'OpenHumanoid: Commanding a Unitree G1 Humanoid in Natural Language',
     subtitle: 'Voice, web, and WhatsApp control of a humanoid robot, built in 48 hours',
@@ -194,6 +201,9 @@ export const projects = [
 
   {
     slug: 'nursearm',
+    order: 5,
+    name: 'NurseArm',
+    focus: 'Assistive medication sorting',
     category: 'hackathon',
     title: 'NurseArm: An Assistive Robot Arm for Sorting Medication',
     subtitle: 'A robot arm that sorts pills on a schedule, and what it taught us about long tasks',
@@ -263,6 +273,9 @@ export const projects = [
 
   {
     slug: 'samxl-blade-climber',
+    order: 6,
+    name: 'Blade climber',
+    focus: 'Wind turbine inspection',
     category: 'hackathon',
     title: 'A Suction-Cup Climbing Robot for Wind-Turbine Blade Inspection',
     subtitle: 'A pneumatic robot that pulls itself up a blade, one anchor point at a time',
@@ -320,6 +333,9 @@ export const projects = [
 
   {
     slug: 'moneyheister-amr',
+    order: 9,
+    name: 'MoneyHeister',
+    focus: 'Autonomous package transport',
     category: 'hackathon',
     title: 'A Package-Carrying Robot for a Competitive Arena',
     subtitle: 'My first hackathon: a remote-controlled robot that collects, protects, and delivers packages',
@@ -365,6 +381,9 @@ export const projects = [
   // ==================== RESEARCH & ENGINEERING PROJECTS ====================
   {
     slug: 'real2sim',
+    order: 4,
+    name: 'Real2Sim',
+    focus: 'Calibrating digital twins',
     category: 'research',
     title: 'Online Real2Sim Calibration of Velocity-Controlled Digital Twins via Reinforcement Learning',
     subtitle: 'Teaching a simulated robot arm to move like the real one',
@@ -465,6 +484,9 @@ export const projects = [
 
   {
     slug: 'photosyntech',
+    order: 3,
+    name: 'Photosyntech',
+    focus: 'Autonomous flower picking',
     category: 'research',
     title: 'Photosyntech: Autonomous Greenhouse Mobile Manipulator',
     subtitle: 'A mobile robot that patrols a greenhouse, inspects each planter, and removes dead flowers',
@@ -558,6 +580,9 @@ export const projects = [
 
   {
     slug: 'haptic-teaching',
+    order: 7,
+    name: 'Haptic guidance',
+    focus: 'Teaching robots through touch',
     category: 'research',
     title: 'Haptic Guidance Strategies for Teleoperation-Based Learning from Demonstration',
     subtitle: 'Does force feedback help people teach robots better? A user study with 20 participants',
@@ -637,6 +662,9 @@ export const projects = [
 
   {
     slug: 'mobile-manipulator',
+    order: 8,
+    name: 'Robot bartender',
+    focus: 'Whole-body motion planning',
     category: 'research',
     title: 'Whole-Body Motion Planning & MPC for a Bartender Mobile Manipulator',
     subtitle: 'When does a robot need a global plan, and when is a local controller enough?',

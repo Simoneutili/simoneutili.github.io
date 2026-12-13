@@ -24,7 +24,7 @@ const types = {
   '.json': 'application/json',
 };
 
-const server = createServer(async (request, response) => {
+async function serve(request, response) {
   try {
     if (!['GET', 'HEAD'].includes(request.method)) {
       response.writeHead(405, { Allow: 'GET, HEAD' });
@@ -87,13 +87,18 @@ const server = createServer(async (request, response) => {
     response.writeHead(500);
     response.end('Unable to serve this page.');
   }
-});
+}
 
-server.on('error', error => {
-  console.error(error.message);
-  process.exitCode = 1;
+const servers = ['127.0.0.1', '::1'].map(host => {
+  const server = createServer(serve);
+  server.on('error', error => {
+    if (host === '::1' && ['EAFNOSUPPORT', 'EADDRNOTAVAIL'].includes(error.code)) return;
+    console.error(error.message);
+    process.exit(1);
+  });
+  return server.listen(port, host);
 });
-server.listen(port, '127.0.0.1', () => console.log(`Local portfolio: http://localhost:${port}`));
+console.log(`Local portfolio: http://localhost:${port}`);
 
 if (process.argv.includes('--watch')) {
   let timer, building = false, queued = false;
@@ -121,5 +126,8 @@ if (process.argv.includes('--watch')) {
 }
 
 for (const signal of ['SIGINT', 'SIGTERM']) {
-  process.on(signal, () => server.close(() => process.exit(0)));
+  process.on(signal, () => {
+    for (const server of servers) server.close();
+    process.exit(0);
+  });
 }

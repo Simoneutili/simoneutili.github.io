@@ -28,7 +28,9 @@ export async function build() {
   await mkdir(dist, { recursive: true });
   await cp(resolve(root, 'public'), dist, { recursive: true });
   await cp(resolve(root, 'src/styles.css'), resolve(dist, 'styles.css'));
-  await cp(resolve(root, 'src/main.js'), resolve(dist, 'main.js'));
+  for (const script of ['main.js', 'arm.js']) {
+    await cp(resolve(root, 'src', script), resolve(dist, script));
+  }
   await writeFile(resolve(dist, 'index.html'), renderHome());
   await writeFile(resolve(dist, '404.html'), renderNotFound());
 

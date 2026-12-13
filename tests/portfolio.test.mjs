@@ -49,7 +49,7 @@ test('all generated pages have usable navigation, accessible images, looping vid
   const cards = homeDoc.querySelectorAll('article.work-card');
   assert.equal(cards.length, projects.length, 'Every hackathon and research project renders as an interactive card');
   for (const card of cards) {
-    assert.ok(card.querySelector('video[data-autoplay-video]'), `Card ${card.id} has an animated video preview`);
+    assert.ok(card.querySelector('video[data-preview]'), `Card ${card.id} has an animated video preview`);
     assert.ok(card.querySelector('.work-drawer'), `Card ${card.id} has an expandable description & media drawer`);
   }
 
@@ -59,12 +59,22 @@ test('all generated pages have usable navigation, accessible images, looping vid
 
 async function interactive(page = 'index.html', clipboard = async () => {}, setup = () => ({})) {
   const { document, window } = parseHTML(await readFile(resolve(dist, page), 'utf8'));
+  for (const dialog of document.querySelectorAll('dialog')) {
+    for (const video of dialog.querySelectorAll('video')) video.pause = () => {};
+    dialog.showModal = () => { dialog.open = true; };
+    dialog.close = () => {
+      dialog.open = false;
+      dialog.dispatchEvent(new window.Event('close'));
+    };
+    dialog.open = false;
+  }
   const storage = new Map();
   const browser = {
     localStorage: {
       getItem: key => storage.get(key) ?? null,
       setItem: (key, val) => storage.set(key, String(val)),
     },
+    setInterval() {},
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     ...setup(document),
   };
@@ -98,7 +108,7 @@ test('light and dark theme toggle updates data-theme, label, meta theme-color, a
   assert.equal(storage.get('su-theme'), 'light');
 });
 
-test('hero portrait switcher cycles through personal robotics photographs', async () => {
+test('about portrait switcher cycles through personal robotics photographs', async () => {
   const { document } = await interactive();
   const stageImg = document.getElementById('hero-portrait-img');
   const caption = document.getElementById('hero-portrait-caption');
@@ -118,18 +128,26 @@ test('homepage shows every project without the filter toolbar or research summar
   assert.equal(document.querySelector('[data-filter]'), null);
   assert.equal(document.querySelector('#projects .section-desc'), null);
   assert.ok(document.querySelector('#projects #work'));
-  assert.ok(document.querySelector('#hackathons .section-desc'));
-  assert.equal(document.querySelectorAll('#projects:not([hidden]) .work-card:not([hidden]), #hackathons:not([hidden]) .work-card:not([hidden])').length, projects.length);
+  assert.ok(document.querySelector('#hackathons'));
+  const list = document.querySelector('.work-list');
+  const controls = [...document.querySelectorAll('[data-view]')];
+  for (const control of controls.reverse()) {
+    control.click();
+    assert.equal(list.classList.contains('is-list'), control.dataset.view === 'list');
+    assert.equal(control.getAttribute('aria-pressed'), 'true');
+    assert.equal(list.querySelectorAll('.work-card').length, projects.length);
+  }
+  assert.equal(document.querySelectorAll('#projects .work-card:not([hidden])').length, projects.length);
 });
 
-test('card inline drawers, mini media switcher, and lightbox modal operate interactively', async () => {
+test('project dialogs, mini media switcher, and lightbox modal operate interactively', async () => {
   const { document } = await interactive();
   const liminalToggle = document.querySelector('[data-drawer-toggle="drawer-liminal"]');
   const liminalDrawer = document.getElementById('drawer-liminal');
-  assert.equal(liminalDrawer.hidden, true);
+  assert.equal(liminalDrawer.open, false);
 
   liminalToggle.click();
-  assert.equal(liminalDrawer.hidden, false);
+  assert.equal(liminalDrawer.open, true);
   assert.equal(liminalToggle.getAttribute('aria-expanded'), 'true');
 
   const mediaButtons = [...document.querySelectorAll('[data-switch-media="liminal"]')];
@@ -144,13 +162,18 @@ test('card inline drawers, mini media switcher, and lightbox modal operate inter
   assert.ok(bartenderCard.querySelector('a[href="documents/barista-motion-planning-report.pdf"]'));
   assert.equal(document.querySelector('[data-switch-media="mobile-manipulator"][data-media-type="pdf"]'), null);
 
-  const lightboxTrigger = document.querySelector('[data-lightbox-src]');
+  const lightboxTrigger = liminalDrawer.querySelector('[data-lightbox-src]');
   const lightbox = document.getElementById('media-lightbox');
-  assert.equal(lightbox.hidden, true);
+  assert.equal(lightbox.open, false);
   lightboxTrigger.click();
-  assert.equal(lightbox.hidden, false);
+  assert.equal(lightbox.open, true);
+  assert.equal(lightbox.querySelector('img').getAttribute('src'), lightboxTrigger.dataset.lightboxSrc);
   lightbox.querySelector('[data-lightbox-close]').click();
-  assert.equal(lightbox.hidden, true);
+  assert.equal(lightbox.open, false);
+  assert.equal(liminalDrawer.open, true);
+  liminalDrawer.querySelector('[data-close]').click();
+  assert.equal(liminalDrawer.open, false);
+  assert.equal(liminalToggle.getAttribute('aria-expanded'), 'false');
 });
 
 test('mobile menu opens and closes on navigation, Escape and outside click', async () => {

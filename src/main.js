@@ -11,7 +11,7 @@ function applyTheme(theme, persist = false) {
   document.documentElement.setAttribute('data-theme', normalized);
   if (themeLabel) themeLabel.textContent = normalized === 'dark' ? 'Dark' : 'Light';
   if (themeToggle) themeToggle.setAttribute('aria-pressed', String(normalized === 'dark'));
-  if (themeMeta) themeMeta.setAttribute('content', normalized === 'dark' ? '#0b0d10' : '#f5f5f7');
+  if (themeMeta) themeMeta.setAttribute('content', normalized === 'dark' ? '#141412' : '#faf9f6');
   if (persist) {
     try {
       window.localStorage?.setItem('su-theme', normalized);
@@ -57,13 +57,13 @@ if (menuButton && navigation) {
     if (!navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
   });
   if (window.matchMedia) {
-    window.matchMedia('(min-width: 781px)').addEventListener('change', event => {
+    window.matchMedia('(min-width: 841px)').addEventListener('change', event => {
       if (event.matches) closeMenu();
     });
   }
 }
 
-// 3. Hero Portrait Switcher
+// 3. About photos
 const portraitStageImg = document.getElementById('hero-portrait-img');
 const portraitCaption = document.getElementById('hero-portrait-caption');
 const portraitButtons = [...document.querySelectorAll('[data-portrait-src]')];
@@ -79,7 +79,6 @@ if (portraitStageImg && portraitButtons.length) {
       if (portraitCaption) portraitCaption.textContent = caption;
       portraitButtons.forEach(other => {
         const active = other === btn;
-        other.classList.toggle('is-active', active);
         other.setAttribute('aria-pressed', String(active));
       });
     });
@@ -100,85 +99,70 @@ document.querySelectorAll('[data-switch-media]').forEach(btn => {
 
     document.querySelectorAll(`[data-switch-media="${slug}"]`).forEach(sibling => {
       const active = sibling === btn;
-      sibling.classList.toggle('is-active', active);
       sibling.setAttribute('aria-pressed', String(active));
     });
 
-    if (type === 'video') {
-      frame.innerHTML = `
-        <video class="work-video-preview" muted loop playsinline autoplay preload="metadata" poster="${poster}" data-autoplay-video aria-label="${caption}">
-          <source src="${src}" type="video/mp4">
-        </video>
-        <a class="media-overlay-link" href="work/${slug}/" aria-label="Open full page"></a>
-      `;
-      const video = frame.querySelector('video');
-      if (video && typeof video.play === 'function') {
-        video.play().catch(() => {});
-      }
-    } else if (type === 'pdf') {
-      frame.innerHTML = `
-        <img class="work-image-preview" src="${poster}" alt="${caption}" width="800" height="500" style="object-position: top center;">
-        <span class="pdf-badge-overlay">Open PDF Report ↗</span>
-        <a class="media-overlay-link" href="${src}" target="_blank" rel="noopener" aria-label="Open PDF report: ${caption}"></a>
-      `;
+    const isVideo = type === 'video';
+    const media = document.createElement(isVideo ? 'video' : 'img');
+    media.src = src;
+    if (isVideo) {
+      media.muted = media.loop = media.playsInline = true;
+      media.poster = poster;
+      media.setAttribute('aria-label', caption);
     } else {
-      frame.innerHTML = `
-        <img class="work-image-preview" src="${src}" alt="${caption}" width="800" height="500">
-        <a class="media-overlay-link" href="work/${slug}/" aria-label="Open full page"></a>
-      `;
+      media.className = 'work-image-preview';
+      media.alt = caption;
     }
+    frame.firstElementChild.replaceWith(media);
+    if (isVideo) media.play?.().catch(() => {});
   });
 });
 
-// 5. Inline Expandable Drawers (Project Technical Breakdown & Media Gallery + BibTeX)
-function bindDrawerToggles(attr) {
-  document.querySelectorAll(`[${attr}]`).forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.getAttribute(attr);
-      const drawer = document.getElementById(targetId);
-      if (!drawer) return;
-      const willOpen = drawer.hidden;
-      drawer.hidden = !willOpen;
-      btn.setAttribute('aria-expanded', String(willOpen));
-    });
+document.querySelectorAll('[data-bibtex-toggle]').forEach(button => {
+  button.addEventListener('click', () => {
+    const panel = document.getElementById(button.dataset.bibtexToggle);
+    panel.hidden = !panel.hidden;
+    button.setAttribute('aria-expanded', String(!panel.hidden));
   });
-}
+});
 
-bindDrawerToggles('data-drawer-toggle');
-bindDrawerToggles('data-bibtex-toggle');
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog) {
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right ||
+          event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+    }
+  });
+  dialog.querySelector('[data-close], [data-lightbox-close]').addEventListener('click', () => dialog.close());
+});
 
-// 6. Lightbox Modal for Gallery Images
+document.querySelectorAll('[data-drawer-toggle]').forEach(button => {
+  const panel = document.getElementById(button.dataset.drawerToggle);
+  button.addEventListener('click', () => {
+    panel.showModal();
+    panel.scrollTop = 0;
+    button.setAttribute('aria-expanded', 'true');
+  });
+  panel.addEventListener('close', () => {
+    panel.querySelectorAll('video').forEach(video => video.pause());
+    button.setAttribute('aria-expanded', 'false');
+  });
+});
+
 const lightbox = document.getElementById('media-lightbox');
-const lightboxStage = document.getElementById('lightbox-stage');
-const lightboxCaption = document.getElementById('lightbox-caption');
-
-if (lightbox && lightboxStage) {
-  const closeLightbox = () => {
-    lightbox.hidden = true;
-    lightboxStage.innerHTML = '';
-    if (lightboxCaption) lightboxCaption.textContent = '';
-  };
-
-  document.querySelectorAll('[data-lightbox-src]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const src = btn.getAttribute('data-lightbox-src');
-      const caption = btn.getAttribute('data-lightbox-caption') || '';
-      lightboxStage.innerHTML = `<img src="${src}" alt="${caption}">`;
-      if (lightboxCaption) lightboxCaption.textContent = caption;
-      lightbox.hidden = false;
-    });
+document.querySelectorAll('[data-lightbox-src]').forEach(button => {
+  button.addEventListener('click', () => {
+    const photo = document.createElement('img');
+    photo.src = button.dataset.lightboxSrc;
+    photo.alt = button.dataset.lightboxCaption;
+    document.getElementById('lightbox-stage').replaceChildren(photo);
+    document.getElementById('lightbox-caption').textContent = photo.alt;
+    lightbox.showModal();
   });
+});
 
-  lightbox.querySelectorAll('[data-lightbox-close]').forEach(el => {
-    el.addEventListener('click', closeLightbox);
-  });
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !lightbox.hidden) closeLightbox();
-  });
-}
-
-// 7. Toast Notification & Copy Citation Reference
+// Copy citation reference
 let toastTimer;
 function notify(message) {
   const toast = document.querySelector('.toast');
@@ -213,134 +197,63 @@ document.querySelectorAll('.copy-reference').forEach(button => {
   });
 });
 
-// 8. Viewport Autoplay for Videos, Reveal Observer, Scroll-Linked Bento Motion & Scroll-Spy
-const revealItems = [...document.querySelectorAll('.reveal-item')];
-const motionCards = [...document.querySelectorAll('.work-card, .pub-card, .timeline-card, .portrait-bento, .status-bento')];
-const prefersReducedMotion = Boolean(
-  window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-);
 
-if ('IntersectionObserver' in window) {
-  // Progressive reveal animation for cards & section headers
-  const revealObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        el.classList.add('is-revealed');
-        setTimeout(() => el.classList.add('is-settled'), 750);
-        revealObserver.unobserve(el);
-      }
-    }
-  }, { rootMargin: '0px 0px -36px 0px', threshold: 0.05 });
-
-  revealItems.forEach((item, idx) => {
-    // Subtle stagger for cards sitting side-by-side in the same section
-    if (item.classList.contains('timeline-card')) {
-      item.style.transitionDelay = `${(idx % 2) * 60}ms`;
-    }
-    revealObserver.observe(item);
+const clock = document.querySelector('[data-clock]');
+if (clock) {
+  const localTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit', second: '2-digit',
   });
-
-  // Section scroll-spy
-  const sectionLinks = [...document.querySelectorAll('.main-nav a[href^="#"]')];
-  if (sectionLinks.length) {
-    const spyObserver = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        sectionLinks.forEach(link => {
-          if (link.getAttribute('href') === `#${entry.target.id}`) {
-            link.setAttribute('aria-current', 'location');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      }
-    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
-    document.querySelectorAll('main > section[id]').forEach(section => spyObserver.observe(section));
-  }
-
-  // Video autoplay when in viewport
-  const playWhenReady = video => {
-    if (typeof video.play !== 'function') return;
-    if (video.readyState >= 2) {
-      video.play().catch(() => {});
-    } else {
-      video.addEventListener('loadeddata', () => {
-        if (video.dataset.inView === 'true') video.play().catch(() => {});
-      }, { once: true });
-      if (typeof video.load === 'function' && video.networkState === 0) {
-        video.load();
-      }
-    }
-  };
-
-  const videoObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const video = entry.target;
-      if (entry.isIntersecting) {
-        video.dataset.inView = 'true';
-        playWhenReady(video);
-      } else {
-        video.dataset.inView = 'false';
-        if (typeof video.pause === 'function') video.pause();
-      }
-    }
-  }, { threshold: 0.2 });
-
-  document.querySelectorAll('video[data-autoplay-video]').forEach(video => videoObserver.observe(video));
-} else {
-  revealItems.forEach(item => {
-    item.classList.add('is-revealed', 'is-settled');
-  });
+  const tick = () => { clock.textContent = localTime.format(); };
+  tick();
+  window.setInterval(tick, 1000);
 }
 
-// Continuous subtle scroll-linked float on each bento box (Apple / NVIDIA micro-parallax)
-if (!prefersReducedMotion && motionCards.length && typeof window.requestAnimationFrame === 'function') {
-  let ticking = false;
+const views = document.querySelectorAll('[data-view]');
+views.forEach(button => button.addEventListener('click', () => {
+  document.querySelector('.work-list').classList.toggle('is-list', button.dataset.view === 'list');
+  views.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+}));
 
-  const updateScrollMotion = () => {
-    ticking = false;
-    const vh = window.innerHeight || 800;
-    const halfVh = vh * 0.5;
-
-    for (const card of motionCards) {
-      if (card.hidden) continue;
-      const rect = card.getBoundingClientRect();
-      // Only compute for cards near or inside the viewport
-      if (rect.bottom < -120 || rect.top > vh + 120) continue;
-
-      const cardCenter = rect.top + rect.height * 0.5;
-      // Normalized position in [-1, 1] relative to viewport center
-      const norm = Math.max(-1, Math.min(1, (cardCenter - halfVh) / (halfVh + rect.height * 0.4)));
-      // Smooth vertical float (-10px when above center, +10px when below center)
-      const shiftY = (norm * 10.5).toFixed(2);
-      // Counter-parallax inside media frame (-7px to +7px)
-      const mediaY = (-norm * 7.5).toFixed(2);
-      // Subtle focus scale (1.0 in center, 0.992 toward top/bottom edges)
-      const dist = Math.abs(norm);
-      const scale = (1 - dist * 0.008).toFixed(4);
-
-      card.style.setProperty('--scroll-y', `${shiftY}px`);
-      card.style.setProperty('--media-y', `${mediaY}px`);
-      card.style.setProperty('--scroll-scale', scale);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const demo = document.querySelector('[data-demo]');
+if (demo && !reducedMotion.matches) demo.play?.().catch(() => {});
+document.querySelectorAll('.work-media-col').forEach(frame => {
+  frame.addEventListener('pointerenter', event => {
+    const preview = frame.querySelector('video');
+    if (preview && !reducedMotion.matches && event.pointerType === 'mouse') {
+      preview.play().catch(() => {});
     }
-  };
+  });
+  frame.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') frame.querySelector('video')?.pause();
+  });
+});
 
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateScrollMotion);
+if ('IntersectionObserver' in window) {
+  const pause = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) entry.target.querySelector('video')?.pause();
     }
-  }, { passive: true });
+  });
+  document.querySelectorAll('.work-media-frame').forEach(frame => pause.observe(frame));
 
-  window.ResizeObserver
-    ? new ResizeObserver(() => {
-        if (!ticking) {
-          ticking = true;
-          window.requestAnimationFrame(updateScrollMotion);
-        }
-      }).observe(document.body)
-    : window.addEventListener('resize', updateScrollMotion, { passive: true });
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-revealed');
+        reveal.unobserve(entry.target);
+      }
+    }
+  });
+  document.querySelectorAll('.reveal-item').forEach(item => reveal.observe(item));
 
-  window.requestAnimationFrame(updateScrollMotion);
+  const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
+  const sections = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const link = links.find(a => a.hash === '#' + entry.target.id);
+      if (entry.isIntersecting) link?.setAttribute('aria-current', 'location');
+      else link?.removeAttribute('aria-current');
+    }
+  }, { rootMargin: '-15% 0px -80% 0px' });
+  document.querySelectorAll('main > section[id]').forEach(section => sections.observe(section));
 }
