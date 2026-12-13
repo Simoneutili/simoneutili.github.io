@@ -11,43 +11,32 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/simone-utili-372916166/',
   scholar: 'https://doi.org/10.1109/AIM65483.2026.11658146',
   cv: 'documents/simone-utili-cv.pdf',
-  tagline: 'Bridging intelligent control systems and physically grounded robot learning.',
+  tagline: 'Bridging intelligent control and physically grounded robot learning.',
   bio: [
-    'I am an MSc Robotics student at TU Delft and an Embodied AI Engineer at Motion1, with a background in Automation Engineering from the University of Bologna. Driven by curiosity and quick to adapt to new environments, I constantly look for unfamiliar challenges that push me to build and test ideas directly on real robots.',
-    'My work lives at the intersection of intelligent control systems and physical AI. Across my experience in reinforcement learning and in imitation learning for general-purpose manipulation, my core interest is keeping learning physically grounded, connecting expressive learned policies with control, dynamics, and long-horizon planning, especially on bimanual and mobile manipulators.'
-  ],
-  interests: [
-    'Intelligent Control Systems',
-    'Physically Grounded Learning',
-    'Reinforcement & Imitation Learning',
-    'Physical AI & Manipulation',
-    'Long-Horizon Planning'
+    'I’m an **MSc Robotics student at TU Delft** and an **Embodied AI Engineer at Motion1**. I studied Automation Engineering at the University of Bologna. Curious and quick to adapt, I seek out unfamiliar challenges and test new ideas on real robots.',
+    'I work in physical AI, using reinforcement and imitation learning for general-purpose manipulation. I focus on combining learned policies with dynamics-aware control and long-horizon planning for bimanual and mobile manipulators.'
   ],
   currentStatus: {
-    kicker: 'Current Status · Open for MSc Thesis (Early 2027 · 6+ Months)',
-    title: 'Looking for an MSc Thesis in Learning-Based Control, Planning & World Models',
-    text: 'I am looking for a 6+ month MSc Thesis opportunity starting in early 2027. Having worked across model-based control, reinforcement learning, and imitation learning on real hardware, my goal is to tackle long-horizon tasks in general-purpose and collaborative robotics, combining learning-based control with model-based planning through learned world models.',
-    pillars: [
-      'Learning- & Model-Based Control',
-      'World Models for Planning',
-      'Long-Horizon Manipulation',
-      'Collaborative Robots'
-    ],
-    ctaText: 'Get in touch about thesis topics'
+    title: 'Open to MSc thesis projects',
+    timing: 'Early 2027 · 6+ months',
+    text: 'I’m looking for a thesis on learning-based control and planning. I’m particularly interested in using learned world models to help robots plan longer tasks and work alongside people.'
   },
   portraits: [
     {
       src: 'assets/media/profile-g1.jpg',
+      label: 'Unitree G1 · ETH Zurich',
       alt: 'Simone Utili operating the Unitree G1 humanoid robot at ETH Zurich',
       caption: 'Testing locomotion on the Unitree G1 at ETH Zurich'
     },
     {
       src: 'assets/media/profile-builder.jpg',
+      label: 'Prototyping · TU Delft',
       alt: 'Simone Utili assembling and testing an autonomous mobile robot at TU Delft',
       caption: 'Prototyping mobile hardware at TU Delft'
     },
     {
       src: 'assets/media/profile-exomars.jpg',
+      label: 'ExoMars · ESA ESTEC',
       alt: 'Simone Utili next to the ExoMars Rosalind Franklin Rover at ESA ESTEC',
       caption: 'ExoMars Rosalind Franklin Rover at ESA ESTEC'
     }
@@ -61,6 +50,10 @@ export const projects = [
   // ==================== HACKATHONS ====================
   {
     slug: 'liminal',
+    name: 'Liminal',
+    focus: 'Two robot arms learn from human demonstrations to pack a box together.',
+    previewTitle: 'Bimanual manipulation',
+    cover: 'assets/media/liminal-vr-rig.jpg',
     category: 'hackathon',
     title: 'Liminal: Long-Horizon Bimanual Manipulation with FLUX.3-Action',
     subtitle: 'Two robot arms, one learned policy each, and a simple planner that makes them work together',
@@ -72,7 +65,7 @@ export const projects = [
     image: 'assets/media/liminal-award-team.jpg',
     imageAlt: 'Liminal team with the XLeRobot bimanual setup at the Zurich Physical AI Hackathon',
     tags: ['FLUX.3-Action', 'XLeRobot', 'Behavior Trees', 'LoRA Fine-Tuning'],
-    summary: 'Winner of the Black Forest Labs track at the Zurich Physical AI Hackathon. We got a two-arm robot to complete multi-step tasks by fine-tuning one FLUX.3-Action policy per arm and coordinating the two with a behavior tree.',
+    summary: 'Each arm runs its own fine-tuned FLUX.3-Action policy. A behavior tree coordinates the two so one holds the lid open while the other packs the box.',
     overview: [
       'The Black Forest Labs track asked teams to test how well FLUX.3-Action, a World Action Model, works on a new robot, both out of the box and after fine-tuning. Ours was the XLeRobot, an open-source kit with two arms.',
       'Adapting a single model to drive both arms at once, with a 12-dimensional action output, would have needed more data and training time than a hackathon allows. We fine-tuned one six-dimensional model per arm instead, and taught each to notice when the other arm is in the way and to cooperate with it.'
@@ -87,9 +80,9 @@ export const projects = [
     demoPoster: 'assets/media/liminal-award-team.jpg',
     demoCaption: 'Project presentation and a complete multi-step task on the two-arm robot.',
     gallery: [
-      { type: 'video', src: 'assets/media/liminal-presentation.mp4', poster: 'assets/media/liminal-award-team.jpg', label: 'Presentation', caption: 'Project presentation and a complete multi-step task on the two-arm robot.' },
+      { type: 'video', src: 'assets/media/liminal-presentation.mp4', poster: 'assets/media/liminal-award-team.jpg', label: 'Presentation', shortLabel: 'Demo', caption: 'Project presentation and a complete multi-step task on the two-arm robot.' },
       { type: 'video', src: 'assets/media/liminal-vr-teleop.mp4', poster: 'assets/media/liminal-vr-rig.jpg', label: 'Teleop', caption: 'Collecting demonstrations by teleoperation, then running the learned policy.' },
-      { type: 'image', src: 'assets/media/liminal-closeup.jpg', label: 'Hardware', caption: 'The 3D-printed two-arm station with an overhead depth camera and wrist cameras.' },
+      { type: 'image', src: 'assets/media/liminal-closeup.jpg', label: 'Hardware', shortLabel: 'Rig', caption: 'The 3D-printed two-arm station with an overhead depth camera and wrist cameras.' },
       { type: 'image', src: 'assets/media/liminal-vr-rig.jpg', label: 'Setup', caption: 'Recording two-arm demonstrations and testing the policy from a remote machine.' },
       { type: 'image', src: 'assets/media/liminal-kickoff.jpg', label: 'Kickoff', caption: 'Day one of the Zurich Physical AI Hackathon.' }
     ],
@@ -131,6 +124,9 @@ export const projects = [
 
   {
     slug: 'openhumanoid',
+    name: 'OpenHumanoid',
+    focus: 'Voice, web and WhatsApp commands guide a Unitree G1 humanoid.',
+    previewTitle: 'Whole-body control',
     category: 'hackathon',
     title: 'OpenHumanoid: Commanding a Unitree G1 Humanoid in Natural Language',
     subtitle: 'Voice, web, and WhatsApp control of a humanoid robot, built in 48 hours',
@@ -142,7 +138,7 @@ export const projects = [
     image: 'assets/media/profile-g1.jpg',
     imageAlt: 'Simone Utili operating the Unitree G1 humanoid at ETH Robotics Club HACK2026 in Zurich',
     tags: ['Unitree G1', 'NVIDIA GR00T', 'OpenClaw', 'LiDAR SLAM'],
-    summary: 'Second place at the ETH Robotics Club hackathon. In 48 hours we connected a language-model agent to the whole-body controller of a Unitree G1 humanoid, so the robot can be commanded by voice, from a web page, or over WhatsApp.',
+    summary: 'A language agent translates requests into commands for NVIDIA’s GR00T controller. The team tested each command in MuJoCo before the G1 demonstrated walking and gestures live.',
     overview: [
       'We planned the project in two tiers. The first lets a person command the robot in plain language. An AI agent (OpenClaw, with OpenAI real-time models) receives a request by voice, web page, or WhatsApp and turns it into commands for NVIDIA\'s GR00T whole-body controller, which keeps the robot balanced while it walks and gestures.',
       'The second tier was meant to add autonomy: 3D mapping with LiDAR, path planning, and camera-based scene understanding.'
@@ -154,9 +150,9 @@ export const projects = [
     demoCaption: 'Testing walking and gestures on the Unitree G1 in the ETH hangar.',
     gallery: [
       { type: 'video', src: 'assets/media/openhumanoid-simone-g1-live.mp4', poster: 'assets/media/profile-g1.jpg', label: 'G1 Live', caption: 'Testing whole-body gestures and balance on the Unitree G1 in the ETH hangar.' },
-      { type: 'video', src: 'assets/media/openhumanoid-preview.mp4', poster: 'assets/media/profile-g1.jpg', label: 'Locomotion', caption: 'The G1 walking and following velocity commands.' },
+      { type: 'video', src: 'assets/media/openhumanoid-preview.mp4', poster: 'assets/media/profile-g1.jpg', label: 'Locomotion', shortLabel: 'Walk', caption: 'The G1 walking and following velocity commands.' },
       { type: 'video', src: 'assets/media/openhumanoid-arena.mp4', poster: 'assets/media/openhumanoid-ring.jpg', label: 'Arena', caption: 'The final showcase at the end of the 48 hours.' },
-      { type: 'image', src: 'assets/media/profile-g1.jpg', label: 'Untethered', caption: 'Walking next to the G1 during an untethered test.' }
+      { type: 'image', src: 'assets/media/profile-g1.jpg', label: 'Untethered', shortLabel: 'Test', caption: 'Walking next to the G1 during an untethered test.' }
     ],
     sections: [
       {
@@ -194,6 +190,9 @@ export const projects = [
 
   {
     slug: 'nursearm',
+    name: 'NurseArm',
+    focus: 'NurseArm learns to sort pills by imitating human demonstrations.',
+    previewTitle: 'Imitation learning',
     category: 'hackathon',
     title: 'NurseArm: An Assistive Robot Arm for Sorting Medication',
     subtitle: 'A robot arm that sorts pills on a schedule, and what it taught us about long tasks',
@@ -205,7 +204,7 @@ export const projects = [
     image: 'assets/media/nursearm-setup.jpg',
     imageAlt: 'NurseArm hardware setup with overhead camera, 6-DoF follower and leader arms, and pill cups in Munich',
     tags: ['Imitation Learning (ACT / SmolVLA)', 'MCP', 'SO-101 Arm', 'Teleoperation'],
-    summary: 'A 48-hour healthcare hackathon project in Munich. A language-model agent schedules medication routines and asks a small robot arm to sort and hand over pills, using skills learned from human demonstrations.',
+    summary: 'Operators guided an SO-101 arm through nearly 200 demonstrations to train ACT and SmolVLA. The robot could sort pills, but not consistently enough for a live demo.',
     overview: [
       'NurseArm is a tabletop assistant for medication routines. A six-joint SO-101 arm with two cameras, one above the workspace and one on the wrist, is connected to a web console, voice input, and a language-model agent.',
       'The agent never sends motor commands itself. It can only call a fixed set of skills, which keeps a language model at a safe distance from the hardware.'
@@ -263,6 +262,9 @@ export const projects = [
 
   {
     slug: 'samxl-blade-climber',
+    name: 'Blade climber',
+    focus: 'This pneumatic robot climbs wind turbine blades for inspection.',
+    previewTitle: 'Pneumatic climbing',
     category: 'hackathon',
     title: 'A Suction-Cup Climbing Robot for Wind-Turbine Blade Inspection',
     subtitle: 'A pneumatic robot that pulls itself up a blade, one anchor point at a time',
@@ -274,7 +276,7 @@ export const projects = [
     image: 'assets/media/samxl-climber.jpg',
     imageAlt: 'Prototype of the pneumatic vacuum-adhesion climbing robot at SAM XL TU Delft',
     tags: ['Mechatronic Design', 'Pneumatics', 'Embedded Control', 'Rapid Prototyping'],
-    summary: 'Built for the RSA Renewable Energy Hackathon at TU Delft. The challenge was to design a pneumatic robot that climbs a wind-turbine blade and reaches as many inspection points as possible during a live demo.',
+    summary: 'The prototype uses a suction cup as an anchor to pull itself up the blade. Reliable climbing depends on the vacuum seal, valve timing and arm stiffness.',
     overview: [
       'The hackathon set a fixed challenge: build a pneumatic robot that can climb a composite wind-turbine blade and visit as many inspection points as possible during a live demonstration.',
       'Our concept was a robot that crawls up the blade using an arm with a suction cup at its tip.'
@@ -285,9 +287,9 @@ export const projects = [
     demoPoster: 'assets/media/samxl-climber.jpg',
     demoCaption: 'The prototype, the concept sketch, and the full-scale blade used for testing.',
     gallery: [
-      { type: 'image', src: 'assets/media/samxl-climber.jpg', label: 'Prototype', caption: 'The assembled prototype: laser-cut plates, aluminum arm, pneumatic valves, and controller.' },
-      { type: 'image', src: 'assets/media/samxl-gait-diagram.png', label: 'Crawling Cycle', caption: 'The four-step climbing cycle with the arm and suction cup.' },
-      { type: 'image', src: 'assets/media/samxl-prototype2.jpg', label: 'Pneumatics', caption: 'Top view of the vacuum tubing, valve relays, and the two servo motors.' },
+      { type: 'image', src: 'assets/media/samxl-climber.jpg', label: 'Prototype', shortLabel: 'Build', caption: 'The assembled prototype: laser-cut plates, aluminum arm, pneumatic valves, and controller.' },
+      { type: 'image', src: 'assets/media/samxl-gait-diagram.png', label: 'Crawling Cycle', shortLabel: 'Cycle', caption: 'The four-step climbing cycle with the arm and suction cup.' },
+      { type: 'image', src: 'assets/media/samxl-prototype2.jpg', label: 'Pneumatics', shortLabel: 'Valves', caption: 'Top view of the vacuum tubing, valve relays, and the two servo motors.' },
       { type: 'image', src: 'assets/media/samxl-facility.jpg', label: 'Testbed', caption: 'The full-scale wind-turbine blade in the SAM XL hall at TU Delft.' }
     ],
     sections: [
@@ -320,6 +322,9 @@ export const projects = [
 
   {
     slug: 'moneyheister-amr',
+    name: 'MoneyHeister',
+    focus: 'A remote-controlled robot shields packages from rivals during delivery.',
+    previewTitle: 'Mechanical design',
     category: 'hackathon',
     title: 'A Package-Carrying Robot for a Competitive Arena',
     subtitle: 'My first hackathon: a remote-controlled robot that collects, protects, and delivers packages',
@@ -331,7 +336,7 @@ export const projects = [
     image: 'assets/media/profile-builder.jpg',
     imageAlt: 'Simone Utili assembling the mobile robot prototype at TU Delft',
     tags: ['3D-Printed Gear Lift', 'Laser-Cut Chassis', 'Differential Drive', 'Rapid Prototyping'],
-    summary: 'My first hackathon at TU Delft. We built a remote-controlled robot that collects packages from a dropper, shields them inside its chassis from rival robots, and lifts them into a receiver.',
+    summary: 'The package travels inside the chassis. I wired the drive base and designed the 3D-printed gears that lift the package into the receiver.',
     overview: 'The competition had a fixed goal: build a remote-controlled mobile robot that carries packages from a dropper to a receiver while protecting them from rival robots on the arena floor.',
     context: 'Robotics Student Association (RSA) Hackathon · TU Delft',
     repo: 'https://github.com/Simoneutili',
@@ -339,9 +344,9 @@ export const projects = [
     demoPoster: 'assets/media/profile-builder.jpg',
     demoCaption: 'Driving the robot in a TU Delft hallway and testing the 3D-printed gear lift.',
     gallery: [
-      { type: 'video', src: 'assets/media/rsa-intro-preview.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Drive Test', caption: 'Driving the remote-controlled robot in a TU Delft hallway.' },
-      { type: 'video', src: 'assets/media/rsa-intro-mechanism.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Mechanism', caption: 'Bench test of the 3D-printed gear lift.' },
-      { type: 'image', src: 'assets/media/profile-builder.jpg', label: 'Assembly', caption: 'Wiring and testing the chassis and motor drivers.' }
+      { type: 'video', src: 'assets/media/rsa-intro-preview.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Drive Test', shortLabel: 'Drive', caption: 'Driving the remote-controlled robot in a TU Delft hallway.' },
+      { type: 'video', src: 'assets/media/rsa-intro-mechanism.mp4', poster: 'assets/media/profile-builder.jpg', label: 'Mechanism', shortLabel: 'Lift', caption: 'Bench test of the 3D-printed gear lift.' },
+      { type: 'image', src: 'assets/media/profile-builder.jpg', label: 'Assembly', shortLabel: 'Build', caption: 'Wiring and testing the chassis and motor drivers.' }
     ],
     sections: [
       {
@@ -365,6 +370,10 @@ export const projects = [
   // ==================== RESEARCH & ENGINEERING PROJECTS ====================
   {
     slug: 'real2sim',
+    cover: 'assets/media/real2sim-fleet.jpg',
+    name: 'Real2Sim',
+    focus: 'A digital twin learns to match the motion of a real seven-joint TIAGo arm.',
+    previewTitle: 'Digital twin calibration',
     category: 'research',
     title: 'Online Real2Sim Calibration of Velocity-Controlled Digital Twins via Reinforcement Learning',
     subtitle: 'Teaching a simulated robot arm to move like the real one',
@@ -376,7 +385,7 @@ export const projects = [
     image: 'assets/digital-twin.jpg',
     imageAlt: 'Parallel reinforcement learning calibration of PAL TIAGo digital twins in NVIDIA Isaac Lab',
     tags: ['Reinforcement Learning', 'Curriculum Learning', 'Digital Twins', 'NVIDIA Isaac Lab'],
-    summary: 'First-author paper at IEEE/ASME AIM 2026. A reinforcement learning agent tunes the joint friction and damping of a simulated robot arm until it moves like the real one, cutting the velocity mismatch by more than 80%.',
+    summary: 'A reinforcement learning agent adjusts joint friction and damping in simulation. On 2 Hz sinusoidal commands, calibration cut mean absolute joint velocity error from 0.036 to 0.005 rad/s.',
     overview: [
       'A digital twin is only useful if it behaves like the robot it copies. Many industrial and service robots are commanded through velocity or position controllers rather than motor torques, and the friction and damping inside their joints are rarely modelled exactly. The result is a gap between how the real robot and its simulated copy respond to the same command.',
       'We treat closing that gap as a learning problem. A reinforcement learning agent adjusts the joint damping and friction of a simulated PAL TIAGo arm in NVIDIA Isaac Lab until its joint velocities match those measured on the real robot.'
@@ -396,9 +405,9 @@ export const projects = [
     demoPoster: 'assets/digital-twin.jpg',
     demoCaption: 'Calibration running in NVIDIA Isaac Lab, with simulated and real joint velocities compared side by side.',
     gallery: [
-      { type: 'video', src: 'assets/media/real2sim-preview.mp4', poster: 'assets/digital-twin.jpg', label: 'Calibration', caption: 'The simulated TIAGo next to the real joint velocities it is being matched to.' },
-      { type: 'image', src: 'assets/media/real2sim-fleet.jpg', label: 'RL Training', caption: 'Training on many copies of the simulated robot in parallel.' },
-      { type: 'image', src: 'assets/media/real2sim-architecture.png', fit: 'contain', label: 'Architecture', caption: 'The system architecture from the paper: Isaac Lab and the real robot exchange commands and joint states through a ROS 2 bridge.' }
+      { type: 'video', src: 'assets/media/real2sim-preview.mp4', poster: 'assets/digital-twin.jpg', label: 'Calibration', shortLabel: 'Demo', caption: 'The simulated TIAGo next to the real joint velocities it is being matched to.' },
+      { type: 'image', src: 'assets/media/real2sim-fleet.jpg', label: 'RL Training', shortLabel: 'Training', caption: 'Training on many copies of the simulated robot in parallel.' },
+      { type: 'image', src: 'assets/media/real2sim-architecture.png', fit: 'contain', label: 'Architecture', shortLabel: 'System', caption: 'The system architecture from the paper: Isaac Lab and the real robot exchange commands and joint states through a ROS 2 bridge.' }
     ],
     sections: [
       {
@@ -465,6 +474,9 @@ export const projects = [
 
   {
     slug: 'photosyntech',
+    name: 'Photosyntech',
+    focus: 'Photosyntech inspects greenhouse plants and removes dead flowers.',
+    previewTitle: 'Navigation and localization',
     category: 'research',
     title: 'Photosyntech: Autonomous Greenhouse Mobile Manipulator',
     subtitle: 'A mobile robot that patrols a greenhouse, inspects each planter, and removes dead flowers',
@@ -476,7 +488,7 @@ export const projects = [
     image: 'assets/media/photosyntech-setup.jpg',
     imageAlt: 'Photosyntech holonomic mobile manipulator in front of flower planters at TU Delft',
     tags: ['ROS 2', 'SLAM & Navigation', 'Task Planning', 'Mobile Manipulation'],
-    summary: 'A five-person TU Delft project. We turned a small omnidirectional robot with an arm into an autonomous greenhouse inspector that maps the greenhouse, decides which planters to visit, scans the plants, and removes dead flowers. I led navigation and localization.',
+    summary: 'I led navigation and localization for the greenhouse robot. Its predictive controller (MPPI) lets it move sideways along a planter while keeping the wrist camera aimed at the plants.',
     overview: [
       'Photosyntech is an autonomous inspector for greenhouses. It drives itself between planters, reads the climate data of each one, counts and measures the flowers, and picks off dead ones with its arm. From a web dashboard, an operator can follow the mission, reorder the queue of planters, or take over by remote control.',
       'We built it on a MIRTE Master, a small robot with omnidirectional wheels and a five-joint arm, and added a custom 3D-printed gripper, a wrist camera, and a collection bin. The software is split into six ROS 2 modules: perception, navigation, manipulation, task planning, the operator interface, and a relay for climate data.'
@@ -487,12 +499,12 @@ export const projects = [
     demoPoster: 'assets/media/photosyntech-flower-grab.jpg',
     demoCaption: 'The real robot picks a dead flower with its custom gripper and drops it in the onboard bin.',
     gallery: [
-      { type: 'video', src: 'assets/media/photosyntech-flower-grab.mp4', poster: 'assets/media/photosyntech-flower-grab.jpg', label: 'Flower Removal', caption: 'The arm and custom gripper pick a dead flower from the planter and drop it in the onboard bin.' },
-      { type: 'video', src: 'assets/media/photosyntech-real-scan.mp4', poster: 'assets/media/photosyntech-scan.jpg', label: 'Planter Scan', caption: 'Close-range inspection of a planter on the real robot, followed by dead-flower removal.' },
-      { type: 'video', src: 'assets/media/photosyntech-real-nav.mp4', poster: 'assets/media/photosyntech-entry.jpg', label: 'Navigation', caption: 'Driving between planters and scanning one sideways on the real robot (5× speed).' },
-      { type: 'video', src: 'assets/media/photosyntech-hmi-demo.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Dashboard', caption: 'The operator dashboard: live map, planter queue, and climate and flower readings for each planter.' },
-      { type: 'video', src: 'assets/media/photosyntech-hmi-teleop.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Teleoperation', caption: 'Driving the base and arm remotely from the dashboard, with live LiDAR and camera views.' },
-      { type: 'video', src: 'assets/media/photosyntech-sim-scan.mp4', poster: 'assets/media/photosyntech-sim-poster.jpg', label: 'Simulation', caption: 'The sideways planter scan in simulation, with flowers detected from the wrist camera.' },
+      { type: 'video', src: 'assets/media/photosyntech-flower-grab.mp4', poster: 'assets/media/photosyntech-flower-grab.jpg', label: 'Flower Removal', shortLabel: 'Gripper', caption: 'The arm and custom gripper pick a dead flower from the planter and drop it in the onboard bin.' },
+      { type: 'video', src: 'assets/media/photosyntech-real-scan.mp4', poster: 'assets/media/photosyntech-scan.jpg', label: 'Planter Scan', shortLabel: 'Scan', caption: 'Close-range inspection of a planter on the real robot, followed by dead-flower removal.' },
+      { type: 'video', src: 'assets/media/photosyntech-real-nav.mp4', poster: 'assets/media/photosyntech-entry.jpg', label: 'Navigation', shortLabel: 'Drive', caption: 'Driving between planters and scanning one sideways on the real robot (5× speed).' },
+      { type: 'video', src: 'assets/media/photosyntech-hmi-demo.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Dashboard', shortLabel: 'Map', caption: 'The operator dashboard: live map, planter queue, and climate and flower readings for each planter.' },
+      { type: 'video', src: 'assets/media/photosyntech-hmi-teleop.mp4', poster: 'assets/media/photosyntech-hmi-poster.jpg', label: 'Teleoperation', shortLabel: 'Teleop', caption: 'Driving the base and arm remotely from the dashboard, with live LiDAR and camera views.' },
+      { type: 'video', src: 'assets/media/photosyntech-sim-scan.mp4', poster: 'assets/media/photosyntech-sim-poster.jpg', label: 'Simulation', shortLabel: 'Sim', caption: 'The sideways planter scan in simulation, with flowers detected from the wrist camera.' },
       { type: 'image', src: 'assets/media/photosyntech-setup.jpg', label: 'Arena', caption: 'The test arena at TU Delft: rows of planters with tag markers, and the robot.' },
       { type: 'image', src: 'assets/media/photosyntech-planters.jpg', label: 'Planters', caption: 'A row of planters with identification tags, pest markers, and flowers of different varieties.' }
     ],
@@ -558,6 +570,10 @@ export const projects = [
 
   {
     slug: 'haptic-teaching',
+    cover: 'assets/media/haptic-setup.jpg',
+    name: 'Haptic guidance',
+    focus: 'Does force feedback help people teach a robot to follow a path?',
+    previewTitle: 'Haptic feedback study',
     category: 'research',
     title: 'Haptic Guidance Strategies for Teleoperation-Based Learning from Demonstration',
     subtitle: 'Does force feedback help people teach robots better? A user study with 20 participants',
@@ -569,7 +585,7 @@ export const projects = [
     image: 'assets/haptic.png',
     imageAlt: 'Dual-panel Mars hull-breach teleoperation teaching interface and Haply 2DIY haptic pantograph setup',
     tags: ['Haptics', 'Learning from Demonstration', 'Gaussian Processes', 'User Study'],
-    summary: 'A user study with 20 participants on whether force feedback helps people give a robot better demonstrations. Guidance that fades as the operator improves made teaching about a third faster and clearly less tiring.',
+    summary: 'Twenty participants traced a simulated crack under five feedback conditions. The model converged in 80 seconds with fading guidance, compared with 122 seconds without feedback.',
     overview: [
       'Robots can learn a task from human demonstrations. When the robot is far away, though, the person cannot guide it by hand and has to demonstrate through a remote controller instead. Our scenario was sealing a crack in the hull of a Mars station, where signals from Earth take between 3 and 23 minutes to arrive and direct real-time control is not an option.',
       'We asked whether force feedback on the controller helps people give better demonstrations, and which kind of feedback helps most.'
@@ -580,10 +596,10 @@ export const projects = [
     demoPoster: 'assets/media/haptic-setup.jpg',
     demoCaption: 'Recording a demonstration with the haptic device while the learned path updates on screen.',
     gallery: [
-      { type: 'video', src: 'assets/media/haptic-preview.mp4', poster: 'assets/media/haptic-setup.jpg', label: 'Teleop Demo', caption: 'Recording a demonstration with the haptic device while the learned path updates on screen.' },
+      { type: 'video', src: 'assets/media/haptic-preview.mp4', poster: 'assets/media/haptic-setup.jpg', label: 'Teleop Demo', shortLabel: 'Demo', caption: 'Recording a demonstration with the haptic device while the learned path updates on screen.' },
       { type: 'image', src: 'assets/media/haptic-setup.jpg', label: 'Setup', caption: 'The study setup: the Haply 2DIY device next to the laptop running the task.' },
-      { type: 'image', src: 'assets/media/haply-2diy.png', label: 'Haply 2DIY', caption: 'The Haply 2DIY, a desktop device that measures hand position and pushes back with force.' },
-      { type: 'image', src: 'assets/haptic.png', label: 'Interface', caption: 'The study interface: the crack to trace on the left, the Mars station scene and learned path on the right.' }
+      { type: 'image', src: 'assets/media/haply-2diy.png', label: 'Haply 2DIY', shortLabel: 'Haply', caption: 'The Haply 2DIY, a desktop device that measures hand position and pushes back with force.' },
+      { type: 'image', src: 'assets/haptic.png', label: 'Interface', shortLabel: 'UI', caption: 'The study interface: the crack to trace on the left, the Mars station scene and learned path on the right.' }
     ],
     sections: [
       {
@@ -637,6 +653,10 @@ export const projects = [
 
   {
     slug: 'mobile-manipulator',
+    cover: 'assets/media/barista-robot.png',
+    name: 'Robot bartender',
+    focus: 'In simulation, a mobile robot serves drinks across a busy restaurant.',
+    previewTitle: 'Mobile manipulation',
     category: 'research',
     title: 'Whole-Body Motion Planning & MPC for a Bartender Mobile Manipulator',
     subtitle: 'When does a robot need a global plan, and when is a local controller enough?',
@@ -648,7 +668,7 @@ export const projects = [
     image: 'assets/mobile-manipulator.png',
     imageAlt: '10-DoF Albert bartender mobile manipulator (Clearpath Boxer + Franka Panda) in PyBullet simulation',
     tags: ['Motion Planning', 'Model Predictive Control', 'Mobile Manipulation', 'PyBullet'],
-    summary: 'A simulated bartender robot, a mobile base with a seven-joint arm, picks up a drink and delivers it across a busy restaurant. Following a global path raised navigation success from 74% to 96%, while the arm did just as well without one.',
+    summary: 'Adding an RRT* path to model predictive control raised navigation success from 74% to 96%. For the seven-joint arm, global planning added time without improving accuracy.',
     overview: 'A simulated bartender robot has to drive to the bar, pick up a bottle, carry it across a busy restaurant, and place it on a table. We used this task to study a practical question in robot motion: when is a global plan worth computing, and when is a local controller enough?',
     context: 'Planning & Decision Making (RO47005) · TU Delft',
     repo: 'https://github.com/Simoneutili/BartenderMobileManipulator',
@@ -659,8 +679,8 @@ export const projects = [
     demoPoster: 'assets/mobile-manipulator.png',
     demoCaption: 'The full task in simulation: drive to the bar, grasp the bottle, carry it across the room, and place it on a table.',
     gallery: [
-      { type: 'video', src: 'assets/media/barista-preview.mp4', poster: 'assets/mobile-manipulator.png', label: 'Pick & Place', caption: 'The full task in simulation, from the bar to the table.' },
-      { type: 'image', src: 'assets/mobile-manipulator.png', label: 'Environment', caption: 'The simulated 20 m × 10 m restaurant with a bar counter, tables, and moving obstacles.' },
+      { type: 'video', src: 'assets/media/barista-preview.mp4', poster: 'assets/mobile-manipulator.png', label: 'Pick & Place', shortLabel: 'Serve', caption: 'The full task in simulation, from the bar to the table.' },
+      { type: 'image', src: 'assets/mobile-manipulator.png', label: 'Environment', shortLabel: 'Scene', caption: 'The simulated 20 m × 10 m restaurant with a bar counter, tables, and moving obstacles.' },
       { type: 'image', src: 'assets/media/barista-robot.png', label: 'Robot', caption: 'Albert: a Clearpath Boxer base carrying a Franka Panda arm.' }
     ],
     sections: [
@@ -743,6 +763,8 @@ export const publications = [
     contribution: 'First author · Developed from BSc thesis research at the Laboratory of Automation and Robotics (LAR), University of Bologna.',
     status: 'Published in Proc. IEEE/ASME AIM 2026',
     url: 'https://doi.org/10.1109/AIM65483.2026.11658146',
+    cover: 'assets/media/aim-paper-cover.jpg',
+    credit: 'First author',
     pdf: 'documents/aim2026-real2sim-paper.pdf',
     repo: 'https://github.com/Simoneutili/isaaclab-tiago-digitaltwin',
     videoPreview: 'assets/media/real2sim-preview.mp4',
@@ -771,6 +793,8 @@ export const publications = [
     contribution: 'Co-author & Research Analyst · Contributed to survey design, stakeholder interviews, and adoption analysis across Emilia-Romagna, Italy.',
     status: 'Published White Paper',
     url: 'https://mech.clust-er.it/robotica-collaborativa-in-emilia-romagna-il-nuovo-white-paper-mech/',
+    cover: 'assets/media/collaborative-paper-cover.jpg',
+    credit: 'Co-author',
     pdf: 'documents/white-paper-robotica-collaborativa.pdf',
     image: 'assets/media/collaborative-robotics.jpg',
     linkText: 'Clust-ER MECH Article',
@@ -792,7 +816,7 @@ export const experience = [
     organization: 'Motion1',
     detail: 'Humanoid Robot Deployment Startup',
     location: 'Brussels, Belgium / Remote',
-    description: 'Developing the VLA training and RL fine-tuning stack for Unitree G1 and AgiBot G2 humanoids, combining physical and visual simulation data augmentation. Architecting modular Physical AI pipelines over open-source frameworks for agentic 3DGS digital twin reconstruction, Real2Sim dexterous skill transfer from egocentric video, and SLAM-based hand-object tracking and semantic action annotation.',
+    description: 'I develop training and reinforcement learning pipelines for Unitree G1 and AgiBot G2 humanoids. I use simulation and first-person video to build digital twins, track hands and objects, and transfer manipulation skills to real robots.',
     tags: ['VLA & RL Fine-Tuning', 'Sim Data Augmentation', 'Real2Sim & 3DGS', 'Egocentric Data Pipelines']
   },
   {
@@ -801,7 +825,7 @@ export const experience = [
     organization: 'Clust-ER MECH',
     detail: 'Mechatronics & Robotics Innovation Cluster',
     location: 'Emilia-Romagna, Italy',
-    description: 'Co-authored the regional white paper "La Robotica Collaborativa in Emilia-Romagna", analyzing industrial cobot adoption, safety standards, and vision integration across manufacturing enterprises and research labs in Emilia-Romagna, Italy.',
+    description: 'I co-authored a regional white paper on collaborative robots. I studied how factories and research labs in Emilia-Romagna adopt cobots, integrate vision systems and apply safety standards.',
     tags: ['Collaborative Robotics', 'Industrial Automation', 'Research Analysis']
   },
   {
@@ -810,7 +834,7 @@ export const experience = [
     organization: 'Laboratory of Automation and Robotics (LAR)',
     detail: 'University of Bologna',
     location: 'Bologna, Italy',
-    description: 'Controlled a robotic manipulator in NVIDIA Isaac Sim for pick-and-place tasks, implementing RMPFlow motion generation and collision avoidance via Omniverse APIs.',
+    description: 'I programmed a robot arm for pick-and-place tasks in NVIDIA Isaac Sim, using RMPFlow and the Omniverse APIs to plan motion and avoid collisions.',
     tags: ['NVIDIA Isaac Sim', 'RMPFlow', 'Motion Generation', 'Collision Avoidance']
   }
 ];
@@ -829,7 +853,7 @@ export const education = [
     institution: 'University of Bologna',
     period: '2021 – 2025',
     location: 'Bologna, Italy',
-    detail: 'Thesis at LAR: "Reinforcement Learning Calibration of a Robotic Manipulator Digital Twin in NVIDIA Isaac Sim" (Supervisors: Prof. G. Palli, A. Govoni).',
+    detail: 'My thesis at LAR explored how reinforcement learning can calibrate a robotic manipulator’s digital twin in NVIDIA Isaac Sim. I worked with Prof. G. Palli and A. Govoni.',
     coursework: ['Automatic Control', 'Nonlinear Systems', 'Robotics & Industrial Automation', 'Optimization']
   }
 ];

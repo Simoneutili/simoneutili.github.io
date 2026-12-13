@@ -5,8 +5,8 @@ export const escapeHtml = (value = '') =>
 
 const e = escapeHtml;
 
-function formatAuthors(authorsStr = '') {
-  return e(authorsStr).replace(/\*\*([^*]+)\*\*/g, '<strong class="author-self">$1</strong>');
+function emphasize(text) {
+  return e(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 }
 
 const icons = {
@@ -24,50 +24,10 @@ const icons = {
 const external = (href, text, cls = 'nv-link', icon = icons.arrowUpRight) =>
   `<a class="${cls}" href="${e(href)}" target="_blank" rel="noopener noreferrer"><span>${e(text)}</span>${icon}<span class="sr-only"> (opens in a new tab)</span></a>`;
 
-function renderFigureCard(fig, prefix = '') {
-  return `<figure class="prose-inline-figure">
-      <button type="button" class="prose-figure-btn" data-lightbox-src="${prefix}${e(fig.src)}" data-lightbox-caption="${e(fig.caption)}" aria-label="View full size: ${e(fig.label || fig.caption)}">
-        <img src="${prefix}${e(fig.src)}" alt="${e(fig.caption)}" loading="lazy" width="760" height="440">
-      </button>
-      <figcaption>${fig.label ? `<strong>${e(fig.label)}:</strong> ` : ''}${e(fig.caption)}</figcaption>
-    </figure>`;
-}
-
 function proseBody(s) {
   const paragraphs = [].concat(s.text || []).map(t => `<p>${e(t)}</p>`).join('');
   const points = (s.points || []).map(pt => `<li>${pt.term ? `<strong>${e(pt.term)}.</strong> ` : ''}${e(pt.text || pt)}</li>`).join('');
   return paragraphs + (points ? `<ul class="prose-points">${points}</ul>` : '');
-}
-
-function renderProseSection(s, prefix = '') {
-  const heading = s.heading || s.title;
-  if (Array.isArray(s.figures) && s.figures.length > 0) {
-    return `<div class="prose-block prose-with-figures-strip">
-      <div class="prose-text-col">
-        ${heading ? `<h4 class="prose-heading">${e(heading)}</h4>` : ''}
-        ${proseBody(s)}
-      </div>
-      <div class="prose-figures-row prose-figures-cols-${s.figures.length}">
-        ${s.figures.map(f => renderFigureCard(f, prefix)).join('')}
-      </div>
-    </div>`;
-  }
-  if (!s.figure) {
-    return `<div class="prose-block">
-      ${heading ? `<h4 class="prose-heading">${e(heading)}</h4>` : ''}
-      ${proseBody(s)}
-    </div>`;
-  }
-  const fig = s.figure;
-  const isWide = fig.layout === 'wide';
-  const isContain = fig.fit === 'contain';
-  return `<div class="prose-block prose-with-figure ${isWide ? 'prose-figure-wide' : 'prose-figure-side'}${isContain ? ' prose-figure-contain' : ''}">
-    <div class="prose-text-col">
-      ${heading ? `<h4 class="prose-heading">${e(heading)}</h4>` : ''}
-      ${proseBody(s)}
-    </div>
-    ${renderFigureCard(fig, prefix)}
-  </div>`;
 }
 
 function header(prefix, home) {
@@ -76,29 +36,28 @@ function header(prefix, home) {
   <header class="site-header" id="site-header">
     <div class="header-inner container">
       <a class="wordmark" href="${prefix}index.html" aria-label="Simone Utili home">
-        <span class="wordmark-name">${e(profile.name)}</span>
+        <svg viewBox="0 0 63 32" width="52" height="32" fill="currentColor" aria-hidden="true">
+          <path transform="translate(5 0) skewX(-10)" d="M29 0H12C-1 0-3 17 10 18H17Q21 18 20 21Q20 23 16 23H3V30H18C31 30 33 12 20 12H12Q8 12 9 9Q9 7 13 7H29ZM31 0V18Q31 31 44 31T57 18V0H49V18Q49 24 44 24T39 18V0Z"/>
+        </svg>
       </a>
-
       <nav class="main-nav" id="main-nav" aria-label="Section navigation">
-        <a href="${anchor('about')}" data-section-link="about">About</a>
-        <a href="${anchor('projects')}" data-section-link="projects">Research</a>
-        <a href="${anchor('publications')}" data-section-link="publications">Publications</a>
-        <a href="${anchor('hackathons')}" data-section-link="hackathons">Hackathons</a>
-        <a href="${anchor('experience')}" data-section-link="experience">Experience</a>
-        <a class="nav-cv" href="${prefix}${e(profile.cv)}" target="_blank" rel="noopener">CV${icons.arrowUpRight}</a>
+        <a href="${anchor('about')}">About</a>
+        <a href="${anchor('projects')}">Projects</a>
+        <a href="${anchor('publications')}">Publications</a>
+        <a href="${anchor('hackathons')}">Hackathons</a>
+        <a href="${anchor('experience')}">Experience</a>
       </nav>
-
       <div class="header-controls">
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch between light and dark theme" title="Toggle light / dark mode">
-          ${icons.sun}
-          ${icons.moon}
-          <span class="theme-toggle-label" data-theme-label>Light</span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          ${icons.sun}${icons.moon}<span hidden data-theme-label>Light</span>
         </button>
+        <a class="contact-link" href="mailto:${e(profile.email)}">Get in touch ${icons.arrowUpRight}</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
           <span>Menu</span>
         </button>
       </div>
     </div>
+    ${home ? '<div class="reading-line" aria-hidden="true"></div>' : ''}
   </header>`;
 }
 
@@ -107,8 +66,7 @@ function footer(prefix) {
     <div class="container">
       <div class="footer-grid">
         <div class="footer-bio">
-          <p class="footer-name">${e(profile.name)}</p>
-          <p class="footer-tagline">${e(profile.role)} · ${e(profile.location)}</p>
+          <a class="sign-off" href="mailto:${e(profile.email)}">Get in touch ${icons.arrowUpRight}</a>
         </div>
         <div class="footer-links-col">
           <a class="nv-link" href="mailto:${e(profile.email)}"><span>${e(profile.email)}</span>${icons.arrowUpRight}</a>
@@ -126,14 +84,20 @@ function footer(prefix) {
       </div>
     </div>
   </footer>
-  <div class="lightbox" id="media-lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" hidden>
-    <div class="lightbox-backdrop" data-lightbox-close></div>
+  <dialog class="lightbox" id="media-lightbox" aria-label="Media viewer">
     <div class="lightbox-content">
-      <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close media viewer">✕ Close</button>
+      <div class="photo-tools">
+        <button data-lightbox-close aria-label="Close media viewer">×</button>
+        <div class="photo-nav" hidden>
+          <button data-previous aria-label="Previous photo">${icons.chevronRight}</button>
+          <span data-position></span>
+          <button data-next aria-label="Next photo">${icons.chevronRight}</button>
+        </div>
+      </div>
       <div class="lightbox-stage" id="lightbox-stage"></div>
-      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
     </div>
-  </div>
+  </dialog>
   <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>`;
 }
 
@@ -145,7 +109,7 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f5f5f7">
+  <meta name="theme-color" content="#ffffff">
   <title>${e(title)}</title>
   <meta name="description" content="${e(description)}">
   <meta property="og:title" content="${e(title)}">
@@ -155,8 +119,6 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
   <meta property="og:image" content="https://simoneutili.github.io/assets/media/liminal-award-team.jpg">
   <meta name="author" content="Simone Utili">
   <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="${prefix}assets/fonts/sf-pro-display-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${prefix}assets/fonts/sf-pro-text-400.woff2" as="font" type="font/woff2" crossorigin>
   <script>${themeInitScript}</script>
   <link rel="stylesheet" href="${prefix}styles.css">
   <script src="${prefix}main.js" defer></script>
@@ -169,351 +131,221 @@ function documentShell({ title, description, prefix = '', body, home = false, bo
 </html>`;
 }
 
-function renderExperienceCard(p, prefix = '') {
-  const galleryItems = p.gallery || [];
-  const hasVideo = Boolean(p.videoPreview);
+const previewMarks = {
+  real2sim: 'M2 12c4 0 3-8 7-8s3 16 7 16 3-8 6-8',
+  photosyntech: 'M4 20V4m16 0v16M8 16h6a3 3 0 0 0 0-6h-4a2 2 0 0 1 0-4h5m-2-2 2 2-2 2',
+  'haptic-teaching': 'M12 2v3m0 3v2m0 4v2m0 3v3M2 12h6m-3-3 3 3-3 3m17-3h-6m3-3-3 3 3 3',
+  'mobile-manipulator': 'M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm0 0h9a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h13m-3-3 3 3-3 3',
+  liminal: 'M3 19V9l4-4 3 3-2 2m13 9V9l-4-4-3 3 2 2M8 14h8v7H8z',
+  openhumanoid: 'M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4',
+  nursearm: 'M4 13 13 4a5 5 0 0 1 7 7l-9 9a5 5 0 0 1-7-7Zm4.5-4.5 7 7',
+  'samxl-blade-climber': 'M5 4v16m14-16v16M9 10l3-3 3 3m-6 6 3-3 3 3',
+  'moneyheister-amr': 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+};
+
+function renderProjectCard(p) {
+  const galleryItems = p.gallery;
   const drawerId = `drawer-${p.slug}`;
-
-  return `<article class="work-card reveal-item" id="card-${e(p.slug)}">
-    <div class="work-card-main">
-      <div class="work-media-col">
-        <div class="work-media-frame" data-media-frame="${e(p.slug)}">
-          ${hasVideo ? `
-            <video class="work-video-preview" muted loop playsinline preload="metadata" poster="${prefix}${e(p.image)}" data-autoplay-video aria-label="${e(p.title)} animated video preview">
-              <source src="${prefix}${e(p.videoPreview)}" type="video/mp4">
-            </video>
-          ` : `
-            <img class="work-image-preview" src="${prefix}${e(p.image)}" alt="${e(p.imageAlt)}" width="800" height="500" loading="lazy" decoding="async">
-          `}
-          <a class="media-overlay-link" href="${prefix}work/${e(p.slug)}/" aria-label="Open full page for ${e(p.title)}"></a>
-        </div>
-        ${galleryItems.length > 1 ? `
-          <div class="mini-gallery-bar" role="group" aria-label="Switch media preview for ${e(p.title)}">
-            ${galleryItems.slice(0, 5).map((item, idx) => `
-              <button type="button" class="mini-media-btn ${idx === 0 ? 'is-active' : ''}"
-                data-switch-media="${e(p.slug)}"
-                data-media-type="${e(item.type)}"
-                data-media-src="${prefix}${e(item.src)}"
-                data-media-poster="${item.poster ? `${prefix}${e(item.poster)}` : `${prefix}${e(p.image)}`}"
-                data-media-caption="${e(item.caption)}"
-                aria-pressed="${idx === 0 ? 'true' : 'false'}"
-                title="${e(item.label)}">
-                ${item.type === 'video' ? '▶ ' : item.type === 'pdf' ? '📄 ' : ''}${e(item.label)}
-              </button>
-            `).join('')}
-          </div>
-        ` : ''}
-      </div>
-
-      <div class="work-info-col">
-        <div class="work-meta-top">
-          <span class="work-institution">${e(p.institution)}</span>
-          <span class="work-meta-dot" aria-hidden="true">·</span>
-          <span class="work-period">${e(p.period)}</span>
-          ${p.award ? `<span class="award-badge">${e(p.award)}</span>` : ''}
-        </div>
-
-        <h3 class="work-title">
-          <a href="${prefix}work/${e(p.slug)}/">${e(p.title)}</a>
-        </h3>
-        ${p.subtitle ? `<p class="work-subtitle">${e(p.subtitle)}</p>` : ''}
-        ${p.authors ? `<p class="work-authors">${formatAuthors(p.authors)}</p>` : ''}
-        <p class="work-summary">${e(p.summary)}</p>
-
-        <p class="work-tech-line" aria-label="Technologies">
-          ${p.tags.map(t => `<span>${e(t)}</span>`).join('<span class="tech-sep" aria-hidden="true">·</span>')}
-        </p>
-
-        <div class="work-actions">
-          <button type="button" class="drawer-toggle-btn" aria-expanded="false" aria-controls="${e(drawerId)}" data-drawer-toggle="${e(drawerId)}">
-            <span>Details &amp; Media (${galleryItems.length || 1})</span>
-            ${icons.chevronDown}
-          </button>
-          <div class="work-links-inline">
-            <a class="nv-link" href="${prefix}work/${e(p.slug)}/"><span>Project Page</span>${icons.chevronRight}</a>
-            ${p.repo ? external(p.repo, 'Code', 'nv-link') : ''}
-            ${p.website ? external(p.website, 'Website', 'nv-link') : ''}
-            ${p.modelUrl ? external(p.modelUrl, p.modelLabel || 'Model', 'nv-link') : ''}
-            ${p.paperUrl ? external(p.paperUrl, 'Paper', 'nv-link') : ''}
-            ${p.pdfUrl ? `<a class="nv-link" href="${prefix}${e(p.pdfUrl)}" target="_blank" rel="noopener"><span>${e(p.pdfLabel || 'PDF')}</span>${icons.arrowUpRight}</a>` : ''}
-            ${p.video ? external(p.video, 'Video', 'nv-link') : ''}
-            ${p.event ? external(p.event, 'Event', 'nv-link') : ''}
-          </div>
-        </div>
+  const tipId = `preview-${p.slug}`;
+  const preview = { type: 'video', src: p.videoPreview, label: 'Demo', caption: p.demoCaption };
+  const media = galleryItems[0].src === p.videoPreview ? galleryItems : [preview, ...galleryItems];
+  const links = `<div class="work-links-inline">
+        <a class="nv-link" href="work/${e(p.slug)}/"><span>Project Page</span>${icons.chevronRight}</a>
+        ${p.repo ? external(p.repo, p.repo === profile.github ? 'GitHub' : 'Code', 'nv-link') : ''}
+        ${p.website ? external(p.website, 'Website', 'nv-link') : ''}
+        ${p.modelUrl ? external(p.modelUrl, p.modelLabel || 'Model', 'nv-link') : ''}
+        ${p.paperUrl ? external(p.paperUrl, 'Paper', 'nv-link') : ''}
+        ${p.pdfUrl ? `<a class="nv-link" href="${e(p.pdfUrl)}" target="_blank" rel="noopener"><span>${e(p.pdfLabel || 'PDF')}</span>${icons.arrowUpRight}</a>` : ''}
+        ${p.video ? external(p.video, 'Video', 'nv-link') : ''}
+        ${p.event ? external(p.event, 'Event', 'nv-link') : ''}
+      </div>`;
+  return `<article class="work-card" id="card-${e(p.slug)}">
+    <div class="project-tip" id="${tipId}" role="tooltip">
+      <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="${previewMarks[p.slug]}"/></svg>${e(p.previewTitle)}</strong>
+      <span>${e(p.summary)}</span>
+    </div>
+    <div class="work-media-frame" aria-live="polite" data-media-frame="${e(p.slug)}">
+      <video muted loop playsinline preload="none" poster="${e(p.cover || p.image)}" data-preview aria-label="${e(p.title)} preview">
+        <source src="${e(p.videoPreview)}" type="video/mp4">
+      </video>
+      ${p.award && p.category === 'hackathon' ? `<span class="rank">${e(p.award)}</span>` : ''}
+      <a class="media-overlay-link" aria-describedby="${tipId}" href="work/${e(p.slug)}/" aria-label="Open ${e(p.name)}"></a>
+    </div>
+    <div class="work-caption">
+      <div class="work-meta-top list-only">${e(p.institution)} · ${e(p.period)}</div>
+      <h3><a href="work/${e(p.slug)}/" aria-describedby="${tipId}"><span class="short-name">${e(p.name)}</span><span class="list-only">${e(p.title)}</span></a></h3>
+      <p class="short-name">${e(p.focus)}</p>
+      <p class="list-only">${e(p.summary)}</p>
+      <div class="card-actions">
+        <button type="button" class="more" aria-expanded="false" aria-controls="${drawerId}" data-drawer-toggle="${drawerId}" aria-label="Details and media for ${e(p.name)}">
+          <span class="list-only">Details &amp; Media (${galleryItems.length}) ${icons.chevronRight}</span>
+        </button>
+        <div class="list-only">${links}</div>
       </div>
     </div>
-
-    <div class="work-drawer" id="${e(drawerId)}" hidden>
-      <div class="drawer-inner">
-        <div class="drawer-prose">
-          ${p.sections.map(s => renderProseSection(s, prefix)).join('')}
-        </div>
-
-        ${galleryItems.length ? `
-          <div class="drawer-gallery">
-            <h4 class="drawer-gallery-title">Media Gallery</h4>
-            <div class="drawer-gallery-grid">
-              ${galleryItems.map(item => `
-                <figure class="drawer-media-item">
-                  ${item.type === 'video' ? `
-                    <div class="drawer-video-wrap">
-                      <video controls playsinline preload="metadata" poster="${item.poster ? `${prefix}${e(item.poster)}` : `${prefix}${e(p.image)}`}">
-                        <source src="${prefix}${e(item.src)}" type="video/mp4">
-                      </video>
-                    </div>
-                  ` : item.type === 'pdf' ? `
-                    <a class="drawer-img-btn drawer-pdf-link" href="${prefix}${e(item.src)}" target="_blank" rel="noopener" aria-label="Open PDF: ${e(item.label)}">
-                      <img src="${item.poster ? `${prefix}${e(item.poster)}` : `${prefix}${e(p.image)}`}" alt="${e(item.caption)}" loading="lazy" width="480" height="300">
-                      <span class="pdf-badge-overlay">Open PDF Report ↗</span>
-                    </a>
-                  ` : `
-                    <button type="button" class="drawer-img-btn" data-lightbox-src="${prefix}${e(item.src)}" data-lightbox-caption="${e(item.caption)}" aria-label="View full size: ${e(item.label)}">
-                      <img src="${prefix}${e(item.src)}" alt="${e(item.caption)}" loading="lazy" width="480" height="300">
-                    </button>
-                  `}
-                  <figcaption>
-                    <strong>${e(item.label)}:</strong> ${e(item.caption)}
-                  </figcaption>
-                </figure>
-              `).join('')}
-            </div>
-          </div>
-        ` : ''}
+    <div class="mini-gallery-bar" role="group" aria-label="${e(p.name)} previews">
+      <button type="button" class="media-step" aria-label="Previous preview">${icons.chevronRight}</button>
+      <div class="media-choices">
+        ${media.map((item, idx) => `<button type="button" class="mini-media-btn"
+          data-switch-media="${e(p.slug)}"
+          data-media-type="${e(item.type)}"
+          data-media-src="${e(item.src)}"
+          data-media-poster="${e(item.poster || p.image)}"
+          data-media-caption="${e(item.caption)}"
+          aria-label="${e(item.label)}"
+          aria-pressed="${idx === 0}">
+          ${item.shortLabel ? `<span class="full-label">${e(item.label)}</span><span class="short-label">${e(item.shortLabel)}</span>` : e(item.label)}
+        </button>`).join('')}
       </div>
+      <button type="button" class="media-step" aria-label="Next preview">${icons.chevronRight}</button>
+    </div>
+    <dialog class="work-drawer" id="${drawerId}" aria-label="${e(p.name)}">
+      <div class="drawer-header">
+        <h3>${e(p.name)}</h3>
+        <button class="more" aria-label="Close project" data-close></button>
+      </div>
+      <div class="work-meta-top">${e(p.institution)} · ${e(p.period)}
+        ${p.award ? `<span class="award-badge">${e(p.award)}</span>` : ''}
+      </div>
+      <p>${e(p.summary)}</p>
+      ${links}
+      <div class="drawer-gallery-grid">
+        ${galleryItems.map(item => renderGalleryItem(item, p, '')).join('')}
+      </div>
+    </dialog>
+  </article>`;
+}
+
+function renderPublicationCard(pub) {
+  const bibId = `bibtex-${pub.slug}`;
+  return `<article class="pub-card" id="pub-${e(pub.slug)}">
+    <a class="paper-cover" href="${e(pub.pdf)}" target="_blank" rel="noopener" aria-label="Read the PDF of ${e(pub.title)}">
+      <img src="${e(pub.cover)}" alt="" width="116" height="154" loading="lazy">
+    </a>
+    <div class="pub-body">
+      <div class="work-meta-top">${e(pub.shortVenue)} · ${e(pub.credit)}</div>
+      <h3><a href="publications/${e(pub.slug)}/">${e(pub.title)}</a></h3>
+      <div class="work-actions">
+        <a class="nv-link" href="${e(pub.pdf)}" target="_blank" rel="noopener">PDF ${icons.arrowUpRight}</a>
+        ${external(pub.url, pub.linkText)}
+        ${pub.repo ? external(pub.repo, 'Code') : ''}
+        <button type="button" class="drawer-toggle-btn" data-bibtex-toggle="${bibId}" aria-expanded="false" aria-controls="${bibId}">
+          BibTeX ${icons.chevronDown}
+        </button>
+      </div>
+    </div>
+    <div class="bibtex-drawer" id="${bibId}" hidden>
+      <pre><code>${e(pub.bibtex)}</code></pre>
     </div>
   </article>`;
 }
 
-function renderPublicationCard(pub, prefix = '') {
-  const bibId = `bibtex-${pub.slug}`;
-  return `<article class="pub-card reveal-item" id="pub-${e(pub.slug)}">
-    <div class="pub-media">
-      ${pub.videoPreview ? `
-        <video class="pub-video" muted loop playsinline preload="metadata" poster="${prefix}${e(pub.image)}" data-autoplay-video aria-label="${e(pub.title)} preview">
-          <source src="${prefix}${e(pub.videoPreview)}" type="video/mp4">
-        </video>
-      ` : pub.pdf ? `
-        <a class="drawer-pdf-link pub-pdf-thumb" href="${prefix}${e(pub.pdf)}" target="_blank" rel="noopener" aria-label="Open PDF: ${e(pub.title)}">
-          <img src="${prefix}${e(pub.image)}" alt="${e(pub.title)}" loading="lazy" width="420" height="260">
-          <span class="pdf-badge-overlay">Open PDF ↗</span>
-        </a>
-      ` : `
-        <img src="${prefix}${e(pub.image)}" alt="${e(pub.title)}" loading="lazy" width="420" height="260">
-      `}
-    </div>
-    <div class="pub-body">
-      <div class="work-meta-top">
-        <span class="work-institution">${e(pub.shortVenue || pub.venue)}</span>
-        <span class="work-meta-dot" aria-hidden="true">·</span>
-        <span class="work-period">${e(pub.year)}</span>
-        <span class="award-badge">${e(pub.award || pub.status)}</span>
-      </div>
-      <h3 class="work-title"><a href="${prefix}publications/${e(pub.slug)}/">${e(pub.title)}</a></h3>
-      ${pub.subtitle ? `<p class="work-subtitle" lang="it">${e(pub.subtitle)}</p>` : ''}
-      <p class="work-authors">${formatAuthors(pub.authors)}</p>
-      <p class="work-summary">${e(pub.description)}</p>
-      <div class="work-actions">
-        <button type="button" class="drawer-toggle-btn" data-bibtex-toggle="${e(bibId)}" aria-expanded="false" aria-controls="${e(bibId)}">
-          <span>BibTeX</span>
-          ${icons.chevronDown}
+function renderIndex(id, title, items) {
+  const titleId = id === 'projects' ? 'work' : 'hackathons-title';
+  return `<section class="container section" id="${id}" aria-labelledby="${titleId}">
+    <div class="section-header">
+      <h2 id="${titleId}">${title}</h2>
+      <div class="views" role="group" aria-label="${title} layout">
+        <button type="button" data-view="grid" aria-pressed="true" aria-label="Gallery view">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z"/></svg>
         </button>
-        <div class="work-links-inline">
-          <a class="nv-link" href="${prefix}publications/${e(pub.slug)}/"><span>Paper Details</span>${icons.chevronRight}</a>
-          ${external(pub.url, pub.linkText, 'nv-link')}
-          ${pub.pdf ? `<a class="nv-link" href="${prefix}${e(pub.pdf)}" target="_blank" rel="noopener"><span>PDF</span>${icons.arrowUpRight}</a>` : ''}
-          ${pub.repo ? external(pub.repo, 'Code', 'nv-link') : ''}
-        </div>
-      </div>
-      <div class="bibtex-drawer" id="${e(bibId)}" hidden>
-        <pre><code>${e(pub.bibtex)}</code></pre>
+        <button type="button" data-view="list" aria-pressed="false" aria-label="List view">
+          <svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h18M1 10h18M1 16h18"/></svg>
+        </button>
       </div>
     </div>
+    <div class="work-list">${items.map(renderProjectCard).join('')}</div>
+  </section>`;
+}
+
+function renderPosition(item) {
+  const role = item.role || item.degree;
+  const organization = item.organization || item.institution;
+  const skills = item.tags || item.coursework;
+  return `<article class="position">
+    <div class="place"><span>${e(item.period)}</span><span>${e(item.location)}</span></div>
+    <h4>${e(role)}</h4>
+    <p class="organization">${e(organization)}${item.organization ? `<span> · ${e(item.detail)}</span>` : ''}</p>
+    <p>${e(item.description || item.detail)}</p>
+    <details>
+      <summary>${item.tags ? 'Skills &amp; tools' : 'Selected coursework'} ${icons.chevronDown}</summary>
+      <ul>${skills.map(skill => `<li>${e(skill)}</li>`).join('')}</ul>
+    </details>
   </article>`;
 }
 
 export function renderHome() {
-  const hackathonItems = projects.filter(p => p.category === 'hackathon');
-  const researchItems = projects.filter(p => p.category === 'research');
-
+  const status = profile.currentStatus;
   return documentShell({
-    title: 'Simone Utili · Robotics, Control & Learning (TU Delft)',
-    description: 'Portfolio of Simone Utili, MSc Robotics student at TU Delft working on control theory, reinforcement learning, motion planning, and physical AI.',
+    title: 'Simone Utili · Robotics & Embodied AI',
+    description: 'Robotics projects and publications by Simone Utili, Embodied AI Engineer at Motion1 and MSc Robotics student at TU Delft.',
     home: true,
     body: `
-    <!-- HERO / BIO -->
-    <section class="hero-section container" id="about" aria-labelledby="hero-title">
-      <div class="hero-grid">
-        <div class="hero-bio-col">
-          <p class="nv-kicker">${e(profile.location)} <span aria-hidden="true">/</span> ${e(profile.role)}</p>
-          <h1 id="hero-title">${e(profile.name)}</h1>
-          <p class="hero-lead">${e(profile.tagline)}</p>
-
-          <div class="hero-prose">
-            ${profile.bio.map(paragraph => `<p>${e(paragraph)}</p>`).join('')}
-          </div>
-
-          <div class="hero-spec-bar">
-            <span class="spec-label">Focus</span>
-            <p class="spec-items">
-              ${profile.interests.map(item => `<span>${e(item)}</span>`).join('<span class="tech-sep" aria-hidden="true">·</span>')}
-            </p>
-          </div>
-
-          <div class="hero-toolbar">
-            <a class="btn-apple-primary" href="${e(profile.cv)}" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
-            <div class="hero-links-inline">
-              ${external(profile.github, 'GitHub', 'nv-link')}
-              ${external(profile.scholar, 'IEEE AIM 2026', 'nv-link')}
-              ${external(profile.linkedin, 'LinkedIn', 'nv-link')}
-              <a class="nv-link" href="mailto:${e(profile.email)}"><span>${e(profile.email)}</span></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-portrait-col">
-          <div class="portrait-bento" data-portrait-switcher>
-            <div class="portrait-stage">
-              <img id="hero-portrait-img" src="${e(profile.portraits[0].src)}" alt="${e(profile.portraits[0].alt)}" width="640" height="760" fetchpriority="high">
-              <div class="portrait-overlay">
-                <span class="portrait-caption" id="hero-portrait-caption">${e(profile.portraits[0].caption)}</span>
-              </div>
-            </div>
-            <div class="portrait-thumbs" role="group" aria-label="Switch personal robotics photo">
-              ${profile.portraits.map((p, idx) => `
-                <button type="button" class="portrait-thumb-btn ${idx === 0 ? 'is-active' : ''}"
-                  data-portrait-src="${e(p.src)}"
-                  data-portrait-alt="${e(p.alt)}"
-                  data-portrait-caption="${e(p.caption)}"
-                  aria-pressed="${idx === 0 ? 'true' : 'false'}"
-                  title="${e(p.caption)}">
-                  <img src="${e(p.src)}" alt="${e(p.alt)}" width="64" height="64" loading="lazy">
-                </button>
-              `).join('')}
-            </div>
-          </div>
+    <section class="hero container" id="about" aria-labelledby="hero-title">
+      <div class="intro">
+        <button type="button" class="opportunity" data-drawer-toggle="thesis" aria-controls="thesis" aria-expanded="false">
+          <span>${e(status.title)} ${icons.chevronRight}</span>
+          <span>${e(status.timing)}</span>
+        </button>
+        <h1 id="hero-title">${e(profile.name)}<span>.</span></h1>
+        <p class="tagline">${e(profile.tagline)}</p>
+        ${profile.bio.map(paragraph => `<p>${emphasize(paragraph)}</p>`).join('')}
+        <div class="hero-links">
+          <a class="primary" href="${e(profile.cv)}" target="_blank" rel="noopener">View CV ${icons.arrowUpRight}</a>
+          <a href="${e(profile.github)}" target="_blank" rel="noopener" aria-label="GitHub">${icons.code}</a>
+          <a href="${e(profile.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2 3.5Q2 2 3.5 2h17Q22 2 22 3.5v17q0 1.5-1.5 1.5h-17Q2 22 2 20.5ZM5 9h3v10H5Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9v10h3v-5q0-2.5 1.8-2.5 1.7 0 1.7 2.5v5h3v-5.7q0-4.6-3.5-4.6-2 0-3.1 1.7V9Z"/></svg>
+          </a>
+          <span class="base">${e(profile.location)}</span>
         </div>
       </div>
-
-      ${profile.currentStatus ? `
-        <aside class="status-bento reveal-item" aria-label="Current status and MSc thesis search">
-          <div class="status-bento-main">
-            <div class="status-header-row">
-              <span class="status-live-pill">
-                <span class="status-pulse-dot" aria-hidden="true"></span>
-                <span>${e(profile.currentStatus.kicker)}</span>
-              </span>
-            </div>
-            <h2 class="status-title">${e(profile.currentStatus.title)}</h2>
-            <p class="status-prose">${e(profile.currentStatus.text)}</p>
-          </div>
-          <div class="status-bento-side">
-            <span class="spec-label">Thesis Directions</span>
-            <ul class="status-pillars" aria-label="Target thesis topics">
-              ${profile.currentStatus.pillars.map(pillar => `<li>${e(pillar)}</li>`).join('')}
-            </ul>
-            <a class="nv-link status-cta" href="mailto:${e(profile.email)}?subject=MSc%20Thesis%20Opportunity%20-%20Simone%20Utili">
-              <span>${e(profile.currentStatus.ctaText)}</span>${icons.arrowUpRight}
-            </a>
-          </div>
-        </aside>
-      ` : ''}
+      <figure class="portraits" aria-label="Robotics field photos">
+        <div class="snapshots">
+          ${profile.portraits.map((photo, index) => `
+            <button type="button" data-slot="${index}" data-lightbox-src="${e(photo.src)}"
+              data-lightbox-caption="${e(photo.caption)}" data-label="${e(photo.label)}"
+              aria-label="${index ? 'Select' : 'Enlarge'} ${e(photo.label)}">
+              <img src="${e(photo.src)}" alt="${e(photo.alt)}" draggable="false"${index ? '' : ' fetchpriority="high"'}>
+            </button>`).join('')}
+        </div>
+        <figcaption>
+          <button type="button" data-portrait-prev aria-label="Previous portrait">${icons.chevronRight}</button>
+          <span aria-live="polite">${e(profile.portraits[0].label)}</span>
+          <button type="button" data-portrait-next aria-label="Next portrait">${icons.chevronRight}</button>
+        </figcaption>
+      </figure>
     </section>
-
-    <!-- SECTION 1: RESEARCH & PROJECTS -->
-    <section class="work-section container" id="projects" aria-labelledby="projects-title">
-      <div class="section-header reveal-item" id="work">
+    <dialog class="work-drawer" id="thesis" aria-label="MSc thesis opportunities">
+      <div class="drawer-header">
+        <h3>${e(status.title)}</h3>
+        <button class="more" aria-label="Close" data-close></button>
+      </div>
+      <div class="work-meta-top">${e(status.timing)}</div>
+      <p>${e(status.text)}</p>
+      <a class="nv-link" href="mailto:${e(profile.email)}?subject=MSc%20thesis%20opportunity">Discuss a thesis topic ${icons.arrowUpRight}</a>
+    </dialog>
+    ${renderIndex('projects', 'Projects', projects.filter(p => p.category === 'research'))}
+    <section class="container section" id="publications" aria-labelledby="publication-title">
+      <div class="section-header"><h2 id="publication-title">Publications</h2></div>
+      <div class="paper-index">${publications.map(renderPublicationCard).join('')}</div>
+    </section>
+    ${renderIndex('hackathons', 'Hackathons', projects.filter(p => p.category === 'hackathon'))}
+    <section class="container section" id="experience" aria-labelledby="experience-title">
+      <div class="section-header">
+        <h2 id="experience-title">Experience &amp; education</h2>
+        <a class="nv-link" href="${e(profile.cv)}" download>Download CV ${icons.arrowUpRight}</a>
+      </div>
+      <div class="background-columns">
         <div>
-          <p class="nv-kicker">Academic Research &amp; Systems Engineering</p>
-          <h2 id="projects-title">Research &amp; Engineering</h2>
+          <h3>Experience</h3>
+          ${experience.map(renderPosition).join('')}
         </div>
-      </div>
-      <div class="work-list">
-        ${researchItems.map(p => renderExperienceCard(p)).join('')}
-      </div>
-    </section>
-
-    <!-- SECTION 2: PUBLICATIONS -->
-    <section class="work-section container" id="publications" aria-labelledby="publications-title">
-      <div class="section-header reveal-item">
         <div>
-          <p class="nv-kicker">Peer-Reviewed &amp; Industry Literature</p>
-          <h2 id="publications-title">Publications</h2>
+          <h3>Education</h3>
+          ${education.map(renderPosition).join('')}
         </div>
       </div>
-      <div class="pub-list">
-        ${publications.map(pub => renderPublicationCard(pub)).join('')}
-      </div>
-    </section>
-
-    <!-- SECTION 3: HACKATHONS -->
-    <section class="work-section container" id="hackathons" aria-labelledby="hackathons-title">
-      <div class="section-header reveal-item">
-        <div>
-          <p class="nv-kicker">Rapid Prototyping &amp; Control Sprints</p>
-          <h2 id="hackathons-title">Hackathons</h2>
-        </div>
-        <p class="section-desc">48-hour deployments on physical humanoids, bimanual manipulators, and custom mechatronic prototypes.</p>
-      </div>
-      <div class="work-list">
-        ${hackathonItems.map(p => renderExperienceCard(p)).join('')}
-      </div>
-    </section>
-
-    <!-- SECTION 4: EXPERIENCE & EDUCATION -->
-    <section class="work-section container" id="experience" aria-labelledby="experience-title">
-      <div class="section-header reveal-item">
-        <div>
-          <p class="nv-kicker">Background</p>
-          <h2 id="experience-title">Experience &amp; Education</h2>
-        </div>
-        <a class="nv-link" href="${e(profile.cv)}" download><span>Download CV (PDF)</span>${icons.arrowUpRight}</a>
-      </div>
-
-      <div class="exp-edu-grid">
-        <div class="exp-col">
-          <h3 class="sub-heading">Experience</h3>
-          <div class="timeline-list">
-            ${experience.map(exp => `
-              <article class="timeline-card reveal-item">
-                <div class="timeline-top">
-                  <span class="timeline-period">${e(exp.period)}</span>
-                  <span class="timeline-loc">${e(exp.location)}</span>
-                </div>
-                <h4 class="timeline-role">${e(exp.role)}</h4>
-                <p class="timeline-org"><strong>${e(exp.organization)}</strong> · <span>${e(exp.detail)}</span></p>
-                <p class="timeline-desc">${e(exp.description)}</p>
-                <p class="work-tech-line">
-                  ${exp.tags.map(t => `<span>${e(t)}</span>`).join('<span class="tech-sep" aria-hidden="true">·</span>')}
-                </p>
-              </article>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="edu-col">
-          <h3 class="sub-heading">Education</h3>
-          <div class="timeline-list">
-            ${education.map(edu => `
-              <article class="timeline-card reveal-item">
-                <div class="timeline-top">
-                  <span class="timeline-period">${e(edu.period)}</span>
-                  <span class="timeline-loc">${e(edu.location)}</span>
-                </div>
-                <h4 class="timeline-role">${e(edu.degree)}</h4>
-                <p class="timeline-org"><strong>${e(edu.institution)}</strong></p>
-                <p class="timeline-desc">${e(edu.detail)}</p>
-                ${edu.coursework ? `
-                  <p class="work-tech-line">
-                    ${edu.coursework.map(c => `<span>${e(c)}</span>`).join('<span class="tech-sep" aria-hidden="true">·</span>')}
-                  </p>
-                ` : ''}
-              </article>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-    </section>
-    `
+    </section>`
   });
 }
 
@@ -555,7 +387,7 @@ function renderPaperTable(t) {
 function renderGalleryItem(item, p, prefix) {
   const poster = `${prefix}${e(item.poster || p.image)}`;
   const media = item.type === 'video' ? `
-    <video controls playsinline preload="metadata" poster="${poster}">
+    <video controls playsinline preload="none" poster="${poster}" aria-label="${e(item.caption)}">
       <source src="${prefix}${e(item.src)}" type="video/mp4">
     </video>` : item.type === 'pdf' ? `
     <a class="paper-gallery-btn" href="${prefix}${e(item.src)}" target="_blank" rel="noopener" aria-label="Open PDF: ${e(item.label)}">
@@ -588,7 +420,7 @@ export function renderProject(p) {
   const buttons = [
     p.paperUrl && button(p.paperUrl, 'IEEE Xplore', icons.web),
     p.pdfUrl && button(p.pdfUrl, p.pdfLabel || 'PDF', icons.paper, true),
-    p.repo && button(p.repo, 'Code', icons.code),
+    p.repo && button(p.repo, p.repo === profile.github ? 'GitHub' : 'Code', icons.code),
     p.video && button(p.video, 'Video', icons.play),
     p.website && button(p.website, 'Project site', icons.web),
     p.modelUrl && button(p.modelUrl, p.modelLabel || 'Model', icons.web),
@@ -602,7 +434,7 @@ export function renderProject(p) {
     bodyClass: 'paper-page',
     body: `<article class="paper${isHackathon ? ' paper-story' : ''}">
       <header class="paper-header">
-        <a class="back-link" href="../../index.html#${isHackathon ? 'hackathons' : 'projects'}">← ${isHackathon ? 'All hackathons' : 'All research'}</a>
+        <a class="back-link" href="../../index.html#${isHackathon ? 'hackathons' : 'projects'}">← All ${isHackathon ? 'hackathons' : 'projects'}</a>
         <p class="paper-venue">
           <span>${e(p.institution)}</span>
           <span class="work-meta-dot" aria-hidden="true">·</span>
@@ -611,13 +443,13 @@ export function renderProject(p) {
         </p>
         <h1>${e(p.title)}</h1>
         ${p.subtitle ? `<p class="paper-tagline">${e(p.subtitle)}</p>` : ''}
-        ${p.authors ? `<p class="paper-authors">${formatAuthors(p.authors)}</p>` : ''}
+        ${p.authors ? `<p class="paper-authors">${emphasize(p.authors)}</p>` : ''}
         ${buttons.length ? `<div class="paper-links">${buttons.join('')}</div>` : ''}
       </header>
 
       <figure class="paper-teaser">
         ${p.demo ? `
-          <video controls autoplay muted loop playsinline preload="metadata" poster="${prefix}${e(p.demoPoster || p.image)}"${p.demoAspect ? ` style="aspect-ratio: ${e(p.demoAspect)}"` : ''} aria-label="${e(p.title)} demonstration video">
+          <video controls muted loop playsinline data-demo preload="metadata" poster="${prefix}${e(p.demoPoster || p.image)}"${p.demoAspect ? ` style="aspect-ratio: ${e(p.demoAspect)}"` : ''} aria-label="${e(p.title)} demonstration video">
             <source src="${prefix}${e(p.demo)}" type="video/mp4">
           </video>
         ` : `<img src="${prefix}${e(p.image)}" alt="${e(p.imageAlt)}">`}
@@ -683,7 +515,7 @@ export function renderPublication(p) {
           <p class="nv-kicker">${e(p.kind)} · ${e(p.year)}</p>
           <h1>${e(p.title)}</h1>
           ${p.subtitle ? `<p class="case-deck" lang="it">${e(p.subtitle)}</p>` : ''}
-          <p class="work-authors">${formatAuthors(p.authors || '')}</p>
+          <p class="work-authors">${emphasize(p.authors || '')}</p>
           <p class="publication-detail-description">${e(p.description)}</p>
           <p>${e(p.contribution)}</p>
           <div class="work-actions">

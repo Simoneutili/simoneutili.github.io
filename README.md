@@ -1,28 +1,24 @@
-# Simone Utili — Embodied AI & Robotics Portfolio (`simoneutili.github.io`)
+# Simone Utili • Robotics & Embodied AI
 
-Personal academic and engineering portfolio of **Simone Utili** (Embodied AI Engineer at Motion1 & MSc Robotics Researcher at TU Delft).
+A static portfolio built with Node.js 22+ and vanilla JavaScript. Images, video, web fonts and PDFs are served locally. The interface uses the native San Francisco system font on Apple devices and Inter Variable 4.1 on other platforms. The web build ships only Inter Variable and its license.
 
-Designed from the ground up after top robotics PhD/researcher personal websites (`qianzhong-chen.github.io`, `web.stanford.edu/~jksun/`, `andreumatoses.github.io`, `saraybakker1.github.io`) with:
-- **Light / Dark Mode Toggle** (`[data-theme="light"|"dark"]`) with `localStorage` persistence and zero-flash initialization.
-- **Sticky Navigation** for About, Research, Publications, Hackathons, and Experience.
-- **Interactive 5-Photo Researcher Portrait Switcher** featuring real photos of Simone with the Unitree G1 at ETH Zurich, holding the $2,500 ETHRC prize check, building mechatronic hardware at TU Delft, and at the ESA ExoMars Rosalind Franklin Rover facility.
-- **Animated Video Previews & Multi-Clip Switchers** on every single hackathon and research card, plus expandable inline technical breakdown & photo/video gallery drawers and 12 dedicated case-study pages (`work/<slug>/`).
+## Development
 
-## Local Development & Verification
+- `npm ci` installs the test dependencies.
+- `npm run dev` builds the site and watches `src/` and `public/` at http://localhost:4173.
+- `npm run check` builds and tests the generated pages, links, media and interactions.
+- `npm run build` generates the static site in `dist/`. GitHub Pages serves the root of `gh-pages`. The current deployment rules block direct deployment from `main`.
 
-Requires Node.js 22+.
+## Production
 
-```sh
-npm run dev    # Builds dist/ and starts local server with HTTP Range support at http://localhost:4173
-npm run check  # Builds all 16 static pages and runs the automated link, asset, and interactive test suite
-npm run build  # Generates production static site in dist/
-```
+Keep the source on `main`. To publish a reviewed revision, run `npm run check` and commit the contents of `dist/`, including `.nojekyll`, on a release branch based on `gh-pages`. Merge that release into `gh-pages` and verify the Pages deployment and the public site at https://simoneutili.github.io/.
 
-## Architecture & Key Files
+## Editing the portfolio
 
-- `src/content.mjs`: Complete structured dataset for profile, affiliations, recent highlights/awards, 7 hackathons (`liminal`, `openhumanoid`, `nursearm`, `intrinsic-ai-challenge`, `samxl-blade-climber`, `moneyheister-amr`, `underground-pipe-robot`), 5 research & engineering projects (`real2sim`, `motion-humanoid-vla`, `photosyntech`, `haptic-teaching`, `mobile-manipulator`), 2 publications (`real2sim` IEEE/ASME AIM 2026 paper + Clust-ER MECH white paper), experience, and education.
-- `src/render.mjs`: Static HTML generator for the homepage (`index.html`), 12 project case-study pages (`work/<slug>/index.html`), 2 publication pages (`publications/<slug>/index.html`), and `404.html`.
-- `src/styles.css`: Clean, high-density academic researcher stylesheet with complete Light and Dark theme tokens, responsive layouts, and accessible interactions.
-- `src/main.js`: Client-side interactivity (Light/Dark theme toggle, hero portrait switcher, category filter toolbar, mini media switcher on cards, inline expandable drawers, gallery lightbox modal, viewport video autoplay, and citation copy).
-- `public/assets/media/`: Web-optimized `.mp4` video previews and `.jpg`/`.png` photographs from Simone's hackathons and research projects.
-- `public/documents/`: `simone-utili-cv.pdf` and `aim2026-real2sim-paper.pdf`.
+Edit `src/content.mjs` to update the profile, projects, publications and experience. Each project uses its name and focus in the grid, its full title and summary in the list, and a dedicated page for the case study. Gallery items can supply a shortLabel for compact controls. The research and hackathon sections follow the order within each category. The first section uses the portrait list, biography and thesis availability from the profile. Publication covers are thumbnails of the first page of each PDF. Keep the original media in `public/assets/media/` and documents in `public/documents/`.
+
+The templates are in `src/render.mjs`, styling in `src/styles.css` and interface behavior in `src/main.js`.
+
+Scroll down and back up through Projects, Publications and Hackathons to check how each card scales into view. Hover or tab to a project preview to check the green outline and summary. Escape dismisses the label. The grid uses the focus line, and the tooltip, list and details panel share the same summary. Use the labelled buttons or arrow keys to switch previews. Switch between grid and list to check that the selected media stays in place. The plus button opens details and media. Expand the skills and coursework under Experience and Education.
+
+The three opening portraits fan out as the page loads and fold together on scroll. Select a side photo, swipe or use the arrow keys to change the featured image. Select the central photo to open the full image and check that closing the viewer keeps the last image selected. Reduced motion disables the transitions.
